@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewDay School Manager Pro</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;margin:0;padding:10px}
+:root{--main:#1565c0}
+h1{text-align:center;color:var(--main)}
+.card{background:white;padding:15px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 5px #ccc}
+input,select{width:100%;padding:12px;margin:5px 0;font-size:17px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;font-size:18px;background:var(--main);color:white;border:none;border-radius:10px;font-weight:bold;margin-top:5px}
+button.green{background:#2e7d32} button.red{background:#d32f2f} button.orange{background:#ef6c00}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #ccc;padding:6px;text-align:center}
+th{background:var(--main);color:white}
+.hidden{display:none}
+.report{border:3px solid var(--main);padding:20px;border-radius:10px;text-align:center;background:white}
+.report h2{color:var(--main);margin:0}
+.colorRow{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.colorBtn{width:45px;height:45px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 5px #999;cursor:pointer}
+.tabs{display:flex;gap:5px}
+.tabs button{flex:1}
+.tabs .active{background:#000 !important}
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="card">
+<h1>🏫 NewDay<br>School Manager PRO</h1>
+<p style="text-align:center">Primary + Secondary<br><b>Demo:</b> School: Any Name | Pass: 1234</p>
+<input id="schoolName" placeholder="School Name">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p style="text-align:center;font-size:13px">Choose Your School Color:</p>
+<div class="colorRow">
+<div class="colorBtn" style="background:#1565c0" onclick="setColor('#1565c0')"></div>
+<div class="colorBtn" style="background:#2e7d32" onclick="setColor('#2e7d32')"></div>
+<div class="colorBtn" style="background:#d32f2f" onclick="setColor('#d32f2f')"></div>
+<div class="colorBtn" style="background:#6a1b9a" onclick="setColor('#6a1b9a')"></div>
+<div class="colorBtn" style="background:#ef6c00" onclick="setColor('#ef6c00')"></div>
+<div class="colorBtn" style="background:#000" onclick="setColor('#000')"></div>
+</div>
+<p style="text-align:center">50,000 UGX / Month</p>
+</div>
+
+<div id="mainPage" class="hidden">
+<h1>🏫 <span id="showSchool"></span></h1>
+<p style="text-align:center"><button class="red" style="width:auto;padding:8px 15px" onclick="logout()">Logout</button></p>
+
+<div class="tabs">
+<button id="btnPrim" onclick="switchLevel('Primary')">PRIMARY</button>
+<button id="btnSec" onclick="switchLevel('Secondary')">SECONDARY</button>
+</div>
+<p style="text-align:center">Now in: <b id="curLevel">Primary</b> Section</p>
+
+<div class="card">
+<h3>➕ Add Student - <span class="lvl"></span></h3>
+<input id="sname" placeholder="Student Name">
+<div id="marksArea"></div>
+<h4>💰 School Fees (UGX)</h4>
+<input id="feeTotal" type="number" placeholder="Total Fees - e.g. 150000">
+<input id="feePaid" type="number" placeholder="Amount Paid - e.g. 50000">
+<button class="green" onclick="addStudent()">SAVE STUDENT</button>
+</div>
+
+<div class="card">
+<h3>📊 Results - <span id="count">0</span> Students</h3>
+<div style="overflow-x:auto"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<button class="orange" onclick="window.print()">🖨️ PRINT ALL</button>
+</div>
+
+<div class="card">
+<h3>🧾 1. Individual Report Card</h3>
+<select id="reportSelect"></select>
+<button onclick="showReport()">VIEW REPORT CARD</button>
+<div id="reportArea" class="hidden report">
+<h2 id="rSchool"></h2>
+<p>REPORT CARD - <span id="rLevel"></span> | Term 1, 2026</p>
+<h3 id="rName" style="font-size:24px"></h3>
+<div id="rMarks"></div>
+<p><b>Total: <span id="rTotal"></span> | Average: <span id="rAvg"></span> | Grade: <span id="rGrade"></span> | Position: <span id="rPos"></span></b></p>
+<p>Fees: Total <span id="rFeeT"></span> | Paid <span id="rFeeP"></span> | <b style="color:red">Balance: <span id="rBal"></span> UGX</b></p>
+<p>Headteacher Signature: _______________</p>
+<button onclick="window.print()">🖨️ PRINT THIS REPORT</button>
+</div>
+</div>
+
+<div class="card">
+<h3>💰 2. Fees Tracker - Who Has NOT Paid?</h3>
+<div id="feesList"></div>
+<p><b>Total Collected: <span id="totalCollected">0</span> UGX | Total Balance Owed: <span id="totalOwed">0</span> UGX</b></p>
+</div>
+
+<div class="card"><button class="red" onclick="clearAll()">🗑️ Clear This Section</button></div>
+</div>
+
+<script>
+let level="Primary";
+let allData=JSON.parse(localStorage.getItem("nd_pro")||'{"Primary":[],"Secondary":[]}');
+let school=localStorage.getItem("nd_school_name")||"";
+let myColor=localStorage.getItem("nd_color")||"#1565c0";
+function setColor(c){ myColor=c; document.documentElement.style.setProperty('--main',c); localStorage.setItem("nd_color",c); }
+setColor(myColor);
+const primSubs=["English","Math","Science","SST"];
+const secSubs=["English","Math","Physics","Chemistry","Biology","History","Geography","CRE"];
+function getSubs(){ return level==="Primary"?primSubs:secSubs; }
+function login(){ let s=document.getElementById("schoolName").value; let p=document.getElementById("pass").value; if(!s) return alert("Write School!"); if(p!=="1234") return alert("Pass is 1234"); localStorage.setItem("nd_school_name",s); school=s; showMain(); }
+function logout(){ localStorage.removeItem("nd_school_name"); location.reload(); }
+function showMain(){ document.getElementById("loginPage").classList.add("hidden"); document.getElementById("mainPage").classList.remove("hidden"); document.getElementById("showSchool").innerText=school; renderMarksInputs(); render(); }
+if(school) showMain();
+function switchLevel(l){ level=l; document.getElementById("curLevel").innerText=l; document.querySelectorAll(".lvl").forEach(e=>e.innerText=l); renderMarksInputs(); render(); }
+function renderMarksInputs(){ let h=""; getSubs().forEach(s=>{ h+=`<input id="sub_${s}" type="number" placeholder="${s} /100">`; }); document.getElementById("marksArea").innerHTML=h; }
+function getGrade(a){ if(a>=80) return "D1"; if(a>=70) return "D2"; if(a>=60) return "C3"; if(a>=50) return "C4"; if(a>=40) return "P5"; return "F9"; }
+function addStudent(){
+ let name=document.getElementById("sname").value; if(!name) return alert("Write name!");
+ let marks={}; let total=0; getSubs().forEach(s=>{ let v=parseInt(document.getElementById("sub_"+s).value||0); marks[s]=v; total+=v; });
+ let avg=Math.round(total/getSubs().length);
+ let ft=parseInt(document.getElementById("feeTotal").value||0); let fp=parseInt(document.getElementById("feePaid").value||0);
+ allData[level].push({name,marks,total,avg,grade:getGrade(avg),feeTotal:ft,feePaid:fp,bal:ft-fp});
+ allData[level].sort((a,b)=>b.total-a.total);
+ localStorage.setItem("nd_pro",JSON.stringify(allData));
+ document.getElementById("sname").value=""; document.getElementById("feeTotal").value=""; document.getElementById("feePaid").value="";
+ render(); alert("Saved! "+name+" Total "+total+" Grade "+getGrade(avg));
+}
+function render(){
+ let list=allData[level]; let subs=getSubs();
+ let th="<tr><th>Pos</th><th>Name</th>"; subs.forEach(s=>th+=`<th>${s.slice(0,3)}</th>`); th+="<th>Total</th><th>Avg</th><th>Grade</th><th>Fees Bal</th><th></th></tr>";
+ document.getElementById("thead").innerHTML=th;
+ let html=""; let coll=0, owed=0;
+ list.forEach((st,i)=>{ coll+=st.feePaid; owed+=st.bal; html+=`<tr><td>${i+1}</td><td>${st.name}</td>`; subs.forEach(s=>html+=`<td>${st.marks[s]}</td>`); html+=`<td><b>${st.total}</b></td><td>${st.avg}</td><td>${st.grade}</td><td style="color:${st.bal>0?'red':'green'}">${st.bal}</td><td><button onclick="del(${i})" style="width:auto;padding:3px 8px;background:red">X</button></td></tr>`; });
+ document.getElementById("tbody").innerHTML=html||"<tr><td colspan=12>No students</td></tr>";
+ document.getElementById("count").innerText=list.length;
+ document.getElementById("totalCollected").innerText=coll.toLocaleString();
+ document.getElementById("totalOwed").innerText=owed.toLocaleString();
+ let fl=""; list.forEach(st=>{ if(st.bal>0) fl+=`<p>🔴 ${st.name} - Owes <b>${st.bal.toLocaleString()} UGX</b></p>`; });
+ document.getElementById("feesList").innerHTML=fl||"<p style='color:green'>✅ All students paid!</p>";
+ let opt=""; list.forEach((st,i)=>opt+=`<option value="${i}">${st.name}</option>`); document.getElementById("reportSelect").innerHTML=opt;
+ document.getElementById("curLevel").innerText=level;
+}
+function del(i){ if(confirm("Delete?")){ allData[level].splice(i,1); localStorage.setItem("nd_pro",JSON.stringify(allData)); render(); } }
+function clearAll(){ if(confirm("Clear "+level+"?")){ allData[level]=[]; localStorage.setItem("nd_pro",JSON.stringify(allData)); render(); } }
+function showReport(){
+ let list=allData[level]; let idx=document.getElementById("reportSelect").value; if(idx==="") return;
+ let st=list[idx]; document.getElementById("reportArea").classList.remove("hidden");
+ document.getElementById("rSchool").innerText=school; document.getElementById("rLevel").innerText=level;
+ document.getElementById("rName").innerText=st.name;
+ let mh=""; Object.keys(st.marks).forEach(k=>mh+=`<p>${k}: <b>${st.marks[k]}/100</b></p>`); document.getElementById("rMarks").innerHTML=mh;
+ document.getElementById("rTotal").innerText=st.total; document.getElementById("rAvg").innerText=st.avg; document.getElementById("rGrade").innerText=st.grade; document.getElementById("rPos").innerText=(parseInt(idx)+1)+" / "+list.length;
+ document.getElementById("rFeeT").innerText=st.feeTotal.toLocaleString(); document.getElementById("rFeeP").innerText=st.feePaid.toLocaleString(); document.getElementById("rBal").innerText=st.bal.toLocaleString();
+}
+</script>
+</body>
+  </html>
