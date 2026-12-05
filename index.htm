@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NewDay Jobs - Uganda | Gigs, Maid, Fundi, Office Jobs</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f6f6f6;color:#222}
+header{background:#E40000;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:28px}
+.btn{display:inline-block;background:white;color:#E40000;padding:12px 18px;border-radius:8px;font-weight:bold;text-decoration:none;margin:5px}
+.container{max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:15px;border-radius:10px;margin-bottom:15px;box-shadow:0 1px 5px rgba(0,0,0,.1)}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+button{background:#E40000;color:white;padding:12px;border:none;border-radius:8px;width:100%;font-size:16px;font-weight:bold;cursor:pointer}
+.worker{border:1px solid #eee;padding:10px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.badge{background:#ffe5e5;color:#E40000;padding:4px 8px;border-radius:20px;font-size:12px}
+.badge-office{background:#e3f2fd;color:#1565c0;padding:4px 8px;border-radius:20px;font-size:12px}
+.badge-gig{background:#fff3cd;color:#856404;padding:4px 8px;border-radius:20px;font-size:12px}
+.price{background:#fff3cd;padding:12px;border-radius:8px}
+.tabs{display:flex;gap:5px;margin-bottom:10px}
+.tabs button{width:33%;background:#ddd;color:#000}
+.tabs button.active{background:#E40000;color:#fff}
+</style>
+</head>
+<body>
+<header>
+<h1>🌅 NewDay Jobs - Uganda</h1>
+<p>Gigs 5k • Informal Jobs 12k • Office Jobs 45k | Rukungiri & Uganda</p>
+<a href="#post-worker" class="btn">Worker: Post FREE</a>
+<a href="#post-gig" class="btn">Employer: Post Gig / Job</a>
+</header>
+
+<div class="container">
+
+<div class="card price">
+<h2>💰 Employer Prices - Pay With Airtel Money</h2>
+<p><b>⚡ GIG - One Day Work: 5,000 UGX</b> - Clean house today, Fix tap today, Slash compound, Move house</p>
+<p><b>🏠 Informal Job - Long Term: 12,000 UGX</b> - Maid, Fundi, Driver, Shamba, Cook, Babysitter every day</p>
+<p><b>🏢 Office Job - Long Term: 45,000 UGX</b> - Accountant, Secretary, Receptionist, Manager, Cashier</p>
+<p><b>7-Day Unlimited - 1 Job, 1 District:</b> Gig = 25,000 UGX | Informal = 60,000 UGX | Office = 180,000 UGX. 7 days ONLY.</p>
+<p>Pay with <b>Airtel Money</b> to <b>[0746224451]</b>. Then WhatsApp us payment screenshot + worker name. We send number in 5 mins.</p>
+<p>⚠️ Numbers are hidden to protect workers.</p>
+</div>
+
+<div class="card">
+<h2>🔍 Find Workers</h2>
+<div class="tabs">
+<button id="tabGig" onclick="setTab('gig')">⚡ Gig Workers</button>
+<button id="tabInformal" class="active" onclick="setTab('informal')">Informal Workers</button>
+<button id="tabOffice" onclick="setTab('office')">Office Workers</button>
+</div>
+<select id="filterJob" onchange="showWorkers()"></select>
+<select id="filterDistrict" onchange="showWorkers()">
+<option value="All">All Districts</option><option>Rukungiri</option><option>Kampala</option><option>Mbarara</option><option>Kabale</option><option>Ntungamo</option>
+</select>
+<div id="workersList"></div>
+</div>
+
+<div class="card" id="post-gig">
+<h2>⚡ Employer: Post a Gig / Job - FREE to Post</h2>
+<p>You post FREE. You pay ONLY when you unlock a worker: Gig 5,000 / Informal 12,000 / Office 45,000 UGX.</p>
+<select id="gType">
+<option value="Gig - One Day">Gig - One Day Only - 5,000 UGX to unlock</option>
+<option value="Informal Job - Long Term">Informal Job - Long Term - 12,000 UGX to unlock</option>
+<option value="Office Job - Long Term">Office Job - Long Term - 45,000 UGX to unlock</option>
+</select>
+<input id="gTitle" placeholder="What do you need? e.g. Clean my house tomorrow">
+<input id="gPay" placeholder="How much will you pay worker? e.g. 15,000 UGX for gig, 300,000 salary">
+<select id="gDistrict"><option>Rukungiri</option><option>Kampala</option><option>Mbarara</option><option>Kabale</option><option>Ntungamo</option></select>
+<input id="gPhone" placeholder="Your Phone - Employer phone">
+<textarea id="gDesc" placeholder="Details - e.g. 3 bedroom, start 8am"></textarea>
+<button onclick="postGig()">POST GIG / JOB FREE</button>
+<p id="gigMsg" style="color:green;font-weight:bold"></p>
+<div id="gigsList"></div>
+</div>
+
+<div class="card" id="post-worker">
+<h2>📝 Worker: Post Yourself FREE (Form)</h2>
+<select id="wType" onchange="updateWorkerJobs()">
+<option value="informal">I want Informal Job - Long Term</option>
+<option value="gig">I want Gig Work - One Day</option>
+<option value="office">I want Office Job</option>
+</select>
+<input id="wName" placeholder="Full Name - e.g. Mary Nakato">
+<select id="wJob"></select>
+<select id="wDistrict"><option>Rukungiri</option><option>Kampala</option><option>Mbarara</option><option>Kabale</option><option>Ntungamo</option><option>Other</option></select>
+<input id="wPhone" placeholder="Your Phone - e.g. 0701234567">
+<textarea id="wAbout" placeholder="About you - experience"></textarea>
+<button onclick="addWorker()">POST MY PROFILE FREE</button>
+<p id="msg" style="color:green;font-weight:bold"></p>
+</div>
+
+</div>
+
+<script>
+let gigJobs=["Clean House","Fix Tap / Fundi Gig","Slash Compound","Move House","Cook for Party","Wash Clothes"];
+let informalJobs=["Maid","Fundi","Driver","Shamba","Cook","Babysitter"];
+let officeJobs=["Accountant","Secretary","Receptionist","Manager","Cashier","Shop Attendant"];
+let currentTab="informal";
+let workers=JSON.parse(localStorage.getItem('ndj_workers')||'[]');
+if(workers.length==0){
+workers=[
+{name:"Mary Nakato",job:"Clean House",type:"gig",district:"Rukungiri",about:"Clean house fast, 2 years"},
+{name:"John Twinomujuni",job:"Fundi",type:"informal",district:"Rukungiri",about:"Fix tap, door, roof"},
+{name:"Peter Byamukama",job:"Driver",type:"informal",district:"Rukungiri",about:"Licence B, 5 years"},
+{name:"Sarah Kansiime",job:"Accountant",type:"office",district:"Rukungiri",about:"Diploma, QuickBooks"}
+];
+localStorage.setItem('ndj_workers',JSON.stringify(workers));
+}
+let gigs=JSON.parse(localStorage.getItem('ndj_gigs')||'[]');
+if(gigs.length==0){
+gigs=[
+{type:"Gig - One Day",title:"Clean 3 bedroom house tomorrow",pay:"15,000 UGX",district:"Rukungiri",desc:"Need 1 person, 8am"},
+{type:"Office Job - Long Term",title:"Need Accountant for shop",pay:"450,000 UGX / month",district:"Rukungiri",desc:"Must know QuickBooks"}
+];
+localStorage.setItem('ndj_gigs',JSON.stringify(gigs));
+}
+function updateWorkerJobs(){
+let t=document.getElementById('wType').value;
+let list=t=="gig"?gigJobs:t=="informal"?informalJobs:officeJobs;
+document.getElementById('wJob').innerHTML=list.map(j=>`<option>${j}</option>`).join('');
+}
+function setTab(t){
+currentTab=t;
+document.getElementById('tabGig').className=t=="gig"?"active":"";
+document.getElementById('tabInformal').className=t=="informal"?"active":"";
+document.getElementById('tabOffice').className=t=="office"?"active":"";
+showWorkers();
+}
+function getPrice(type){return type=="gig"?"5,000 UGX":type=="informal"?"12,000 UGX":"45,000 UGX";}
+function showWorkers(){
+let list=currentTab=="gig"?gigJobs:currentTab=="informal"?informalJobs:officeJobs;
+let fj=document.getElementById('filterJob');
+fj.innerHTML='<option value="All">All</option>'+list.map(j=>`<option>${j}</option>`).join('');
+let fd=document.getElementById('filterDistrict').value;
+let fjob=fj.value;
+let html="";
+workers.forEach((w,i)=>{
+if(w.type!==currentTab) return;
+if((fjob=="All"||w.job==fjob)&&(fd=="All"||w.district==fd)){
+let badge=w.type=="gig"?"badge-gig":w.type=="informal"?"badge":"badge-office";
+html+=`<div class="worker"><div><b>${w.name}</b><br><span class="${badge}">${w.job} - ${w.district}</span><br><small>${w.about}</small></div><div><button style="width:auto;padding:8px 10px" onclick="unlock(${i})">Unlock - ${getPrice(w.type)}</button></div></div>`;
+}
+});
+if(!html) html="<p>No workers yet. Be first to post!</p>";
+document.getElementById('workersList').innerHTML=html;showGigs();
+}
+function showGigs(){
+let html="<h3>Latest Gigs / Jobs From Employers</h3>";
+gigs.slice().reverse().forEach(g=>{
+html+=`<div class="worker"><div><b>${g.title}</b><br><span class="badge">${g.type} - ${g.district}</span><br><small>${g.desc} | Pay: ${g.pay}</small></div><div><button style="width:auto;padding:8px 10px;background:#ffcc00;color:#000" onclick="applyGig()">I Can Do It</button></div></div>`;
+});
+document.getElementById('gigsList').innerHTML=html;
+}
+function addWorker(){
+let n=document.getElementById('wName').value;let p=document.getElementById('wPhone').value;
+if(!n||!p){alert("Fill Name and Phone");return;}
+let w={name:n,job:document.getElementById('wJob').value,type:document.getElementById('wType').value,district:document.getElementById('wDistrict').value,about:document.getElementById('wAbout').value,phone:p};
+workers.push(w);localStorage.setItem('ndj_workers',JSON.stringify(workers));
+document.getElementById('msg').innerText="✅ Thank you "+n+"! Your profile is LIVE.";
+setTab(w.type);showWorkers();
+}
+function postGig(){
+let t=document.getElementById('gTitle').value;if(!t){alert("Fill what you need");return;}
+let g={type:document.getElementById('gType').value,title:t,pay:document.getElementById('gPay').value,district:document.getElementById('gDistrict').value,desc:document.getElementById('gDesc').value,phone:document.getElementById('gPhone').value};
+gigs.push(g);localStorage.setItem('ndj_gigs',JSON.stringify(gigs));
+document.getElementById('gigMsg').innerText="✅ Your Gig/Job is posted! Workers will see it.";
+showGigs();
+}
+function unlock(i){
+let price=getPrice(workers[i].type);
+alert("To get "+workers[i].name+"'s number:\n\n1. Pay "+price+" via AIRTEL MONEY to [YOUR AIRTEL NUMBER]\n2. WhatsApp us payment + name: "+workers[i].name+"\n\nWe send number in 5 minutes.");
+}
+function applyGig(){alert("To apply:\n\n1. Post yourself as Worker above (FREE)\n2. Employer will unlock your number and call you.");}
+updateWorkerJobs();showWorkers();
+</script>
+</body>
+</html>
