@@ -5,14 +5,15 @@
 <title>NewDay Jobs Uganda - New Day, New Job, New Life</title>
 <style>
 body{font-family:Arial;margin:0;background:#f2f2f2}
-header{background:#d32f2f;color:white;text-align:center;padding:20px}
-header h1{margin:0;font-size:32px}
-header p{margin:5px;font-size:18px;font-weight:bold}
-.slogan{background:#fff3cd;color:#d32f2f;text-align:center;padding:10px;font-weight:bold;font-size:18px}
+header{background:#ffdddd;color:#333;text-align:center;padding:20px}
+header h1{margin:0;font-size:32px;color:#333}
+header p{margin:5px;font-size:18px;font-weight:bold;color:#333}
+.slogan{background:#fff3cd;color:#333;text-align:center;padding:10px;font-weight:bold;font-size:18px}
 .box{background:white;margin:12px;padding:15px;border-radius:10px}
-h2{color:#d32f2f}
+h2{color:#0d2a54}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{background:#d32f2f;color:white;border:none;padding:14px;width:100%;border-radius:8px;font-size:18px;font-weight:bold}
+button{background:#0d2a54;color:white;border:none;padding:14px;width:100%;border-radius:8px;font-size:18px;font-weight:bold}
+.applyBtn{background:#2e7d32 !important}
 .price{background:#e8f5e9;padding:10px;border-radius:8px}
 .job{border-bottom:1px solid #eee;padding:10px 0}
 .job b{font-size:18px}
@@ -24,7 +25,7 @@ button{background:#d32f2f;color:white;border:none;padding:14px;width:100%;border
 <header>
 <h1>NewDay Jobs - Uganda</h1>
 <p>New Day, New Job, New Life</p>
-<p>Rukungiri • Uganda • Find Work Today</p>
+<p>Find Work Today</p>
 </header>
 
 <div class="slogan">✨ New Day, New Job, New Life ✨</div>
@@ -59,7 +60,7 @@ button{background:#d32f2f;color:white;border:none;padding:14px;width:100%;border
 <option value="gig">Gig - One Day Work</option>
 </select>
 <select id="wJob"></select>
-<input id="wLocation" placeholder="Your Location - e.g Rukungiri Town">
+<input id="wLocation" placeholder="Your Location">
 <textarea id="wAbout" placeholder="Tell us about your skills - e.g I can cook, clean..."></textarea>
 <button onclick="postWorker()">Post My Profile - FREE</button>
 <p id="wMsg"></p>
@@ -75,7 +76,7 @@ button{background:#d32f2f;color:white;border:none;padding:14px;width:100%;border
 <option value="gig">Gig - One Day Work</option>
 </select>
 <select id="eJob"></select>
-<input id="eLocation" placeholder="Work Location - e.g Rukungiri">
+<input id="eLocation" placeholder="Work Location">
 <input id="ePay" placeholder="Pay - e.g 15000 per day">
 <textarea id="eDesc" placeholder="Describe the work..."></textarea>
 <button onclick="postEmployer()">Post Job - Pay First</button>
@@ -92,7 +93,7 @@ function showJobs(){
   let list=cat=="informal"?informalJobs:cat=="office"?officeJobs:gigJobs;
   let html="";
   list.forEach(j=>{
-    html+=`<div class="job"><b>${j}</b><br><span class="pay">Available in Rukungiri</span><br><button onclick="alert('Call / WhatsApp 0746224451 to apply for ${j}')">Apply Now</button></div>`;
+    html+=`<div class="job"><b>${j}</b><br><span class="pay">Available Now</span><br><button class="applyBtn" onclick="alert('Call / WhatsApp 0746224451 to apply for ${j}')">Apply Now</button></div>`;
   });
   document.getElementById("jobList").innerHTML=html;
 }
@@ -121,4 +122,4 @@ updateWorkerJobs();
 updateEmployerJobs();
 </script>
 </body>
-</html>
+  </html>
