@@ -129,7 +129,7 @@ async function showLatest(){
     if(posts.length==0){div.innerHTML="<p>No posts yet. Be the first!</p>"; return;}
     let html="";
     posts.slice().reverse().forEach(p=>{
-      html+=`<div class="postCard"><b>${p.type}: ${p.job}</b><br>${p.name} - ${p.loc}<br>${p.desc}<br>📞 ${p.phone} <br><button class="applyBtn" onclick="window.open('https://wa.me/256${String(p.phone).replace(/^0/,'')}')">Call on WhatsApp</button></div>`;
+      html+=`<div class="postCard"><b>${p.type}: ${p.job}</b><br>${p.name} - ${p.loc}<br>${p.desc}<br><button class="applyBtn" onclick="window.open('https://wa.me/256${String(p.phone).replace(/^0/,'')}')">Contact on WhatsApp</button></div>`;
     });
     div.innerHTML=html;
   }catch(e){ div.innerHTML="<p>Could not load posts. Tap Refresh.</p>"; }
@@ -172,4 +172,4 @@ updateEmployerJobs();
 showLatest();
 </script>
 </body>
-</html>
+  </html>
