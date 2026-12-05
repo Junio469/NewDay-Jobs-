@@ -18,6 +18,7 @@ button{background:#0d2a54;color:white;border:none;padding:14px;width:100%;border
 .job{border-bottom:1px solid #eee;padding:10px 0}
 .job b{font-size:18px}
 .pay{color:green;font-weight:bold}
+.postCard{background:#f9f9f9;border:1px solid #ddd;padding:10px;border-radius:8px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -41,13 +42,19 @@ button{background:#0d2a54;color:white;border:none;padding:14px;width:100%;border
 
 <div class="box">
 <h2>🔍 Find a Job</h2>
-<label>Choose Category:</label>
 <select id="cat" onchange="showJobs()">
 <option value="informal">Informal Jobs</option>
 <option value="office">Office Jobs</option>
 <option value="gig">Gigs - One Day Work</option>
 </select>
 <div id="jobList"></div>
+</div>
+
+<div class="box">
+<h2>🆕 Latest Posts - Everyone Can See</h2>
+<p>Live from all over Uganda:</p>
+<div id="latestPosts"><p>Loading posts...</p></div>
+<button onclick="showLatest()">🔄 Refresh Posts</button>
 </div>
 
 <div class="box">
@@ -84,6 +91,7 @@ button{background:#0d2a54;color:white;border:none;padding:14px;width:100%;border
 </div>
 
 <script>
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxy1XIvqf9IQ3gKiinSt9yfSxVfkd4plNiFFbG5KE8OpryHeLlYPPvrt_wCg0Rx0BHJYw/exec";
 let informalJobs=["Maid","Fundi","Driver","Shamba","Cook","Babysitter","Painter","Cleaner","Security Guard","Boda Rider","Shop Helper","Bar Attendant"];
 let officeJobs=["Accountant","Secretary","Receptionist","Manager","Cashier","Shop Attendant","Teacher","Nurse","Sales Agent","IT Support","Store Keeper"];
 let gigJobs=["Clean House One Day","Wash Clothes","Dig Garden","Move House","Paint One Room","Wash Car","Help in Shop One Day"];
@@ -93,33 +101,75 @@ function showJobs(){
   let list=cat=="informal"?informalJobs:cat=="office"?officeJobs:gigJobs;
   let html="";
   list.forEach(j=>{
-    html+=`<div class="job"><b>${j}</b><br><span class="pay">Available Now</span><br><button class="applyBtn" onclick="alert('Call / WhatsApp 0746224451 to apply for ${j}')">Apply Now</button></div>`;
+    html+=`<div class="job"><b>${j}</b><br><span class="pay">Available Now</span><br><button class="applyBtn" onclick="applyJob('${j}')">Apply Now</button></div>`;
   });
   document.getElementById("jobList").innerHTML=html;
+}
+function applyJob(job){
+  let msg="Hello NewDay Jobs, I want to apply for: "+job;
+  window.open("https://wa.me/256746224451?text="+encodeURIComponent(msg),"_blank");
 }
 function updateWorkerJobs(){
   let cat=document.getElementById("wCat").value;
   let list=cat=="informal"?informalJobs:cat=="office"?officeJobs:gigJobs;
-  let s=document.getElementById("wJob");
-  s.innerHTML="";
+  let s=document.getElementById("wJob"); s.innerHTML="";
   list.forEach(j=>{let o=document.createElement("option");o.text=j;s.add(o);});
 }
 function updateEmployerJobs(){
   let cat=document.getElementById("eCat").value;
   let list=cat=="informal"?informalJobs:cat=="office"?officeJobs:gigJobs;
-  let s=document.getElementById("eJob");
-  s.innerHTML="";
+  let s=document.getElementById("eJob"); s.innerHTML="";
   list.forEach(j=>{let o=document.createElement("option");o.text=j;s.add(o);});
 }
-function postWorker(){
-  document.getElementById("wMsg").innerHTML="✅ Thank you "+document.getElementById("wName").value+"! Your profile for "+document.getElementById("wJob").value+" is posted. Employers will call you on "+document.getElementById("wPhone").value;
+async function showLatest(){
+  let div=document.getElementById("latestPosts");
+  try{
+    let res=await fetch(SHEET_URL);
+    let posts=await res.json();
+    if(posts.length==0){div.innerHTML="<p>No posts yet. Be the first!</p>"; return;}
+    let html="";
+    posts.slice().reverse().forEach(p=>{
+      html+=`<div class="postCard"><b>${p.type}: ${p.job}</b><br>${p.name} - ${p.loc}<br>${p.desc}<br>📞 ${p.phone} <br><button class="applyBtn" onclick="window.open('https://wa.me/256${String(p.phone).replace(/^0/,'')}')">Call on WhatsApp</button></div>`;
+    });
+    div.innerHTML=html;
+  }catch(e){ div.innerHTML="<p>Could not load posts. Tap Refresh.</p>"; }
 }
-function postEmployer(){
-  document.getElementById("eMsg").innerHTML="✅ Thank you! Your job for "+document.getElementById("eJob").value+" is ready. Pay to Airtel Money 0746224451 then send screenshot on WhatsApp to publish it.";
+async function sendToSheet(data){
+  try{ await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}); }catch(e){}
+}
+async function postWorker(){
+  let name=document.getElementById("wName").value;
+  let phone=document.getElementById("wPhone").value;
+  let job=document.getElementById("wJob").value;
+  let loc=document.getElementById("wLocation").value;
+  let about=document.getElementById("wAbout").value;
+  if(!name||!phone){alert("Please fill Name and Phone"); return;}
+  document.getElementById("wMsg").innerHTML="⏳ Posting... please wait";
+  await sendToSheet({type:"WORKER",name:name,phone:phone,job:job,loc:loc,desc:about});
+  document.getElementById("wMsg").innerHTML="✅ Posted! Everyone can now see you.";
+  showLatest();
+  let msg="Hello NewDay Jobs, I am a WORKER.\nName: "+name+"\nPhone: "+phone+"\nJob: "+job+"\nLocation: "+loc+"\nAbout: "+about;
+  setTimeout(()=>{window.open("https://wa.me/256746224451?text="+encodeURIComponent(msg),"_blank");},800);
+}
+async function postEmployer(){
+  let name=document.getElementById("eName").value;
+  let phone=document.getElementById("ePhone").value;
+  let job=document.getElementById("eJob").value;
+  let loc=document.getElementById("eLocation").value;
+  let pay=document.getElementById("ePay").value;
+  let desc=document.getElementById("eDesc").value;
+  if(!name||!phone){alert("Please fill Name and Phone"); return;}
+  document.getElementById("eMsg").innerHTML="⏳ Posting... please wait";
+  await sendToSheet({type:"EMPLOYER NEEDS",name:name,phone:phone,job:job,loc:loc,desc:desc+" | Pay: "+pay});
+  document.getElementById("eMsg").innerHTML="✅ Posted! Pay to Airtel 0746224451 and send screenshot on WhatsApp.";
+  showLatest();
+  let msg="Hello NewDay Jobs, I am an EMPLOYER.\nName: "+name+"\nPhone: "+phone+"\nJob Needed: "+job+"\nLocation: "+loc+"\nPay: "+pay+"\nDesc: "+desc;
+  setTimeout(()=>{window.open("https://wa.me/256746224451?text="+encodeURIComponent(msg),"_blank");},800);
 }
 showJobs();
 updateWorkerJobs();
 updateEmployerJobs();
+showLatest();
 </script>
 </body>
-  </html>
+</html>
