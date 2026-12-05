@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewDay School Manager</title>
+<style>
+body{font-family:Arial;background:#e3f2fd;margin:0;padding:10px}
+h1{text-align:center;color:#1565c0}
+.card{background:white;padding:15px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 5px #ccc}
+input,select{width:100%;padding:12px;margin:5px 0;font-size:17px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;font-size:18px;background:#1565c0;color:white;border:none;border-radius:10px;font-weight:bold;margin-top:5px}
+button.green{background:#2e7d32} button.red{background:#d32f2f} button.orange{background:#ef6c00}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #ccc;padding:6px;text-align:center}
+th{background:#1565c0;color:white}
+.hidden{display:none}
+.report{border:2px solid #1565c0;padding:15px;border-radius:10px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="card">
+<h1>🏫 NewDay<br>School Manager</h1>
+<p style="text-align:center">For Headteachers & Teachers<br><b>Demo Login:</b><br>School: Buwenge Primary<br>Password: 1234</p>
+<input id="schoolName" placeholder="School Name - e.g. Buwenge Primary">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p style="text-align:center;color:#666;font-size:13px">Made by Junio - NewDay<br>50,000 UGX / Month per School</p>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainPage" class="hidden">
+<h1>🏫 <span id="showSchool"></span></h1>
+<p style="text-align:center"><button class="red" style="width:auto;padding:8px 15px" onclick="logout()">Logout</button></p>
+
+<div class="card">
+<h3>➕ Add Student + Marks</h3>
+<input id="sname" placeholder="Student Name - e.g. Anna Nakato">
+<input id="eng" type="number" placeholder="English /100">
+<input id="math" type="number" placeholder="Math /100">
+<input id="sci" type="number" placeholder="Science /100">
+<input id="sst" type="number" placeholder="SST /100">
+<button class="green" onclick="addStudent()">SAVE STUDENT</button>
+</div>
+
+<div class="card">
+<h3>📊 Class Results - <span id="count">0</span> Students</h3>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Pos</th><th>Name</th><th>Eng</th><th>Math</th><th>Sci</th><th>SST</th><th>Total</th><th>Avg</th><th>Grade</th><th></th></tr>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<button class="orange" onclick="window.print()">🖨️ PRINT REPORT</button>
+<button class="red" onclick="clearAll()">🗑️ Clear All Students</button>
+</div>
+
+<div class="card report" id="topCard">
+<h3>🏆 TOP STUDENT</h3>
+<p id="topStudent" style="font-size:20px;font-weight:bold">No students yet</p>
+</div>
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("nd_school_students")||"[]");
+let school = localStorage.getItem("nd_school_name")||"";
+
+function login(){
+ let s=document.getElementById("schoolName").value;
+ let p=document.getElementById("pass").value;
+ if(!s) return alert("Write School Name!");
+ if(p!=="1234") return alert("Wrong Password! Demo password is 1234");
+ localStorage.setItem("nd_school_name",s);
+ school=s; showMain();
+}
+function logout(){ localStorage.removeItem("nd_school_name"); location.reload(); }
+function showMain(){
+ document.getElementById("loginPage").classList.add("hidden");
+ document.getElementById("mainPage").classList.remove("hidden");
+ document.getElementById("showSchool").innerText=school;
+ render();
+}
+if(school) showMain();
+
+function getGrade(avg){
+ if(avg>=80) return "D1";
+ if(avg>=70) return "D2";
+ if(avg>=60) return "C3";
+ if(avg>=50) return "C4";
+ if(avg>=40) return "P5";
+ return "F9";
+}
+function addStudent(){
+ let name=document.getElementById("sname").value;
+ let e=parseInt(document.getElementById("eng").value||0);
+ let m=parseInt(document.getElementById("math").value||0);
+ let sc=parseInt(document.getElementById("sci").value||0);
+ let ss=parseInt(document.getElementById("sst").value||0);
+ if(!name) return alert("Write student name!");
+ let total=e+m+sc+ss; let avg=Math.round(total/4);
+ students.push({name,e,m,sc,ss,total,avg,grade:getGrade(avg)});
+ students.sort((a,b)=>b.total-a.total);
+ localStorage.setItem("nd_school_students",JSON.stringify(students));
+ document.getElementById("sname").value=""; document.getElementById("eng").value=""; document.getElementById("math").value=""; document.getElementById("sci").value=""; document.getElementById("sst").value="";
+ render(); alert("Saved! "+name+" - Total "+total+" Grade "+getGrade(avg));
+}
+function render(){
+ let html=""; students.forEach((st,i)=>{
+  html+=`<tr><td>${i+1}</td><td>${st.name}</td><td>${st.e}</td><td>${st.m}</td><td>${st.sc}</td><td>${st.ss}</td><td><b>${st.total}</b></td><td>${st.avg}</td><td>${st.grade}</td><td><button onclick="del(${i})" style="width:auto;padding:3px 8px;background:red">X</button></td></tr>`;
+ });
+ document.getElementById("tbody").innerHTML=html||"<tr><td colspan=10>No students</td></tr>";
+ document.getElementById("count").innerText=students.length;
+ if(students.length>0) document.getElementById("topStudent").innerText="🥇 "+students[0].name+" - "+students[0].total+"/400 - "+students[0].grade;
+}
+function del(i){ if(confirm("Delete?")){ students.splice(i,1); localStorage.setItem("nd_school_students",JSON.stringify(students)); render(); } }
+function clearAll(){ if(confirm("Clear ALL?")){ students=[]; localStorage.removeItem("nd_school_students"); render(); } }
+</script>
+</body>
+                                                                                                                                </html>
