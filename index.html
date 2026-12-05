@@ -5,20 +5,24 @@
 <title>NewDay Jobs Uganda - New Day, New Job, New Life</title>
 <style>
 body{font-family:Arial;margin:0;background:#f2f2f2}
-header{background:#ffdddd;color:#333;text-align:center;padding:20px}
+header{background:#ffdddd;text-align:center;padding:20px}
 header h1{margin:0;font-size:32px}
 header p{margin:5px;font-size:18px;font-weight:bold}
-.slogan{background:#fff3cd;text-align:center;padding:10px;font-weight:bold;font-size:18px}
+.slogan{background:#fff3cd;text-align:center;padding:10px;font-weight:bold}
 .banner{background:#0d2a54;color:white;text-align:center;padding:12px;margin:12px;border-radius:10px;font-size:16px}
 .box{background:white;margin:12px;padding:15px;border-radius:10px}
 h2{color:#0d2a54}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
 button{background:#0d2a54;color:white;border:none;padding:14px;width:100%;border-radius:8px;font-size:18px;font-weight:bold}
 .applyBtn{background:#2e7d32 !important}
+.unlockBtn{background:#ff9800 !important}
 .price{background:#e8f5e9;padding:10px;border-radius:8px}
 .job{border-bottom:1px solid #eee;padding:10px 0}
 .postCard{background:#f9f9f9;border:1px solid #ddd;padding:10px;border-radius:8px;margin:8px 0}
 label{font-size:14px;font-weight:bold;color:#555}
+.tabBtn{width:48%;display:inline-block;padding:12px;font-size:16px}
+.activeTab{background:#0d2a54 !important;color:white}
+.inactiveTab{background:#ddd !important;color:#333}
 </style>
 </head>
 <body>
@@ -28,18 +32,17 @@ label{font-size:14px;font-weight:bold;color:#555}
 <p>New Day, New Job, New Life</p>
 <p>Find Work Today</p>
 </header>
-
 <div class="slogan">✨ New Day, New Job, New Life ✨</div>
-
-<div class="banner">🔥 WE HAVE EVERY JOB! 🔥<br>Informal, Gigs, Formal / Office, Everything!<br>Don't see your job? Choose "Other" and type it. We post ALL jobs in Uganda.</div>
+<div class="banner">🔥 WE HAVE EVERY JOB! 🔥<br>Informal, Gigs, Formal / Office, Everything!<br>Don't see your job? Choose "Other" and type it.</div>
 
 <div class="box price">
-<h2>💰 Prices - Pay with Airtel Money</h2>
-<p><b>Airtel Money:</b> 0746224451 - NewDay Jobs</p>
-<p>✅ <b>Gigs / One Day Work:</b> 5,000 UGX</p>
-<p>✅ <b>Informal Jobs:</b> 12,000 UGX</p>
-<p>✅ <b>Formal / Office Jobs:</b> 45,000 UGX</p>
-<p>Pay first, then post your job. Send screenshot on WhatsApp.</p>
+<h2>💰 How It Works - FREE to Post!</h2>
+<p><b>✅ Posting a Job / Profile = FREE</b></p>
+<p><b>🔒 To get Worker's Phone Number, Pay:</b></p>
+<p>✅ <b>Gigs:</b> 5,000 UGX to unlock phone</p>
+<p>✅ <b>Informal Jobs:</b> 12,000 UGX to unlock phone</p>
+<p>✅ <b>Formal / Office Jobs:</b> 45,000 UGX to unlock phone</p>
+<p><b>Airtel Money:</b> 0746224451 - NewDay Jobs<br>Pay, send screenshot on WhatsApp, we send you the phone number.</p>
 </div>
 
 <div class="box">
@@ -53,52 +56,79 @@ label{font-size:14px;font-weight:bold;color:#555}
 </div>
 
 <div class="box">
-<h2>🆕 Latest Posts - Everyone Can See</h2>
+<h2>🆕 Latest Posts</h2>
 <div id="latestPosts"><p>Loading posts...</p></div>
 <button onclick="showLatest()">🔄 Refresh Posts</button>
 </div>
 
 <div class="box">
-<h2>👷 Worker - Post Yourself</h2>
-<input id="wName" placeholder="Your Full Name">
-<input id="wPhone" placeholder="Your Phone - e.g 0746224451">
+<h2>👷 Worker - Post Yourself - FREE</h2>
+<input id="wName" placeholder="Your Full Name *">
+<input id="wPhone" placeholder="Your Phone - e.g 0746224451 *">
 <select id="wCat" onchange="updateWorkerJobs()">
 <option value="informal">Informal Job</option>
 <option value="office">Formal / Office Job</option>
 <option value="gig">Gig - One Day Work</option>
 </select>
 <select id="wJob"></select>
-<input id="wOtherJob" placeholder="If Other, type your job here - e.g Engineer">
-<input id="wLocation" placeholder="Your Location">
+<input id="wOtherJob" placeholder="If Other, type your job here">
+<input id="wLocation" placeholder="Your Location *">
 <textarea id="wAbout" placeholder="Tell us about your skills"></textarea>
 <label>For Formal / Office Jobs Only:</label>
 <input id="wEdu" placeholder="Education - e.g S.4, Diploma, Degree">
 <input id="wExp" placeholder="Years of Experience - e.g 2 years">
-<input id="wCV" placeholder="CV Link (Google Drive link) - or leave empty, send CV on WhatsApp">
+<input id="wCV" placeholder="CV Link (Google Drive) - or send CV on WhatsApp">
 <button onclick="postWorker()">Post My Profile - FREE</button>
 <p id="wMsg"></p>
 </div>
 
 <div class="box">
-<h2>🏢 Employer - Post a Gig / Job</h2>
-<input id="eName" placeholder="Your Name">
-<input id="ePhone" placeholder="Your Phone">
-<input id="eCompany" placeholder="Company Name">
-<input id="ePosition" placeholder="Your Position in Company - e.g Manager, HR, Boss">
-<input id="eEmail" placeholder="Company Email - e.g info@company.com">
-<input id="eCompanyLoc" placeholder="Company Location">
+<h2>🏢 Employer - Post a Job - FREE</h2>
+<p>Choose who you are:</p>
+<button id="tabInd" class="tabBtn activeTab" onclick="switchEmployer('individual')">👤 Individual / Home</button>
+<button id="tabComp" class="tabBtn inactiveTab" onclick="switchEmployer('company')">🏢 Company / Formal</button>
+<br><br>
+
+<!-- INDIVIDUAL EMPLOYER -->
+<div id="indForm">
+<label>Individual - Gig / Informal - For Home, Shop, Small Work</label>
+<input id="eName" placeholder="Your Name *">
+<input id="ePhone" placeholder="Your Phone *">
 <select id="eCat" onchange="updateEmployerJobs()">
 <option value="informal">Informal Job</option>
-<option value="office">Formal / Office Job</option>
 <option value="gig">Gig - One Day Work</option>
 </select>
 <select id="eJob"></select>
 <input id="eOtherJob" placeholder="If Other, type job here">
-<input id="eLocation" placeholder="Work Location">
-<input id="ePay" placeholder="Pay - e.g 15000 per day / 500k per month">
+<input id="eLocation" placeholder="Work Location *">
+<input id="ePay" placeholder="Pay - e.g 15000 per day">
 <textarea id="eDesc" placeholder="Describe the work..."></textarea>
-<button onclick="postEmployer()">Post Job - Pay First</button>
+<button onclick="postEmployerIndividual()">Post Job - FREE</button>
 <p id="eMsg"></p>
+</div>
+
+<!-- COMPANY EMPLOYER -->
+<div id="compForm" style="display:none">
+<label>Company / Formal - Must Fill ALL Company Fields</label>
+<input id="cName" placeholder="Your Name *">
+<input id="cPhone" placeholder="Your Phone *">
+<input id="cCompany" placeholder="Company Name *">
+<input id="cPosition" placeholder="Your Position in Company - e.g Manager, HR, Boss *">
+<input id="cEmail" placeholder="Company Email - e.g info@company.com *">
+<input id="cCompanyLoc" placeholder="Company Location *">
+<select id="cCat" onchange="updateCompanyJobs()">
+<option value="office">Formal / Office Job</option>
+<option value="informal">Informal Job</option>
+<option value="gig">Gig - One Day Work</option>
+</select>
+<select id="cJob"></select>
+<input id="cOtherJob" placeholder="If Other, type job here">
+<input id="cLocation" placeholder="Work Location *">
+<input id="cPay" placeholder="Pay - e.g 500k per month">
+<textarea id="cDesc" placeholder="Describe the work, requirements..."></textarea>
+<button onclick="postEmployerCompany()">Post Job - FREE</button>
+<p id="cMsg"></p>
+</div>
 </div>
 
 <script>
@@ -106,6 +136,7 @@ const SHEET_URL = "https://script.google.com/macros/s/AKfycbxy1XIvqf9IQ3gKiinSt9
 let informalJobs=["Maid","Fundi","Driver","Shamba","Cook","Babysitter","Painter","Cleaner","Security Guard","Boda Rider","Shop Helper","Bar Attendant","Other - Type Below"];
 let officeJobs=["Accountant","Secretary","Receptionist","Manager","Cashier","Shop Attendant","Teacher","Nurse","Sales Agent","IT Support","Store Keeper","Engineer","Lawyer","Human Resource","Other - Type Below"];
 let gigJobs=["Clean House One Day","Wash Clothes","Dig Garden","Move House","Paint One Room","Wash Car","Help in Shop One Day","Other - Type Below"];
+
 function showJobs(){
   let cat=document.getElementById("cat").value;
   let list=cat=="informal"?informalJobs:cat=="office"?officeJobs:gigJobs;
@@ -117,6 +148,19 @@ function applyJob(job){
   let msg="Hello NewDay Jobs, I want to apply for: "+job;
   window.open("https://wa.me/256746224451?text="+encodeURIComponent(msg),"_blank");
 }
+function switchEmployer(type){
+  if(type=='individual'){
+    document.getElementById("indForm").style.display="block";
+    document.getElementById("compForm").style.display="none";
+    document.getElementById("tabInd").className="tabBtn activeTab";
+    document.getElementById("tabComp").className="tabBtn inactiveTab";
+  }else{
+    document.getElementById("indForm").style.display="none";
+    document.getElementById("compForm").style.display="block";
+    document.getElementById("tabInd").className="tabBtn inactiveTab";
+    document.getElementById("tabComp").className="tabBtn activeTab";
+  }
+}
 function updateWorkerJobs(){
   let cat=document.getElementById("wCat").value;
   let list=cat=="informal"?informalJobs:cat=="office"?officeJobs:gigJobs;
@@ -125,8 +169,14 @@ function updateWorkerJobs(){
 }
 function updateEmployerJobs(){
   let cat=document.getElementById("eCat").value;
-  let list=cat=="informal"?informalJobs:cat=="office"?officeJobs:gigJobs;
+  let list=cat=="informal"?informalJobs:cat=="gig"?gigJobs:officeJobs;
   let s=document.getElementById("eJob"); s.innerHTML="";
+  list.forEach(j=>{let o=document.createElement("option");o.text=j;s.add(o);});
+}
+function updateCompanyJobs(){
+  let cat=document.getElementById("cCat").value;
+  let list=cat=="informal"?informalJobs:cat=="office"?officeJobs:gigJobs;
+  let s=document.getElementById("cJob"); s.innerHTML="";
   list.forEach(j=>{let o=document.createElement("option");o.text=j;s.add(o);});
 }
 async function showLatest(){
@@ -137,55 +187,82 @@ async function showLatest(){
     if(posts.length==0){div.innerHTML="<p>No posts yet. Be the first!</p>"; return;}
     let html="";
     posts.slice().reverse().forEach(p=>{
-      html+=`<div class="postCard"><b>${p.type}: ${p.job}</b><br>${p.name} - ${p.loc}<br>${p.desc}<br><button class="applyBtn" onclick="window.open('https://wa.me/256${String(p.phone).replace(/^0/,'')}')">Contact on WhatsApp</button></div>`;
+      let price = p.type.includes("GIG") ? "5k" : p.type.includes("FORMAL") ? "45k" : p.job=="Accountant" ? "45k" : "12k";
+      html+=`<div class="postCard"><b>${p.type}: ${p.job}</b><br>${p.name} - ${p.loc}<br>${p.desc}<br><button class="unlockBtn" onclick="unlockPhone('${p.type}','${p.job}')">🔒 Unlock Phone - Pay ${price}</button></div>`;
     });
     div.innerHTML=html;
   }catch(e){ div.innerHTML="<p>Could not load posts. Tap Refresh.</p>"; }
+}
+function unlockPhone(type,job){
+  let msg="Hello NewDay Jobs, I want to UNLOCK phone for: "+type+" - "+job+". I will pay with Airtel Money. Please send me the number.";
+  window.open("https://wa.me/256746224451?text="+encodeURIComponent(msg),"_blank");
 }
 async function sendToSheet(data){
   try{ await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}); }catch(e){}
 }
 async function postWorker(){
-  let name=document.getElementById("wName").value;
-  let phone=document.getElementById("wPhone").value;
+  let name=document.getElementById("wName").value.trim();
+  let phone=document.getElementById("wPhone").value.trim();
   let job=document.getElementById("wJob").value;
-  let other=document.getElementById("wOtherJob").value;
+  let other=document.getElementById("wOtherJob").value.trim();
   if(other) job=other;
-  let loc=document.getElementById("wLocation").value;
+  let loc=document.getElementById("wLocation").value.trim();
   let about=document.getElementById("wAbout").value;
   let edu=document.getElementById("wEdu").value;
   let exp=document.getElementById("wExp").value;
   let cv=document.getElementById("wCV").value;
-  if(!name||!phone){alert("Please fill Name and Phone"); return;}
+  if(!name||!phone||!loc){alert("Please fill Name, Phone and Location"); return;}
   document.getElementById("wMsg").innerHTML="⏳ Posting... please wait";
   await sendToSheet({type:"WORKER",name:name,phone:phone,job:job,loc:loc,desc:about+" | Edu: "+edu+" | Exp: "+exp+" | CV: "+cv});
-  document.getElementById("wMsg").innerHTML="✅ Posted! Everyone can now see you. If Formal job, send your CV on WhatsApp.";
+  document.getElementById("wMsg").innerHTML="✅ Posted FREE! Everyone can see you.";
   showLatest();
   let msg="Hello NewDay Jobs, I am a WORKER.\nName: "+name+"\nPhone: "+phone+"\nJob: "+job+"\nLocation: "+loc+"\nAbout: "+about+"\nEducation: "+edu+"\nExperience: "+exp+"\nCV Link: "+cv;
   setTimeout(()=>{window.open("https://wa.me/256746224451?text="+encodeURIComponent(msg),"_blank");},800);
 }
-async function postEmployer(){
-  let name=document.getElementById("eName").value;
-  let phone=document.getElementById("ePhone").value;
-  let company=document.getElementById("eCompany").value;
-  let position=document.getElementById("ePosition").value;
-  let email=document.getElementById("eEmail").value;
-  let compLoc=document.getElementById("eCompanyLoc").value;
+async function postEmployerIndividual(){
+  let name=document.getElementById("eName").value.trim();
+  let phone=document.getElementById("ePhone").value.trim();
   let job=document.getElementById("eJob").value;
-  let other=document.getElementById("eOtherJob").value;
+  let other=document.getElementById("eOtherJob").value.trim();
   if(other) job=other;
-  let loc=document.getElementById("eLocation").value;
+  let loc=document.getElementById("eLocation").value.trim();
   let pay=document.getElementById("ePay").value;
   let desc=document.getElementById("eDesc").value;
-  if(!name||!phone){alert("Please fill Name and Phone"); return;}
-  document.getElementById("eMsg").innerHTML="⏳ Posting... please wait";
-  await sendToSheet({type:"EMPLOYER NEEDS",name:name,phone:phone,job:job,loc:loc,desc:desc+" | Pay: "+pay+" | Company: "+company+" | Position: "+position+" | Email: "+email+" | Company Loc: "+compLoc});
-  document.getElementById("eMsg").innerHTML="✅ Posted! Pay to Airtel 0746224451 and send screenshot on WhatsApp.";
+  if(!name||!phone||!loc){alert("Please fill Name, Phone and Work Location"); return;}
+  document.getElementById("eMsg").innerHTML="⏳ Posting FREE... please wait";
+  await sendToSheet({type:"INDIVIDUAL NEEDS",name:name,phone:phone,job:job,loc:loc,desc:desc+" | Pay: "+pay});
+  document.getElementById("eMsg").innerHTML="✅ Posted FREE!";
   showLatest();
-  let msg="Hello NewDay Jobs, I am an EMPLOYER.\nName: "+name+"\nPhone: "+phone+"\nCompany: "+company+"\nPosition: "+position+"\nEmail: "+email+"\nCompany Location: "+compLoc+"\nJob Needed: "+job+"\nWork Location: "+loc+"\nPay: "+pay+"\nDesc: "+desc;
+  let msg="Hello NewDay Jobs, I am an INDIVIDUAL EMPLOYER.\nName: "+name+"\nPhone: "+phone+"\nJob Needed: "+job+"\nLocation: "+loc+"\nPay: "+pay+"\nDesc: "+desc;
   setTimeout(()=>{window.open("https://wa.me/256746224451?text="+encodeURIComponent(msg),"_blank");},800);
 }
-showJobs(); updateWorkerJobs(); updateEmployerJobs(); showLatest();
+async function postEmployerCompany(){
+  let name=document.getElementById("cName").value.trim();
+  let phone=document.getElementById("cPhone").value.trim();
+  let company=document.getElementById("cCompany").value.trim();
+  let position=document.getElementById("cPosition").value.trim();
+  let email=document.getElementById("cEmail").value.trim();
+  let compLoc=document.getElementById("cCompanyLoc").value.trim();
+  let job=document.getElementById("cJob").value;
+  let other=document.getElementById("cOtherJob").value.trim();
+  if(other) job=other;
+  let loc=document.getElementById("cLocation").value.trim();
+  let pay=document.getElementById("cPay").value;
+  let desc=document.getElementById("cDesc").value;
+  // VALIDATION - MUST FILL ALL COMPANY FIELDS
+  if(!name||!phone||!company||!position||!email||!compLoc||!loc){
+    alert("❌ Please fill ALL Company fields: Name, Phone, Company Name, Your Position, Company Email, Company Location, Work Location. It will NOT post until you fill them.");
+    document.getElementById("cMsg").innerHTML="❌ NOT POSTED - Please fill ALL Company fields above.";
+    return;
+  }
+  document.getElementById("cMsg").innerHTML="⏳ Posting FREE... please wait";
+  await sendToSheet({type:"COMPANY NEEDS",name:name,phone:phone,job:job,loc:loc,desc:desc+" | Pay: "+pay+" | Company: "+company+" | Position: "+position+" | Email: "+email+" | Company Loc: "+compLoc});
+  document.getElementById("cMsg").innerHTML="✅ Posted FREE!";
+  showLatest();
+  let msg="Hello NewDay Jobs, I am a COMPANY EMPLOYER.\nName: "+name+"\nPhone: "+phone+"\nCompany: "+company+"\nPosition: "+position+"\nEmail: "+email+"\nCompany Location: "+compLoc+"\nJob Needed: "+job+"\nWork Location: "+loc+"\nPay: "+pay+"\nDesc: "+desc;
+  setTimeout(()=>{window.open("https://wa.me/256746224451?text="+encodeURIComponent(msg),"_blank");},800);
+}
+showJobs(); updateWorkerJobs(); updateEmployerJobs(); updateCompanyJobs(); showLatest();
 </script>
 </body>
 </html>
