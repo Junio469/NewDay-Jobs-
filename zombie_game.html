@@ -1,1 +1,89 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zombie Shooter - NewDay Game</title>
+<style>
+body{text-align:center;font-family:Arial;background:#111;color:white;margin:0}
+h1{font-size:26px;color:#76ff03}
+#game{width:100%;height:430px;background:linear-gradient(#1a1a1a, #333);position:relative;overflow:hidden;border:3px solid #76ff03}
+.zombie{position:absolute;font-size:55px;cursor:pointer}
+button{padding:15px 30px;font-size:20px;background:#76ff03;border:none;border-radius:10px;font-weight:bold;margin:5px;color:black}
+#gun{font-size:60px}
+</style>
+</head>
+<body>
+<h1>🧟 ZOMBIE SHOOTER 🧟</h1>
+<p>Score: <span id="score">0</span> | ❤️ Health: <span id="health">100</span> | Bullets: <span id="bullets">12</span> | Wave: <span id="wave">1</span></p>
+<div id="game"></div>
+<p id="gun">🔫 Tap Zombie to SHOOT!</p>
+<button onclick="startGame()">▶️ START - KILL ZOMBIES</button>
+<button onclick="reload()">🔄 RELOAD</button>
+<p>🧟 = +10 | 🧟‍♀️ Fast = +20 | 💊 = +Health | Don't let them reach you!</p>
+
+<script>
+let score=0, health=100, bullets=12, wave=1, playing=false, timer;
+let game=document.getElementById("game");
+
+function startGame(){
+ score=0; health=100; bullets=12; wave=1; playing=true;
+ update();
+ game.innerHTML="";
+ spawnZombie();
+ spawnZombie();
+ // Zombies damage you every 5 sec if you don't shoot them
+ clearInterval(timer);
+ timer=setInterval(()=>{
+   if(!playing) return;
+   health-=5;
+   update();
+   if(health<=0) endGame();
+ },5000);
+}
+function update(){
+ document.getElementById("score").innerText=score;
+ document.getElementById("health").innerText=health;
+ document.getElementById("bullets").innerText=bullets;
+ document.getElementById("wave").innerText=wave;
+}
+function spawnZombie(){
+ if(!playing) return;
+ let z=document.createElement("div");
+ z.className="zombie";
+ let type=Math.random();
+ if(type<0.2){ z.innerText="💊"; }
+ else if(type<0.5){ z.innerText="🧟‍♀️"; }
+ else { z.innerText="🧟"; }
+ z.style.left=Math.random()*80+"%";
+ z.style.top=Math.random()*70+"%";
+ z.onclick=function(){
+   if(!playing) return;
+   if(bullets<=0){ alert("No bullets! Tap RELOAD!"); return; }
+   bullets--; 
+   if(z.innerText=="💊"){ health+=20; if(health>100) health=100; alert("Medicine! +20 Health!"); }
+   else if(z.innerText=="🧟‍♀️"){ score+=20; alert("Fast Zombie Down! +20"); }
+   else { score+=10; }
+   if(score>0 && score%100==0){ wave++; alert("WAVE "+wave+"! More zombies coming!"); }
+   update();
+   z.remove();
+   setTimeout(spawnZombie, 500);
+ };
+ game.appendChild(z);
+ setTimeout(()=>{ if(playing && game.contains(z)){ z.remove(); spawnZombie(); } },2500);
+}
+function reload(){
+ bullets=12; update(); alert("Reloaded! 12 bullets!");
+}
+function endGame(){
+ playing=false; clearInterval(timer);
+ game.innerHTML="<h2>🧟 YOU DIED!<br>Final Score: "+score+"<br>Wave: "+wave+"</h2>";
+ alert("You Died! Score: "+score+" - Try Again!");
+}
+game.onclick=function(e){
+ if(!playing) return;
+ if(e.target==game && bullets>0){ bullets--; update(); }
+};
+</script>
+</body>
+</html>
