@@ -1,1 +1,456 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAZI - Work Worldwide</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f0fdf4;padding-bottom:80px}
+header{background:#16a34a;color:white;padding:18px;text-align:center;position:sticky;top:0;z-index:1000}
+header h1{margin:0;font-size:34px;letter-spacing:4px}
+.topbar{display:flex;gap:8px;padding:10px;background:white;flex-wrap:wrap}
+select,input{padding:12px;border:1px solid #ddd;border-radius:10px;width:100%;font-size:15px}
+button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn-green{background:#16a34a;color:white;width:100%;font-size:16px}
+.btn-blue{background:#2563eb;color:white;width:100%}
+.card{background:white;margin:10px;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.badge{display:inline-block;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.price{color:#16a34a;font-weight:bold;font-size:18px}
+.tabs{display:flex;gap:8px;padding:10px}
+.tabs button{flex:1;background:#e5e7eb} .tabs button.active{background:#16a34a;color:white}
+.hidden{display:none}
+#map{height:300px;width:100%;border-radius:14px;margin:10px 0;z-index:1;background:#ddd}
+.mapBox{background:white;margin:10px;border-radius:14px;padding:10px}
+.distanceBtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.distanceBtns button{flex:1;background:#e5e7eb;padding:10px;font-size:13px}
+.distanceBtns button.active{background:#f59e0b;color:white}
+.warning{background:#fef3c7;padding:10px;border-radius:10px;font-size:12px;margin:10px}
+.distanceLabel{background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block;margin-left:6px}
+.jobCat{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.jobCat button{background:#e5e7eb;padding:8px 10px;font-size:12px}
+.jobCat button.active{background:#16a34a;color:white}
+.typeBtns{display:flex;gap:8px;margin:10px 0}
+.typeBtns button{flex:1;padding:14px;font-size:14px}
+.typeBtns button.active{outline:3px solid #16a34a}
+.typeBtns button.locked{opacity:.6;outline:3px solid #dc2626}
+.error{color:#dc2626;font-size:13px;font-weight:bold;display:none;margin-top:4px}
+.required{color:red} .optional{color:#666;font-size:12px}
+.langBox{background:#eff6ff;padding:10px;border-radius:10px;margin:10px}
+.priceBox{background:#fff7ed;padding:10px;border-radius:10px;margin:10px;font-size:13px;line-height:1.6}
+.officeLock{background:#fee2e2;color:#991b1b;padding:8px;border-radius:8px;font-size:13px;font-weight:bold;display:none;margin:10px 0}
+.countrySearchBox{background:#f0fdf4;padding:10px;border-radius:10px;margin:10px;border:1px solid #16a34a}
+#errBox{background:#fee2e2;color:#991b1b;padding:10px;margin:10px;border-radius:10px;display:none;font-weight:bold;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>🌍 KAZI</h1></header>
+<div id="errBox"></div>
+<div class="countrySearchBox">
+  <label style="font-weight:bold;font-size:13px" id="t-countrySearchLabel">🔎 Search Your Country - If not listed, type it:</label>
+  <div style="display:flex;gap:6px;margin-top:6px">
+    <input id="countrySearch" list="countryList" placeholder="🔎 Type: Somalia, Chad, Yemen, Bhutan, Fiji, Iceland...">
+    <datalist id="countryList"><option value="Somalia"><option value="Chad"><option value="Yemen"><option value="Bhutan"><option value="Fiji"><option value="Iceland"><option value="Ireland"><option value="Norway"><option value="Finland"><option value="Denmark"><option value="Greece"><option value="Ukraine"><option value="Belarus"><option value="Serbia"><option value="Croatia"><option value="Bosnia"><option value="Albania"><option value="Armenia"><option value="Georgia"><option value="Kazakhstan"><option value="Kyrgyzstan"><option value="Tajikistan"><option value="Uzbekistan"><option value="Mongolia"><option value="Cambodia"><option value="Laos"><option value="Papua New Guinea"><option value="Jamaica"><option value="Haiti"><option value="Cuba"><option value="Peru"><option value="Chile"><option value="Ecuador"><option value="Bolivia"><option value="Uruguay"><option value="Paraguay"><option value="Guyana"><option value="Suriname"><option value="Lesotho"><option value="Eswatini"><option value="Botswana"><option value="Namibia"><option value="Angola"><option value="Gabon"><option value="Equatorial Guinea"><option value="Guinea"><option value="Sierra Leone"><option value="Liberia"><option value="Gambia"><option value="Guinea-Bissau"><option value="Cape Verde"><option value="Mauritania"><option value="Niger"><option value="Burkina Faso"><option value="Central African Republic"><option value="Djibouti"><option value="Eritrea"><option value="Comoros"><option value="Madagascar"><option value="Mauritius"><option value="Seychelles"><option value="Sao Tome"><option value="Afghanistan"><option value="North Korea"><option value="Taiwan"><option value="Hong Kong"><option value="Macau"><option value="Brunei"><option value="Timor"><option value="Maldives"><option value="Bahrain"><option value="Kuwait"><option value="Oman"><option value="Jordan"><option value="Lebanon"><option value="Syria"><option value="Palestine"><option value="Israel"><option value="Cyprus"><option value="Malta"><option value="Luxembourg"><option value="Monaco"><option value="Andorra"><option value="Liechtenstein"><option value="San Marino"><option value="Vatican"><option value="Estonia"><option value="Latvia"><option value="Lithuania"><option value="Slovenia"><option value="Slovakia"><option value="Hungary"><option value="Bulgaria"><option value="Moldova"><option value="Montenegro"><option value="North Macedonia"><option value="Kosovo"><option value="Belize"><option value="Guatemala"><option value="Honduras"><option value="El Salvador"><option value="Nicaragua"><option value="Costa Rica"><option value="Panama"><option value="Dominican Republic"><option value="Puerto Rico"><option value="Trinidad"><option value="Barbados"><option value="Bahamas"><option value="Grenada"><option value="Saint Lucia"><option value="New Zealand"><option value="Fiji"><option value="Samoa"><option value="Tonga"><option value="Vanuatu"><option value="Solomon Islands"></datalist>
+    <button style="background:#16a34a;color:white;min-width:110px" onclick="searchCountry()">🔎 Find + Go On Map</button>
+  </div>
+  <p id="countrySearchStatus" style="font-size:12px;color:#666;margin:4px 0 0">Type your country, tap Find - Map will fly there, even if not in list.</p>
+</div>
+<div class="topbar">
+  <select id="country" onchange="changeCountry()">
+    <option value="AF|AFN">🇦🇫 Afghanistan - AFN</option><option value="AL|ALL">🇦🇱 Albania - ALL</option><option value="DZ|DZD">🇩🇿 Algeria - DZD</option><option value="AO|AOA">🇦🇴 Angola - AOA</option><option value="AR|ARS">🇦🇷 Argentina - ARS</option><option value="AU|AUD">🇦🇺 Australia - AUD</option><option value="AT|EUR">🇦🇹 Austria - EUR</option><option value="BD|BDT">🇧🇩 Bangladesh - BDT</option><option value="BE|EUR">🇧🇪 Belgium - EUR</option><option value="BJ|CFA">🇧🇯 Benin - CFA</option><option value="BR|BRL">🇧🇷 Brazil - BRL</option><option value="BI|BIF">🇧🇮 Burundi - BIF</option><option value="CM|CFA">🇨🇲 Cameroon - CFA</option><option value="CA|CAD">🇨🇦 Canada - CAD</option><option value="CD|CDF">🇨🇩 Congo DRC - CDF</option><option value="CG|CFA">🇨🇬 Congo - CFA</option><option value="CI|CFA">🇨🇮 Côte d'Ivoire - CFA</option><option value="CN|CNY">🇨🇳 China - CNY</option><option value="CO|COP">🇨🇴 Colombia - COP</option><option value="EG|EGP">🇪🇬 Egypt - EGP</option><option value="ET|ETB">🇪🇹 Ethiopia - ETB</option><option value="FR|EUR">🇫🇷 France - EUR</option><option value="DE|EUR">🇩🇪 Germany - EUR</option><option value="GH|GHS">🇬🇭 Ghana - GHS</option><option value="IN|INR">🇮🇳 India - INR</option><option value="ID|IDR">🇮🇩 Indonesia - IDR</option><option value="IR|IRR">🇮🇷 Iran - IRR</option><option value="IQ|IQD">🇮🇶 Iraq - IQD</option><option value="IT|EUR">🇮🇹 Italy - EUR</option><option value="JP|JPY">🇯🇵 Japan - JPY</option><option value="KE|KSH">🇰🇪 Kenya - KSH</option><option value="KR|KRW">🇰🇷 South Korea - KRW</option><option value="MW|MWK">🇲🇼 Malawi - MWK</option><option value="MY|MYR">🇲🇾 Malaysia - MYR</option><option value="ML|CFA">🇲🇱 Mali - CFA</option><option value="MX|MXN">🇲🇽 Mexico - MXN</option><option value="MA|MAD">🇲🇦 Morocco - MAD</option><option value="MZ|MZN">🇲🇿 Mozambique - MZN</option><option value="MM|MMK">🇲🇲 Myanmar - MMK</option><option value="NP|NPR">🇳🇵 Nepal - NPR</option><option value="NL|EUR">🇳🇱 Netherlands - EUR</option><option value="NG|NGN">🇳🇬 Nigeria - NGN</option><option value="PK|PKR">🇵🇰 Pakistan - PKR</option><option value="PH|PHP">🇵🇭 Philippines - PHP</option><option value="PL|PLN">🇵🇱 Poland - PLN</option><option value="PT|EUR">🇵🇹 Portugal - EUR</option><option value="QA|QAR">🇶🇦 Qatar - QAR</option><option value="RO|RON">🇷🇴 Romania - RON</option><option value="RW|RWF">🇷🇼 Rwanda - RWF</option><option value="SA|SAR">🇸🇦 Saudi Arabia - SAR</option><option value="SN|CFA">🇸🇳 Senegal - CFA</option><option value="SG|SGD">🇸🇬 Singapore - SGD</option><option value="SO|SOS">🇸🇴 Somalia - SOS</option><option value="ZA|ZAR">🇿🇦 South Africa - ZAR</option><option value="SS|SSP">🇸🇸 South Sudan - SSP</option><option value="ES|EUR">🇪🇸 Spain - EUR</option><option value="LK|LKR">🇱🇰 Sri Lanka - LKR</option><option value="SD|SDG">🇸🇩 Sudan - SDG</option><option value="SE|SEK">🇸🇪 Sweden - SEK</option><option value="CH|CHF">🇨🇭 Switzerland - CHF</option><option value="TZ|TZS">🇹🇿 Tanzania - TZS</option><option value="TH|THB">🇹🇭 Thailand - THB</option><option value="TG|CFA">🇹🇬 Togo - CFA</option><option value="TR|TRY">🇹🇷 Turkey - TRY</option><option value="UG|UGX" selected>🇺🇬 Uganda - UGX</option><option value="UA|UAH">🇺🇦 Ukraine - UAH</option><option value="AE|AED">🇦🇪 UAE - AED</option><option value="UK|GBP">🇬🇧 UK - GBP</option><option value="US|USD">🇺🇸 USA - USD</option><option value="VE|VES">🇻🇪 Venezuela - VES</option><option value="VN|VND">🇻🇳 Vietnam - VND</option><option value="YE|YER">🇾🇪 Yemen - YER</option><option value="ZM|ZMW">🇿🇲 Zambia - ZMW</option><option value="ZW|ZWL">🇿🇼 Zimbabwe - ZWL</option>
+  </select>
+  <select id="lang" onchange="changeLang()">
+    <option value="en" selected>English</option><option value="sw">Kiswahili</option><option value="runy">Runyankole</option><option value="rutooro">Rutooro - Tooro</option><option value="tr">Turkish</option>
+  </select>
+</div>
+<div class="langBox">
+  <label id="t-typeLangLabel" style="font-size:13px;font-weight:bold">Don't find your language? Type it here:</label>
+  <div style="display:flex;gap:6px;margin-top:6px">
+    <input id="customLang" placeholder="Type: Luo, Acholi, Lugbara, Ateso, Albanian, Greek...">
+    <button style="background:#2563eb;color:white;min-width:110px" onclick="translateToCustomLang()">Translate 🌍</button>
+  </div>
+  <p id="customLangStatus" style="font-size:12px;color:#666;margin:4px 0 0">Whole page will turn to that language.</p>
+</div>
+<div class="priceBox">
+  <b>💰 KAZI Prices - SAME VALUE EVERYWHERE - NO CHEATING:</b><br>
+  ⚡ <b>Gig = <span id="pGig">5,000</span> <span class="cur">UGX</span></b> - 1 Hour / 1 Day job<br>
+  🛠️ <b>Informal = <span id="pInf">12,000</span> <span class="cur">UGX</span></b> - Maid, Boda, Fundi, Hair<br>
+  💼 <b>Office = <span id="pOff">45,000</span> <span class="cur">UGX</span></b> - Teacher, Nurse, Cybersecurity, Software Engineer<br>
+</div>
+<div class="mapBox">
+  <h3 style="margin:0" id="t-mapTitle">🗺️ World Map - Jobs Near You</h3>
+  <p style="font-size:12px;color:#666;margin:4px 0" id="t-mapSub">We only show TOWN, never your exact house.</p>
+  <div id="map"></div>
+  <button class="btn-blue" id="t-nearBtn" onclick="findNearMe()">📍 Find Jobs Near Me</button>
+  <button class="btn-green" style="margin-top:8px;background:#f59e0b" id="t-worldBtn" onclick="showWorld()">🌍 Show Whole World</button>
+  <div class="distanceBtns">
+    <button id="dist0" class="active" onclick="setDistance(0)">🌍 All</button><button id="dist5" onclick="setDistance(5)">5km</button><button id="dist10" onclick="setDistance(10)">10km</button><button id="dist25" onclick="setDistance(25)">25km</button><button id="dist50" onclick="setDistance(50)">50km</button>
+  </div>
+  <p id="distInfo" style="font-size:13px;color:#666;margin:8px 0 0">Showing: All jobs worldwide.</p>
+</div>
+<div class="warning" id="t-warning">⚠️ Safety: Only put Town - e.g "Kabwohe". Never put house number.</div>
+<div style="padding:0 10px">
+  <input id="search" placeholder="🔍 Search: Maid, Driver, Teacher, Cybersecurity..." oninput="renderJobs();renderGigs()">
+  <div class="jobCat">
+    <button class="active" onclick="filterCat('All', this)">All Jobs</button><button onclick="filterCat('Home', this)">🏠 Home</button><button onclick="filterCat('Building', this)">🏗️ Building</button><button onclick="filterCat('Street', this)">🛵 Street</button><button onclick="filterCat('Farm', this)">🌾 Farm</button><button onclick="filterCat('Formal', this)">💼 Formal</button><button onclick="filterCat('Other', this)">✨ Other</button><button onclick="filterCat('Gig', this)">⚡ Gigs</button>
+  </div>
+</div>
+<div class="tabs">
+  <button id="tabJobs" class="active" onclick="showTab('jobs')"><span id="t-jobs">Find Jobs</span></button><button id="tabWorkers" onclick="showTab('workers')"><span id="t-workers">Find Workers</span></button><button id="tabGigs" onclick="showTab('gigs')"><span>⚡ Gigs</span></button><button id="tabPost" onclick="showTab('post')"><span id="t-post">Post FREE</span></button>
+</div>
+<div id="viewJobs"></div><div id="viewWorkers" class="hidden"></div><div id="viewGigs" class="hidden"></div>
+<div id="viewPost" class="hidden">
+  <div class="card">
+    <h3 id="t-postTitle">Post a Job / Post Yourself - FREE</h3>
+    <label id="t-jobTypeLabel" style="font-weight:bold">What type of work? * - KAZI will auto-check from Job Name</label>
+    <div class="typeBtns">
+      <button id="btnCasual" class="active" style="background:#dcfce7" onclick="setJobType('Casual')">🛠️ CASUAL / INFORMAL<br><span style="font-size:11px">Maid, Boda, Fundi, Hair</span></button>
+      <button id="btnOffice" style="background:#dbeafe" onclick="setJobType('Office')">💼 OFFICE / FORMAL<br><span style="font-size:11px">Teacher, Nurse, Cybersecurity, Software Engineer</span></button>
+    </div>
+    <div id="officeLockMsg" class="officeLock">🔒 This job is OFFICE - KAZI locked it to OFFICE. You cannot change to Casual.</div>
+    <label id="t-jobOrGigLabel">Is this a Job or a Gig?</label>
+    <select id="postKind"><option value="Job" id="t-fullJobOpt">💼 Full Job - Long term</option><option value="Gig" id="t-gigOpt">⚡ Gig - 1 Hour / 1 Day only</option></select><br><br>
+    <label id="t-gigDurationLabel">How long is Gig? (Only if Gig)</label>
+    <select id="pGigDuration"><option value="1 hour" id="t-dur1h">1 Hour</option><option value="2 hours" id="t-dur2h">2 Hours</option><option value="Half Day" id="t-durHalf">Half Day</option><option value="1 day" id="t-dur1d">1 Day</option><option value="1 week" id="t-dur1w">1 Week</option></select><br><br>
+    <select id="postType"><option id="t-empOpt" value="Employer">Employer - I need a worker</option><option id="t-wrkOpt" value="Worker">Worker - I need a job</option></select><br><br>
+    <div style="background:#f0fdf4;padding:10px;border-radius:10px">
+      <b id="t-personalTitle">1. PERSONAL DETAILS</b><br><br>
+      <label><span id="t-nameLabel">Full Name</span> <span class="required">*</span></label>
+      <input id="pName" placeholder="Full Name - e.g Mary Nakato"><div id="errName" class="error">❌ Please write REAL Full Name</div><br><br>
+      <label><span id="t-phoneLabel">Phone / WhatsApp</span> <span class="required">*</span></label>
+      <input id="pPhone" placeholder="Phone / WhatsApp - e.g 0746123456"><div id="errPhone" class="error">❌ Please write REAL phone - at least 10 digits</div><br>
+    </div><br>
+    <div id="officeRequiredNote" class="hidden" style="background:#fee2e2;padding:10px;border-radius:10px;font-weight:bold;color:#991b1b;font-size:13px">🔒 OFFICE JOB - You MUST fill BOTH Company Details AND CV below. Cannot skip! Cannot avoid!</div><br>
+    <div id="companyBox" class="hidden" style="background:#eff6ff;padding:10px;border-radius:10px">
+      <b id="t-companyTitle">2. COMPANY DETAILS (For Office Jobs Only - REQUIRED)</b><br><br>
+      <label><span id="t-compNameLabel">Company / School / Office Name</span> <span class="required">*</span></label>
+      <input id="pCompany" placeholder="e.g Kabwohe Primary School, ABC Company"><div id="errCompany" class="error">❌ Office: Company Name is REQUIRED - Cannot avoid!</div><br><br>
+      <label><span id="t-compLocLabel">Company Location / Town</span> <span class="required">*</span></label>
+      <input id="pCompanyLoc" placeholder="e.g Kabwohe Town, Near Market"><div id="errCompanyLoc" class="error">❌ Office: Company Location is REQUIRED!</div><br><br>
+      <label><span id="t-compPhoneLabel">Company Phone / Email</span> <span class="required">*</span></label>
+      <input id="pCompanyPhone" placeholder="Company Phone or Email"><div id="errCompanyPhone" class="error">❌ Office: Company Phone / Email is REQUIRED!</div><br><br>
+      <label><span id="t-compRegLabel">Company Registration / License (if any)</span> <span class="optional">(Optional)</span></label>
+      <input id="pCompanyReg" placeholder="Optional - Registration number"><br>
+    </div><br>
+    <div id="cvBox" class="hidden" style="background:#fef3c7;padding:10px;border-radius:10px">
+      <b id="t-cvTitle">3. YOUR CV (For Office Jobs Only - REQUIRED)</b><br>
+      <p style="font-size:12px" id="t-cvNote">Office workers must put CV. Choose one - Cannot skip!</p>
+      <label><span id="t-cvLinkLabel">CV Link (Google Drive / WhatsApp / PDF Link)</span> <span class="required">*</span></label>
+      <input id="pCVLink" placeholder="Paste CV link here"><br><br>
+      <label><span id="t-cvTextLabel">Or Write Your CV Here</span></label>
+      <input id="pCVText" placeholder="e.g I studied at... I worked at... 3 years..."><div id="errCV" class="error">❌ Office: CV is REQUIRED - Put Link OR Write CV OR Upload File!</div><br><br>
+      <label><span id="t-cvFileLabel">Or Upload CV File (PDF / Photo)</span></label>
+      <input type="file" id="pCVFile" accept=".pdf,.doc,.docx,image/*"><br>
+    </div><br>
+    <label><span id="t-jobLabel">What Job?</span> <span class="required">*</span> - Type ANY job, e.g Cybersecurity, TikToker</label>
+    <input id="pJob" list="allJobsList" placeholder="Type: Maid, Hairdresser, Fundi, Cybersecurity, Software Engineer..." oninput="autoDetectJobType()"><div id="errJob" class="error">❌ Please choose a Job</div><br>
+    <datalist id="allJobsList"></datalist><br>
+    <label><span id="t-cityLabel">Your City / Town</span> <span class="required">*</span> - TYPE ANY CITY</label>
+    <input id="pCity" list="cityList" placeholder="Type your city: Kabwohe, Kampala, Nairobi, London, Addis Ababa...">
+    <datalist id="cityList"><option value="Kabwohe"><option value="Mbarara"><option value="Kampala"><option value="Jinja"><option value="Gulu"><option value="Addis Ababa"><option value="Adama"><option value="Hawassa"><option value="Nairobi"><option value="Mombasa"><option value="Dar es Salaam"><option value="Kigali"><option value="Lagos"><option value="Accra"><option value="Delhi"><option value="Mumbai"><option value="Lahore"><option value="Manila"><option value="Jakarta"><option value="Bangkok"><option value="London"><option value="Paris"><option value="Berlin"><option value="Istanbul"><option value="Ankara"><option value="New York"><option value="Toronto"><option value="Dubai"><option value="Riyadh"><option value="Johannesburg"></datalist><br><br>
+    <label style="font-size:13px"><input type="checkbox" id="showOnMap" checked style="width:auto"> <span id="t-showMapLabel">✅ YES, show my TOWN on World Map</span></label><br><br>
+    <label><span id="t-payLabel">Pay</span> <span class="optional">(Optional)</span></label>
+    <input id="pPay" placeholder="Pay - e.g 15000 per day"><br><br>
+    <label><span id="t-descLabel">Describe Work / Skills</span> <span class="optional">(Optional)</span></label>
+    <input id="pDesc" placeholder="Describe work / Skills - e.g 5 years experience"><br><br>
+    <button class="btn-green" id="t-postBtn" onclick="postJob()">POST FREE ✅ + SHOW ON MAP</button>
+    <p style="font-size:12px;color:#666;margin-top:8px" id="t-codeNote">After posting, we give you SECRET DELETE CODE. Save it!</p>
+  </div>
+</div>
+<!-- STOP HERE FOR PART 1 - DO NOT ADD </html> YET - PART 2 COMES NEXT -->
+  <script>
+window.onerror = function(msg, src, line){ var b=document.getElementById('errBox'); if(b){ b.style.display='block'; b.innerText='⚠️ Error on line '+line+': '+msg; } };
+try{
+var ALL_JOBS = [
+  {name:"Maid", cat:"Home"}, {name:"House Boy", cat:"Home"}, {name:"Babysitter / Nanny", cat:"Home"},
+  {name:"House Cook", cat:"Home"}, {name:"Cleaner", cat:"Home"}, {name:"Gardener", cat:"Home"},
+  {name:"Laundry / Ironing", cat:"Home"}, {name:"Pet Care / Dog Walker", cat:"Home"},
+  {name:"Housekeeper", cat:"Home"}, {name:"Elderly Care", cat:"Home"}, {name:"Compound Cleaner", cat:"Home"},
+  {name:"Shamba Boy", cat:"Home"}, {name:"Mama Fua", cat:"Home"}, {name:"Child Minder", cat:"Home"}, {name:"Domestic Helper", cat:"Home"},
+  {name:"Fundi / Mason", cat:"Building"}, {name:"Carpenter", cat:"Building"}, {name:"Electrician", cat:"Building"},
+  {name:"Plumber", cat:"Building"}, {name:"Painter", cat:"Building"}, {name:"Welder", cat:"Building"},
+  {name:"Tile Fixer", cat:"Building"}, {name:"Roofer", cat:"Building"}, {name:"Builder", cat:"Building"},
+  {name:"Furniture Maker", cat:"Building"}, {name:"Handyman", cat:"Building"}, {name:"Glass Fixer", cat:"Building"},
+  {name:"Gate Maker", cat:"Building"}, {name:"Interior Designer", cat:"Building"},
+  {name:"Boda Rider", cat:"Street"}, {name:"Taxi Driver", cat:"Street"}, {name:"Truck Driver", cat:"Street"},
+  {name:"Delivery Rider", cat:"Street"}, {name:"Market Vendor", cat:"Street"}, {name:"Hawker", cat:"Street"},
+  {name:"Hairdresser", cat:"Street"}, {name:"Barber", cat:"Street"}, {name:"Salon Worker", cat:"Street"},
+  {name:"Tailor / Designer", cat:"Street"}, {name:"Shoe Repair", cat:"Street"}, {name:"Mechanic", cat:"Street"},
+  {name:"Car Wash", cat:"Street"}, {name:"Street Food Seller", cat:"Street"}, {name:"Chapati / Rolex Maker", cat:"Street"},
+  {name:"Phone Repair", cat:"Street"}, {name:"Computer Repair", cat:"Street"}, {name:"Photographer", cat:"Street"},
+  {name:"DJ / MC", cat:"Street"}, {name:"Uber / Bolt Driver", cat:"Street"},
+  {name:"Farm Worker", cat:"Farm"}, {name:"Digging / Planting", cat:"Farm"}, {name:"Cattle Keeper", cat:"Farm"},
+  {name:"Milker", cat:"Farm"}, {name:"Charcoal Seller", cat:"Farm"}, {name:"Firewood Seller", cat:"Farm"},
+  {name:"Brick Maker", cat:"Farm"}, {name:"Sand Seller", cat:"Farm"}, {name:"Water Seller", cat:"Farm"},
+  {name:"Vet / Animal Doctor", cat:"Farm"}, {name:"Fishing", cat:"Farm"}, {name:"Poultry Keeper", cat:"Farm"},
+  {name:"Teacher", cat:"Formal"}, {name:"Nurse", cat:"Formal"}, {name:"Doctor", cat:"Formal"},
+  {name:"Midwife", cat:"Formal"}, {name:"Pharmacist", cat:"Formal"}, {name:"Lab Tech", cat:"Formal"},
+  {name:"Accountant", cat:"Formal"}, {name:"Cashier", cat:"Formal"}, {name:"Bank Worker", cat:"Formal"},
+  {name:"Secretary", cat:"Formal"}, {name:"Police", cat:"Formal"}, {name:"Soldier", cat:"Formal"},
+  {name:"Security Guard", cat:"Formal"}, {name:"Engineer", cat:"Formal"}, {name:"IT / Computer", cat:"Formal"},
+  {name:"Cook / Chef", cat:"Formal"}, {name:"Waiter / Waitress", cat:"Formal"}, {name:"Shop Attendant", cat:"Formal"},
+  {name:"Salesperson", cat:"Formal"}, {name:"Receptionist", cat:"Formal"},
+  {name:"Cybersecurity", cat:"Formal"}, {name:"IT Support", cat:"Formal"}, {name:"Web Developer", cat:"Formal"},
+  {name:"Graphic Designer", cat:"Formal"}, {name:"Social Media Manager", cat:"Formal"},
+  {name:"Software Engineer", cat:"Formal"}, {name:"Software Developer", cat:"Formal"},
+  {name:"YouTuber / TikToker", cat:"Other"}, {name:"Content Creator", cat:"Other"},
+  {name:"Crypto Trader", cat:"Other"}, {name:"AI Worker", cat:"Other"},
+  {name:"Data Entry", cat:"Other"}, {name:"Virtual Assistant", cat:"Other"},
+  {name:"Translator", cat:"Other"}, {name:"Tutor Online", cat:"Other"}, {name:"Other", cat:"Other"}
+];
+function fillJobsList(){ var el=document.getElementById('allJobsList'); if(el) el.innerHTML = ALL_JOBS.map(function(j){ return '<option value="'+j.name+'">'; }).join(''); }
+var activeCat = 'All';
+function filterCat(cat, btn){ activeCat = cat; document.querySelectorAll('.jobCat button').forEach(function(b){ b.classList.remove('active'); }); if(btn) btn.classList.add('active'); renderJobs(); renderGigs(); if(cat==='Gig') showTab('gigs'); }
+var OFFICE_KEYWORDS = ["teacher","lecturer","professor","tutor","nurse","doctor","physician","surgeon","midwife","pharmacist","pharmacy","lab tech","lab technician","accountant","auditor","bank","cashier","secretary","receptionist","police","soldier","security guard","engineer","software","developer","programmer","cyber","cybersecurity","it support","web developer","graphic designer","designer","social media manager","manager","supervisor","lawyer","advocate","judge","clerk","officer","analyst","data scientist","scientist","architect","consultant","marketing manager","sales manager","hr","human resource","finance","chef","cook","waiter","waitress","shop attendant","salesperson","physiotherapist","dentist","optician","veterinary","veterinarian","pilot","air hostess","cabin crew","journalist","editor","writer","translator","project manager","product manager","business","entrepreneur","director","principal","head teacher","headteacher","dean","registrar","librarian","counsellor","counselor","therapist","psychologist","social worker","technician"];
+function isOfficeJob(jobName){ if(!jobName) return false; var lower = jobName.toLowerCase().trim(); var found = null; for(var i=0;i<ALL_JOBS.length;i++){ if(ALL_JOBS[i].name.toLowerCase()===lower) found=ALL_JOBS[i]; } if(found && found.cat==="Formal") return true; for(var k=0;k<OFFICE_KEYWORDS.length;k++){ if(lower.indexOf(OFFICE_KEYWORDS[k])!==-1) return true; } return false; }
+function getRealJobType(job){ if(job && job.type!=="Gig" && !job.isGig){ if(isOfficeJob(job.job)) return "Office"; } if(job && (job.type==="Gig" || job.isGig)) return "Gig"; return job ? (job.jobType || "Casual") : "Casual"; }
+function autoDetectJobType(){ var jobVal = document.getElementById('pJob').value.trim(); var kind = document.getElementById('postKind').value; var lockMsg = document.getElementById('officeLockMsg'); if(kind==="Gig"){ lockMsg.style.display="none"; document.getElementById('btnCasual').classList.remove('locked'); return; } if(isOfficeJob(jobVal)){ jobType = "Office"; document.getElementById('btnOffice').classList.add('active'); document.getElementById('btnCasual').classList.remove('active'); document.getElementById('btnCasual').classList.add('locked'); lockMsg.style.display="block"; lockMsg.innerText = "🔒 '"+jobVal+"' is OFFICE - KAZI locked it to OFFICE ("+getPriceLabel({jobType:'Office', job:jobVal})+"). You cannot change to Casual."; updateOfficeForms(); } else { document.getElementById('btnCasual').classList.remove('locked'); lockMsg.style.display="none"; } }
+var PRICE_GIG_UGX = 5000; var PRICE_INFORMAL_UGX = 12000; var PRICE_OFFICE_UGX = 45000;
+var UGX_PER_UNIT = { UGX:1, USD:3700, EUR:4020, GBP:4680, CHF:4180, CAD:2700, AUD:2450, SGD:2760, AED:1007, QAR:1016, SAR:986, KSH:28.5, TZS:1.48, RWF:2.6, BIF:1.28, ETB:28.4, SOS:6.4, SSP:0.85, SDG:6.1, EGP:76, MAD:405, DZD:27, CFA:6.1, NGN:2.46, GHS:240, ZAR:200, ZMW:140, MWK:2.15, MZN:58, AOA:4.1, INR:44, BDT:33, PKR:13.2, NPR:27.5, LKR:12.3, MMK:1.76, THB:105, MYR:830, IDR:0.23, PHP:64, VND:0.145, CNY:515, JPY:24.6, KRW:2.7, BRL:670, MXN:215, ARS:2.8, COP:0.86, VES:25, PLN:930, RON:810, SEK:345, ALL:42, AFN:52, IRR:0.088, IQD:2.82, TRY:85, UAH:89, YER:15, ZWL:0.15 };
+function formatMoney(amount, currency){ if(amount < 10) return amount.toFixed(2).replace(/\.00$/,''); if(amount < 100) return Math.round(amount).toString(); if(amount < 1000) return (Math.round(amount/10)*10).toString(); if(amount < 10000) return (Math.round(amount/100)*100).toString(); return Math.round(amount).toLocaleString('en-US'); }
+function convertPrice(baseUGX, currency){ var rate = UGX_PER_UNIT[currency] || 1; return baseUGX / rate; }
+function getUnlockPrice(job, currency){ currency = currency || currentCurrency; var realType = getRealJobType(job); var base = PRICE_INFORMAL_UGX; if(realType==="Gig") base = PRICE_GIG_UGX; else if(realType==="Office") base = PRICE_OFFICE_UGX; else base = PRICE_INFORMAL_UGX; var converted = convertPrice(base, currency); if(converted < 10) return Math.round(converted*100)/100; if(converted < 100) return Math.round(converted); if(converted < 1000) return Math.round(converted/10)*10; return Math.round(converted/100)*100; }
+function getPriceLabel(job){ var price = getUnlockPrice(job); return formatMoney(price, currentCurrency) + " " + currentCurrency; }
+function updatePriceBox(){ try{ document.getElementById('pGig').innerText = formatMoney(getUnlockPrice({type:'Gig'}), currentCurrency); document.getElementById('pInf').innerText = formatMoney(getUnlockPrice({jobType:'Casual'}), currentCurrency); document.getElementById('pOff').innerText = formatMoney(getUnlockPrice({jobType:'Office', job:'Teacher'}), currentCurrency); document.querySelectorAll('.cur').forEach(function(el){ el.innerText = currentCurrency; }); }catch(e){} }
+var jobType = 'Casual';
+function setJobType(type){ var jobVal = document.getElementById('pJob') ? document.getElementById('pJob').value.trim() : ""; var kind = document.getElementById('postKind') ? document.getElementById('postKind').value : "Job"; if(kind!=="Gig" && type==="Casual" && isOfficeJob(jobVal)){ alert("❌ STOP! '"+jobVal+"' is an OFFICE job. You cannot post it as CASUAL. It must be OFFICE - "+getPriceLabel({jobType:'Office', job:jobVal})); return; } jobType = type; document.getElementById('btnCasual').classList.toggle('active', type==='Casual'); document.getElementById('btnOffice').classList.toggle('active', type==='Office'); updateOfficeForms(); }
+function updateOfficeForms(){ var isOffice = jobType==='Office'; document.getElementById('companyBox').classList.toggle('hidden', !isOffice); document.getElementById('cvBox').classList.toggle('hidden', !isOffice); document.getElementById('officeRequiredNote').classList.toggle('hidden', !isOffice); }
+document.addEventListener('change', function(e){ if(e.target.id==='postType') updateOfficeForms(); if(e.target.id==='postKind') autoDetectJobType(); });
+var myLat = null, myLng = null; var maxDistance = 0;
+function getDistanceKm(lat1, lng1, lat2, lng2){ var R = 6371; var dLat = (lat2-lat1)*Math.PI/180; var dLng = (lng2-lng1)*Math.PI/180; var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2); var c = 2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); return R*c; }
+function setDistance(km){ if(km > 0 && myLat===null){ alert("First click 'Find Jobs Near Me' then click "+km+"km."); findNearMe(); return; } maxDistance = km; [0,5,10,25,50].forEach(function(d){ document.getElementById('dist'+d).classList.toggle('active', d===km); }); if(km===0) document.getElementById('distInfo').innerText = "Showing: All jobs worldwide."; else document.getElementById('distInfo').innerText = "Showing: Only jobs within "+km+"km of you."; renderJobs(); }
+var CITY_COORDS = {"Kabwohe": [-0.55, 30.15], "Mbarara": [-0.61, 30.65], "Kampala": [0.34, 32.58], "Addis Ababa": [9.00, 38.74], "Adama": [8.54, 39.27], "Hawassa": [7.05, 38.47], "Nairobi": [-1.29, 36.82], "Mombasa": [-4.05, 39.66], "Dar es Salaam": [-6.79, 39.20], "Kigali": [-1.94, 29.87], "Lagos": [6.45, 3.39], "Accra": [5.60, -0.18], "Delhi": [28.61, 77.21], "Mumbai": [19.07, 72.87], "Lahore": [31.54, 74.34], "Manila": [14.60, 120.98], "Jakarta": [-6.20, 106.84], "Bangkok": [13.75, 100.50], "London": [51.50, -0.12], "Paris": [48.85, 2.35], "Berlin": [52.52, 13.40], "Istanbul": [41.00, 28.97], "Ankara": [39.93, 32.85], "New York": [40.71, -74.00], "Toronto": [43.65, -79.38], "Dubai": [25.20, 55.27], "Riyadh": [24.71, 46.67], "Johannesburg": [-26.20, 28.04]};
+var COUNTRY_COORDS = {"AF":[34.55,69.17],"AL":[41.15,20.16],"DZ":[28.03,1.65],"AO":[-11.20,17.87],"AR":[-38.41,-63.61],"AU":[-25.27,133.77],"AT":[47.51,14.55],"BD":[23.68,90.35],"BE":[50.50,4.46],"BJ":[9.30,2.31],"BR":[-14.23,-51.92],"BI":[-3.37,29.91],"CM":[7.36,12.35],"CA":[56.13,-106.34],"CD":[-4.03,21.75],"CG":[-0.22,15.82],"CI":[7.53,-5.54],"CN":[35.86,104.19],"CO":[4.57,-74.29],"EG":[26.82,30.80],"ET":[9.14,40.48],"FR":[46.22,2.21],"DE":[51.16,10.45],"GH":[7.94,-1.02],"IN":[20.59,78.96],"ID":[-0.78,113.92],"IR":[32.42,53.68],"IQ":[33.22,43.67],"IT":[41.87,12.56],"JP":[36.20,138.25],"KE":[0.02,37.90],"KR":[35.90,127.76],"MW":[-13.25,34.30],"MY":[4.21,101.97],"ML":[17.57,-3.99],"MX":[23.63,-102.55],"MA":[31.79,-7.09],"MZ":[-18.66,35.52],"MM":[21.91,95.95],"NP":[28.39,84.12],"NL":[52.13,5.29],"NG":[9.08,8.67],"PK":[30.37,69.34],"PH":[12.87,121.77],"PL":[51.91,19.14],"PT":[39.39,-8.22],"QA":[25.35,51.18],"RO":[45.94,25.96],"RW":[-1.94,29.87],"SA":[23.88,45.07],"SN":[14.49,-14.45],"SG":[1.35,103.81],"SO":[5.15,46.19],"ZA":[-30.55,22.93],"SS":[6.87,31.30],"ES":[40.46,-3.74],"LK":[7.87,80.77],"SD":[12.86,30.21],"SE":[60.12,18.64],"CH":[46.81,8.22],"TZ":[-6.36,34.88],"TH":[15.87,100.99],"TG":[8.61,0.80],"TR":[38.96,35.24],"UG":[1.37,32.29],"UA":[48.37,31.16],"AE":[23.41,53.84],"UK":[55.37,-3.43],"US":[37.09,-95.71],"VE":[6.42,-66.58],"VN":[14.05,108.27],"YE":[15.55,47.51],"ZM":[-13.13,27.84],"ZW":[-19.01,29.15]};
+function getCoordsFromLocation(locText){ for(var city in CITY_COORDS){ if(locText.toLowerCase().indexOf(city.toLowerCase())!==-1) return CITY_COORDS[city]; } return null; }
+async function findCityCoords(cityName){ if(CITY_COORDS[cityName]) return CITY_COORDS[cityName]; try{ var res = await fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(cityName)+'&limit=1'); var data = await res.json(); if(data && data[0]) return [parseFloat(data[0].lat), parseFloat(data[0].lon)]; }catch(e){} return [0.34, 32.58]; }
+var map = null; try{ map = L.map('map').setView([1.37, 32.29], 6); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap'}).addTo(map); }catch(e){ document.getElementById('map').innerHTML='<p style="padding:20px">Map loading... Check internet. Jobs below still work.</p>'; }
+var markers = []; var myMarker = null;
+function updateMap(){ try{ if(!map) return; markers.forEach(function(m){ map.removeLayer(m); }); markers=[]; var visible = getFilteredJobs(); visible.forEach(function(j){ if(j.showOnMap===false) return; var coords = j.lat ? [j.lat, j.lng] : getCoordsFromLocation(j.loc) || [0.34, 32.58]; var safeLat = coords[0] + (Math.random()*0.02 - 0.01); var safeLng = coords[1] + (Math.random()*0.02 - 0.01); var marker = L.marker([safeLat, safeLng]).addTo(map).bindPopup('<b>'+j.job+' - '+j.name+'</b><br>📍 '+j.loc+'<br>💰 '+j.pay); markers.push(marker); }); }catch(e){} }
+function showWorld(){ if(map) map.setView([20, 0], 2); }
+function findNearMe(){ if(!navigator.geolocation){ alert("Your phone does not support location."); return; } navigator.geolocation.getCurrentPosition(function(pos){ myLat = pos.coords.latitude; myLng = pos.coords.longitude; if(map) map.setView([myLat, myLng], 12); if(myMarker && map) map.removeLayer(myMarker); if(map){ myMarker = L.marker([myLat, myLng]).addTo(map).bindPopup("📍 You are here (Only YOU see this)").openPopup(); } document.getElementById('distInfo').innerText = "Found you! Now click 10km to see jobs near you."; alert("Found you! Now click '10km' to see only near jobs."); renderJobs(); }, function(){ alert("You said NO to location. That's OK."); }); }
+async function searchCountry(){
+  var typed = document.getElementById('countrySearch').value.trim();
+  if(!typed){ alert("Type your country first - e.g Somalia, Chad, Fiji"); return; }
+  document.getElementById('countrySearchStatus').innerText = "Searching for " + typed + " on map...";
+  var sel = document.getElementById('country');
+  var found = false;
+  for(var i=0;i<sel.options.length;i++){
+    if(sel.options[i].text.toLowerCase().indexOf(typed.toLowerCase())!==-1){
+      sel.selectedIndex = i; changeCountry(); document.getElementById('countrySearchStatus').innerText = "✅ Found " + typed + " - Map flew there!"; found = true; break;
+    }
+  }
+  if(found) return;
+  try{
+    var res = await fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(typed)+'&limit=1');
+    var data = await res.json();
+    if(data && data[0]){
+      var lat = parseFloat(data[0].lat); var lng = parseFloat(data[0].lon);
+      var code = typed.slice(0,2).toUpperCase();
+      var opt = document.createElement('option');
+      opt.value = code + "|USD";
+      opt.text = "🌍 " + typed + " - USD (Custom)";
+      opt.selected = true;
+      sel.appendChild(opt);
+      currentCountry = code; currentCurrency = "USD";
+      COUNTRY_COORDS[code] = [lat, lng];
+      updatePriceBox();
+      if(map) map.setView([lat, lng], 6);
+      if(map) L.marker([lat, lng]).addTo(map).bindPopup("<b>" + typed + "</b><br>✅ Your country added!").openPopup();
+      document.getElementById('countrySearchStatus').innerText = "✅ " + typed + " was NOT in list - KAZI found it and added it! Map flew there. You can now post jobs in " + typed + ".";
+      renderJobs(); renderGigs();
+    } else {
+      document.getElementById('countrySearchStatus').innerText = "❌ Could not find " + typed + " - Check spelling, try e.g 'Chad' not 'Tchad'.";
+    }
+  }catch(e){ document.getElementById('countrySearchStatus').innerText = "❌ No internet - Try again."; }
+}
+var T = {
+ en:{mapTitle:"🗺️ World Map - Jobs Near You", mapSub:"We only show TOWN, never your exact house.", nearBtn:"📍 Find Jobs Near Me", worldBtn:"🌍 Show Whole World", warning:"⚠️ Safety: Only put Town - e.g Kabwohe. Never put house number.", jobs:"Find Jobs", workers:"Find Workers", post:"Post FREE", search:"🔍 Search: Maid, Driver, Teacher, Cybersecurity...", postTitle:"Post a Job / Post Yourself - FREE", unlock:"Unlock Phone - Pay", apply:"Apply on WhatsApp", paid:"PAID - Phone Unlocked", emp:"Employer - I need a worker", wrk:"Worker - I need a job", nameLabel:"Full Name", phoneLabel:"Phone / WhatsApp", jobLabel:"What Job?", cityLabel:"Your City / Town", payLabel:"Pay", descLabel:"Describe Work / Skills", postBtn:"POST FREE ✅ + SHOW ON MAP", codeNote:"After posting, we give you SECRET DELETE CODE. Save it!", typeLangLabel:"Don't find your language? Type it here:", personalTitle:"1. PERSONAL DETAILS", companyTitle:"2. COMPANY DETAILS (For Office Jobs Only - REQUIRED)", compNameLabel:"Company / School / Office Name", compLocLabel:"Company Location / Town", compPhoneLabel:"Company Phone / Email", compRegLabel:"Company Registration / License (if any)", cvTitle:"3. YOUR CV (For Office Jobs Only - REQUIRED)", cvLinkLabel:"CV Link (Google Drive / WhatsApp / PDF Link)", cvTextLabel:"Or Write Your CV Here", cvFileLabel:"Or Upload CV File (PDF / Photo)", jobTypeLabel:"What type of work?", showMapLabel:"✅ YES, show my TOWN on World Map", jobOrGigLabel:"Is this a Job or a Gig?", fullJobOpt:"💼 Full Job - Long term", gigOpt:"⚡ Gig - 1 Hour / 1 Day only", gigDurationLabel:"How long is Gig? (Only if Gig)", dur1h:"1 Hour", dur2h:"2 Hours", durHalf:"Half Day", dur1d:"1 Day", dur1w:"1 Week", cvNote:"Office workers must put CV. Choose one - Cannot skip!", countrySearchLabel:"🔎 Search Your Country - If not listed, type it:", officeRequiredNote:"🔒 OFFICE JOB - You MUST fill BOTH Company Details AND CV below. Cannot skip! Cannot avoid!"},
+ sw:{mapTitle:"🗺️ Ramani ya Dunia - Kazi Karibu Nawe", mapSub:"Tunaonyesha MJI tu, sio nyumba yako.", nearBtn:"📍 Tafuta Kazi Karibu Nami", worldBtn:"🌍 Onyesha Dunia Nzima", warning:"⚠️ Usalama: Weka MJI tu - mfano Kabwohe. Usiweke namba ya nyumba.", jobs:"Tafuta Kazi", workers:"Tafuta Wafanyakazi", post:"Chapisha BURE", search:"🔍 Tafuta: Mfanyakazi, Dereva...", postTitle:"Chapisha Kazi - BURE", unlock:"Fungua Simu - Lipa", apply:"Omba kwa WhatsApp", paid:"UMELIPA", emp:"Mwajiri - Nahitaji mfanyakazi", wrk:"Mfanyakazi - Nahitaji kazi", nameLabel:"Jina Kamili", phoneLabel:"Simu / WhatsApp", jobLabel:"Kazi Gani?", cityLabel:"Mji / Mji Wako", payLabel:"Mshahara", descLabel:"Eleza Kazi / Ujuzi", postBtn:"CHAPISHA BURE ✅ + ONYESHA KWENYE RAMANI", codeNote:"Baada ya kuchapisha, tunakupa CODE YA SIRI YA KUFUTA. Iweke!", typeLangLabel:"Hupati lugha yako? Iandike hapa:", personalTitle:"1. MAELEZO YA BINAFSI", companyTitle:"2. MAELEZO YA KAMPUNI (Kazi za Ofisini Tu - LAZIMA)", compNameLabel:"Jina la Kampuni / Shule / Ofisi", compLocLabel:"Mahali pa Kampuni / Mji", compPhoneLabel:"Simu ya Kampuni / Barua Pepe", compRegLabel:"Usajili wa Kampuni", cvTitle:"3. CV YAKO (Kazi za Ofisini Tu - LAZIMA)", cvLinkLabel:"Link ya CV", cvTextLabel:"Au Andika CV Yako Hapa", cvFileLabel:"Au Pakia Faili la CV", jobTypeLabel:"Aina gani ya kazi?", showMapLabel:"✅ NDIYO, onyesha MJI wangu kwenye Ramani", jobOrGigLabel:"Ni Kazi au Gig?", fullJobOpt:"💼 Kazi Kamili - Muda mrefu", gigOpt:"⚡ Gig - Saa 1 / Siku 1 tu", gigDurationLabel:"Gig ni muda gani? (Kama ni Gig tu)", dur1h:"Saa 1", dur2h:"Saa 2", durHalf:"Nusu Siku", dur1d:"Siku 1", dur1w:"Wiki 1", cvNote:"Wafanyakazi wa Ofisini lazima waweke CV. Chagua moja - Huwezi kuruka!", countrySearchLabel:"🔎 Tafuta Nchi Yako - Kama haipo, iandike:", officeRequiredNote:"🔒 KAZI YA OFISINI - LAZIMA ujaze Maelezo ya Kampuni NA CV hapa chini. Huwezi kuruka!"},
+ runy:{mapTitle:"🗺️ Maapu y'Ensi - Emirimo Ahiiri Niiwe", mapSub:"Nitworekya TAUNI yonka, tihariika yawe.", nearBtn:"📍 Shaba Emirimo Ahiiri Niiwe", worldBtn:"🌍 Yoreka Ensi Yoona", warning:"⚠️ Obusingye: Taamu TAUNI yonka - nk. Kabwohe. Otataamu namba y'eka.", jobs:"Shaba Emirimo", workers:"Shaba Abakozi", post:"Teekaho BUSA", search:"🔍 Shaba: Omukozi, Dereva...", postTitle:"Teekaho Omurimo - BUSA", unlock:"Guraho Esimu - Shashura", apply:"Saba aha WhatsApp", paid:"WASHASHURA", emp:"Omutandisi - Nshaba omukozi", wrk:"Omukozi - Nshaba omurimo", nameLabel:"Eizina Ryoona", phoneLabel:"Esimu / WhatsApp", jobLabel:"Omurimo Ki?", cityLabel:"Tauni Yawe", payLabel:"Empiiha", descLabel:"Shoborora Omurimo", postBtn:"TEEKA BUSA ✅ + YOREKA HA MAAPU", codeNote:"Bwomara kuteekaho, nitukuha CODE Y'OKWIIHA. Yibike!", typeLangLabel:"Toshangire orurimi rwawe? Rujandike hanu:", personalTitle:"1. EBIRIKUKWATAHO", companyTitle:"2. EBIRIKUKWATA KURI KAMPUNI - BIKWINE", compNameLabel:"Eizina rya Kampuni / Eishomero", compLocLabel:"Ahari Kampuni / Tauni", compPhoneLabel:"Esimu ya Kampuni", compRegLabel:"Okuragurwa kwa Kampuni", cvTitle:"3. CV YAAWE - EINE", cvLinkLabel:"Link ya CV", cvTextLabel:"Oba Handika CV Yaawe Hanu", cvFileLabel:"Oba Teekaho Faili ya CV", jobTypeLabel:"Omurimo gw'omuringo ki?", showMapLabel:"✅ YEE, yoreka TAUNI yange ha Maapu", jobOrGigLabel:"Omurimo oba Gig?", fullJobOpt:"💼 Omurimo Gwona - Obwire oburingi", gigOpt:"⚡ Gig - Eshaaha 1 / Eizooba 1 yonka", gigDurationLabel:"Gig erikuba orwire ki? (Gig yonka)", dur1h:"Eshaaha 1", dur2h:"Eshaaha 2", durHalf:"Ekyentunda Ky'Eizooba", dur1d:"Eizooba 1", dur1w:"Esande 1", cvNote:"Abakozi b'Ofisi nibaine kuha CV. Tooraho emwe - Torikubaasa kucweeka!", countrySearchLabel:"🔎 Shaba Ensi Yawe - N'eba etarikwo, gigyandike:", officeRequiredNote:"🔒 OMURIMO GW'OFISI - OINE kujjuza Ebirikukwata kuri Kampuni NA CV hanu. Torikubaasa kucweeka!"},
+ rutooro:{mapTitle:"🗺️ Maapu y'Ensi - Emirimo Ahiiri Niiwe", mapSub:"Nitworekya TAUNI yonka, tihariika yawe.", nearBtn:"📍 Noonya Emirimo Ahiiri Niiwe", worldBtn:"🌍 Yoreka Ensi Yoona", warning:"⚠️ Obusingye: Taamu TAUNI yonka - nk. Kabwohe. Otataamu namba y'eka.", jobs:"Noonya Emirimo", workers:"Noonya Abakozi", post:"Teekaho BUSA", search:"🔍 Noonya: Omukozi, Dereva...", postTitle:"Teekaho Omurimo - BUSA", unlock:"Guraho Esimu - Shashura", apply:"Saba aha WhatsApp", paid:"WASHASHURA", emp:"Omutandisi - Nshaba omukozi", wrk:"Omukozi - Nshaba omurimo", nameLabel:"Eizina Ryoona", phoneLabel:"Esimu / WhatsApp", jobLabel:"Omurimo Ki?", cityLabel:"Tauni Yawe", payLabel:"Empiiha", descLabel:"Shoborora Omurimo", postBtn:"TEEKA BUSA ✅ + YOREKA HA MAAPU", codeNote:"Bwomara kuteekaho, nitukuha CODE Y'OKWIIHA. Yibike!", typeLangLabel:"Tosangire orurimi rwawe? Rujandike hanu:", personalTitle:"1. EBIRIKUKWATAHO", companyTitle:"2. EBIRIKUKWATA KURI KAMPUNI - BIKWINE", compNameLabel:"Eizina rya Kampuni / Eishomero", compLocLabel:"Ahari Kampuni / Tauni", compPhoneLabel:"Esimu ya Kampuni", compRegLabel:"Okuragurwa kwa Kampuni", cvTitle:"3. CV YAAWE - EINE", cvLinkLabel:"Link ya CV", cvTextLabel:"Oba Handika CV Yaawe Hanu", cvFileLabel:"Oba Teekaho Faili ya CV", jobTypeLabel:"Omurimo gw'omuringo ki?", showMapLabel:"✅ YEE, yoreka TAUNI yange ha Maapu", jobOrGigLabel:"Omurimo oba Gig?", fullJobOpt:"💼 Omurimo Gwona - Obwire oburingi", gigOpt:"⚡ Gig - Eshaaha 1 / Eizooba 1 yonka", gigDurationLabel:"Gig erikuba orwire ki? (Gig yonka)", dur1h:"Eshaaha 1", dur2h:"Eshaaha 2", durHalf:"Ekyentunda Ky'Eizooba", dur1d:"Eizooba 1", dur1w:"Esande 1", cvNote:"Abakozi b'Ofisi nibaine kuha CV. Tooraho emwe - Torikubaasa kucweeka!", countrySearchLabel:"🔎 Noonya Ensi Yawe - N'eba etarikwo, gigyandike:", officeRequiredNote:"🔒 OMURIMO GW'OFISI - OINE kujjuza Ebirikukwata kuri Kampuni NA CV hanu. Torikubaasa kucweeka!"},
+ tr:{mapTitle:"🗺️ Dünya Haritası - Yakınınızdaki İşler", mapSub:"Sadece ŞEHİR gösteriyoruz, evinizi asla göstermiyoruz.", nearBtn:"📍 Yakınımdaki İşleri Bul", worldBtn:"🌍 Tüm Dünyayı Göster", warning:"⚠️ Güvenlik: Sadece Şehir yazın - örn Kabwohe. Ev numarası yazmayın.", jobs:"İş Bul", workers:"Çalışan Bul", post:"ÜCRETSİZ Yayınla", search:"🔍 Ara: Hizmetçi, Şoför...", postTitle:"İş Yayınla - ÜCRETSİZ", unlock:"Telefonu Aç - Öde", apply:"WhatsApp ile Başvur", paid:"ÖDENDİ", emp:"İşveren - Çalışana ihtiyacım var", wrk:"Çalışan - İşe ihtiyacım var", nameLabel:"Tam Ad", phoneLabel:"Telefon / WhatsApp", jobLabel:"Hangi İş?", cityLabel:"Şehriniz / Kasabanız", payLabel:"Ücret", descLabel:"İşi / Becerileri Açıklayın", postBtn:"ÜCRETSİZ YAYINLA ✅ + HARİTADA GÖSTER", codeNote:"Yayınladıktan sonra size GİZLİ SİLME KODU veriyoruz. Saklayın!", typeLangLabel:"Dilinizi bulamadınız mı? Buraya yazın:", personalTitle:"1. KİŞİSEL BİLGİLER", companyTitle:"2. ŞİRKET BİLGİLERİ (Sadece Ofis İşleri İçin - ZORUNLU)", compNameLabel:"Şirket / Okul / Ofis Adı", compLocLabel:"Şirket Konumu / Şehir", compPhoneLabel:"Şirket Telefonu / E-posta", compRegLabel:"Şirket Kaydı", cvTitle:"3. CV'NİZ (Sadece Ofis İşleri İçin - ZORUNLU)", cvLinkLabel:"CV Bağlantısı", cvTextLabel:"Veya CV'nizi Buraya Yazın", cvFileLabel:"Veya CV Dosyası Yükleyin", jobTypeLabel:"Ne tür iş?", showMapLabel:"✅ EVET, ŞEHRİMİ Haritada Göster", jobOrGigLabel:"Bu bir İş mi yoksa Gig mi?", fullJobOpt:"💼 Tam İş - Uzun vadeli", gigOpt:"⚡ Gig - Sadece 1 Saat / 1 Gün", gigDurationLabel:"Gig ne kadar sürüyor? (Sadece Gig ise)", dur1h:"1 Saat", dur2h:"2 Saat", durHalf:"Yarım Gün", dur1d:"1 Gün", dur1w:"1 Hafta", cvNote:"Ofis çalışanları CV koymalı. Birini seçin - Atlayamazsınız!", countrySearchLabel:"🔎 Ülkenizi Arayın - Listede yoksa yazın:", officeRequiredNote:"🔒 OFİS İŞİ - Hem Şirket Bilgilerini HEM CV'yi aşağıya doldurmalısınız. Atlayamazsınız!"}
+};
+var curLang='en';
+var langCodeMap = {"afrikaans":"af","amharic":"am","arabic":"ar","bengali":"bn","chinese":"zh-CN","dutch":"nl","english":"en","french":"fr","german":"de","gujarati":"gu","hausa":"ha","hindi":"hi","igbo":"ig","indonesian":"id","italian":"it","japanese":"ja","kannada":"kn","kiswahili":"sw","swahili":"sw","korean":"ko","luganda":"lg","malayalam":"ml","marathi":"mr","nepali":"ne","oromo":"om","portuguese":"pt","punjabi":"pa","runyankole":"runy","rutooro":"rutooro","rukiga":"rutooro","russian":"ru","somali":"so","spanish":"es","tamil":"ta","telugu":"te","thai":"th","turkish":"tr","urdu":"ur","vietnamese":"vi","yoruba":"yo","zulu":"zu","luo":"luo","acholi":"ach","lugbara":"lgg","ateso":"teo","albanian":"sq","armenian":"hy","bulgarian":"bg","croatian":"hr","czech":"cs","danish":"da","finnish":"fi","greek":"el","hebrew":"he","hungarian":"hu","polish":"pl","romanian":"ro","swedish":"sv","ukrainian":"uk","welsh":"cy","persian":"fa","malay":"ms","mongolian":"mn","serbian":"sr","slovak":"sk","slovenian":"sl","estonian":"et","latvian":"lv","lithuanian":"lt","icelandic":"is","irish":"ga","norwegian":"no","basque":"eu","catalan":"ca","galician":"gl","macedonian":"mk","belarusian":"be","azerbaijani":"az","georgian":"ka","kazakh":"kk","kyrgyz":"ky","tajik":"tg","uzbek":"uz"};
+async function translateText(text, targetCode){ try{ var res = await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=en|'+targetCode); var data = await res.json(); var translated = (data && data.responseData && data.responseData.translatedText) || text; if(translated.indexOf("INVALID")!==-1 || translated.indexOf("MYMEMORY WARNING")!==-1 || translated.length > text.length + 200){ return text; } return translated; }catch(e){ return text; } }
+async function translateToCustomLang(){ var typed = document.getElementById('customLang').value.trim().toLowerCase(); if(!typed){ alert("Please type your language"); return; } document.getElementById('customLangStatus').innerText = "Translating whole page to " + typed + "... Please wait..."; var code = langCodeMap[typed]; if(!code){ alert("Sorry, '" + typed + "' is not in automatic translation."); document.getElementById('customLangStatus').innerText = "This language needs manual translation - tell me and I will add it."; return; } if(T[code]){ applyLang(T[code]); document.getElementById('customLangStatus').innerText = "✅ Page translated to " + typed; return; } var base = T.en; var newT = {}; for(var key in base){ newT[key] = await translateText(base[key], code); } T[code] = newT; applyLang(newT); document.getElementById('customLangStatus').innerText = "✅ Whole page is now in " + typed + "!"; }
+function applyLang(t){
+  function set(id, val){ var el=document.getElementById(id); if(el && val) el.innerText = val; }
+  set('t-mapTitle', t.mapTitle); set('t-mapSub', t.mapSub); set('t-nearBtn', t.nearBtn); set('t-worldBtn', t.worldBtn); set('t-warning', t.warning); set('t-jobs', t.jobs); set('t-workers', t.workers); set('t-post', t.post); if(t.search) document.getElementById('search').placeholder = t.search;
+  set('t-postTitle', t.postTitle); set('t-empOpt', t.emp); set('t-wrkOpt', t.wrk); set('t-nameLabel', t.nameLabel); set('t-phoneLabel', t.phoneLabel); set('t-jobLabel', t.jobLabel); set('t-cityLabel', t.cityLabel); set('t-payLabel', t.payLabel); set('t-descLabel', t.descLabel); set('t-postBtn', t.postBtn); set('t-codeNote', t.codeNote); set('t-typeLangLabel', t.typeLangLabel); set('t-personalTitle', t.personalTitle); set('t-companyTitle', t.companyTitle); set('t-compNameLabel', t.compNameLabel); set('t-compLocLabel', t.compLocLabel); set('t-compPhoneLabel', t.compPhoneLabel); set('t-compRegLabel', t.compRegLabel); set('t-cvTitle', t.cvTitle); set('t-cvLinkLabel', t.cvLinkLabel); set('t-cvTextLabel', t.cvTextLabel); set('t-cvFileLabel', t.cvFileLabel); set('t-jobTypeLabel', t.jobTypeLabel); set('t-showMapLabel', t.showMapLabel);
+  set('t-jobOrGigLabel', t.jobOrGigLabel); set('t-fullJobOpt', t.fullJobOpt); set('t-gigOpt', t.gigOpt); set('t-gigDurationLabel', t.gigDurationLabel); set('t-dur1h', t.dur1h); set('t-dur2h', t.dur2h); set('t-durHalf', t.durHalf); set('t-dur1d', t.dur1d); set('t-dur1w', t.dur1w); set('t-cvNote', t.cvNote); set('t-countrySearchLabel', t.countrySearchLabel); set('officeRequiredNote', t.officeRequiredNote);
+  renderJobs();
+}
+function changeLang(){ curLang = document.getElementById('lang').value; var t = T[curLang] || T.en; applyLang(t); }
+function maskPhone(phone){ if(!phone) return "07XX XXX XXX"; var clean = phone.replace(/\D/g,''); if(clean.length < 7) return "07XX XXX XXX"; return clean.slice(0,4) + " ••• •• " + clean.slice(-2); }
+var jobs = []; try{ jobs = JSON.parse(localStorage.getItem('kazi_jobs_v4') || '[]'); }catch(e){ jobs=[]; }
+if(!jobs || jobs.length===0){
+  jobs = [
+    {name:"Mary N.", job:"Maid", loc:"Kabwohe, UG", pay:"15000 / day", desc:"5 years experience", phone:"0746123456", type:"Worker", country:"UG", unlocked:false, showOnMap:true, lat:-0.55, lng:30.15, deleteCode:"1111", jobType:"Casual", jobCat:"Home"},
+    {name:"John K.", job:"Cybersecurity", loc:"Kampala, UG", pay:"50000 / day", desc:"Cybersecurity expert, 3 years", phone:"0772123456", type:"Worker", country:"UG", unlocked:false, showOnMap:true, lat:0.34, lng:32.58, deleteCode:"2222", jobType:"Office", jobCat:"Formal", cv:"drive.google.com/cv-john", cvText:"BSc Computer Science"},
+  ];
+  try{ localStorage.setItem('kazi_jobs_v4', JSON.stringify(jobs)); }catch(e){}
+}
+var gigs = []; try{ gigs = JSON.parse(localStorage.getItem('kazi_gigs_v4') || '[]'); }catch(e){ gigs=[]; }
+if(!gigs || gigs.length===0){
+  gigs = [
+    {name:"Peter K.", job:"Move Sofa - 2 Hours", loc:"Kabwohe, UG", pay:"20000 / 2 hours", desc:"Need 2 strong people today 2pm", phone:"0746123456", type:"Gig", country:"UG", unlocked:false, showOnMap:true, lat:-0.55, lng:30.15, deleteCode:"4444", duration:"2 hours", isGig:true, jobType:"Casual"},
+    {name:"Amina S.", job:"Design Poster - 1 Day", loc:"Kampala, UG", pay:"30000 / gig", desc:"Need poster for my salon", phone:"0772123456", type:"Gig", country:"UG", unlocked:false, showOnMap:true, lat:0.34, lng:32.58, deleteCode:"5555", duration:"1 day", isGig:true, jobType:"Casual"},
+  ];
+  try{ localStorage.setItem('kazi_gigs_v4', JSON.stringify(gigs)); }catch(e){}
+}
+var currentCountry="UG"; var currentCurrency="UGX";
+function changeCountry(){
+  var v=document.getElementById('country').value.split('|');
+  currentCountry=v[0]; currentCurrency=v[1];
+  updatePriceBox();
+  var coords = COUNTRY_COORDS[currentCountry];
+  if(coords && map){ map.setView(coords, 6); }
+  renderJobs(); renderGigs();
+}
+function showTab(tab){
+  document.getElementById('viewJobs').classList.toggle('hidden', tab!=='jobs');
+  document.getElementById('viewWorkers').classList.toggle('hidden', tab!=='workers');
+  document.getElementById('viewGigs').classList.toggle('hidden', tab!=='gigs');
+  document.getElementById('viewPost').classList.toggle('hidden', tab!=='post');
+  document.getElementById('tabJobs').classList.toggle('active', tab==='jobs');
+  document.getElementById('tabWorkers').classList.toggle('active', tab==='workers');
+  document.getElementById('tabGigs').classList.toggle('active', tab==='gigs');
+  document.getElementById('tabPost').classList.toggle('active', tab==='post');
+  renderJobs(); renderGigs(); setTimeout(function(){ if(map) map.invalidateSize(); }, 200);
+}
+function getFilteredJobs(){
+  var q=document.getElementById('search').value.toLowerCase();
+  var filtered=jobs.filter(function(j){ return (j.country===currentCountry||!j.country)&&(j.job.toLowerCase().indexOf(q)!==-1||j.loc.toLowerCase().indexOf(q)!==-1||j.name.toLowerCase().indexOf(q)!==-1); });
+  if(activeCat!=='All' && activeCat!=='Gig'){
+    filtered = filtered.filter(function(j){ var found=null; for(var i=0;i<ALL_JOBS.length;i++){ if(ALL_JOBS[i].name.toLowerCase()===j.job.toLowerCase()) found=ALL_JOBS[i]; } var cat = j.jobCat || (found ? found.cat : "Other"); if(isOfficeJob(j.job)) cat="Formal"; return cat===activeCat; });
+  }
+  if(maxDistance>0 && myLat!==null){
+    filtered = filtered.map(function(j){ var coords = j.lat ? [j.lat, j.lng] : getCoordsFromLocation(j.loc) || [0.34, 32.58]; j._dist = getDistanceKm(myLat, myLng, coords[0], coords[1]); return j; }).filter(function(j){ return j._dist <= maxDistance; }).sort(function(a,b){ return a._dist - b._dist; });
+  } else if(myLat!==null){
+    filtered = filtered.map(function(j){ var coords = j.lat ? [j.lat, j.lng] : getCoordsFromLocation(j.loc) || [0.34, 32.58]; j._dist = getDistanceKm(myLat, myLng, coords[0], coords[1]); return j; }).sort(function(a,b){ return a._dist - b._dist; });
+  }
+  return filtered;
+}
+function renderJobs(){
+  try{
+  var filtered = getFilteredJobs();
+  var t=T[curLang]||T.en;
+  var empHtml = ''; var wrkHtml = '';
+  filtered.forEach(function(j){ if(j.type==='Employer') empHtml += cardHtml(j, jobs.indexOf(j), t); else if(j.type==='Worker') wrkHtml += cardHtml(j, jobs.indexOf(j), t); });
+  document.getElementById('viewJobs').innerHTML = empHtml || '<div class="card">No jobs in this category/distance. Try All or 50km. Or tap ✨ Other.</div>';
+  document.getElementById('viewWorkers').innerHTML = wrkHtml || '<div class="card">No workers in this category/distance. Try All or 50km.</div>';
+  updateMap();
+  }catch(e){ document.getElementById('viewJobs').innerHTML = '<div class="card">Jobs loading... '+e.message+'</div>'; }
+}
+function renderGigs(){
+  try{
+  var q=document.getElementById('search').value.toLowerCase();
+  var filtered = gigs.filter(function(g){ return (g.country===currentCountry||!g.country)&&(g.job.toLowerCase().indexOf(q)!==-1||g.loc.toLowerCase().indexOf(q)!==-1); });
+  var html = '';
+  filtered.forEach(function(g){
+    var idx = gigs.indexOf(g);
+    var phoneDisplay = g.unlocked ? g.phone : maskPhone(g.phone);
+    var priceLabel = getPriceLabel(g);
+    var btnText = g.unlocked ? "✅ PAID" : "Unlock Phone - Pay "+priceLabel+" ⚡ GIG";
+    html += '<div class="card"><span class="badge" style="background:#fef3c7;color:#92400e">⚡ GIG - '+(g.duration||'Short')+' - Unlock '+priceLabel+'</span><h3 style="margin:8px 0 4px">'+g.job+' - '+g.name+'</h3><p style="margin:0;color:#555">📍 '+g.loc+'</p><p style="margin:6px 0">'+g.desc+'</p><p class="price">💰 '+g.pay+'</p><p style="font-weight:bold">📞 '+phoneDisplay+'</p><button class="btn-blue" onclick="unlockGig('+idx+')">'+btnText+'</button><button class="btn-green" style="margin-top:8px;background:#25D366" onclick="applyWhatsApp(\''+g.name+'\',\''+g.job+'\')">Apply on WhatsApp</button><button style="background:#fee2e2;color:#991b1b;width:100%;margin-top:8px" onclick="deleteGig('+idx+')">🗑️ Delete - Owner Only</button></div>';
+  });
+  document.getElementById('viewGigs').innerHTML = html || '<div class="card">No gigs yet in your country. Be first to post a gig!</div>';
+  }catch(e){}
+}
+function cardHtml(j, realIndex, t){
+  var phoneDisplay = j.unlocked ? j.phone : maskPhone(j.phone);
+  var priceLabel = getPriceLabel(j);
+  var realType = getRealJobType(j);
+  var btnText = j.unlocked ? "✅ "+t.paid : t.unlock+" "+priceLabel;
+  var distText = (j._dist!==undefined && myLat!==null) ? '<span class="distanceLabel">📍 '+j._dist.toFixed(1)+' km away</span>' : '';
+  var typeBadge = realType==='Office' ? '<span class="badge" style="background:#dbeafe;color:#1e40af">💼 OFFICE - '+getPriceLabel({jobType:'Office', job:j.job})+'</span>' : '<span class="badge" style="background:#dcfce7;color:#166534">🛠️ CASUAL - '+getPriceLabel({jobType:'Casual', job:j.job})+'</span>';
+  var companyHtml = j.company ? '<p style="margin:4px 0;font-weight:bold">🏢 '+j.company+' - '+(j.companyLoc||'')+'</p>' : '';
+  var cvHtml = j.cv ? '<p style="margin:4px 0;font-size:13px">📄 CV: '+j.cv+' '+(j.cvText?'- '+j.cvText:'')+'</p>' : '';
+  return '<div class="card"><span class="badge">'+j.job+'</span> '+typeBadge+' <span class="badge" style="background:#dbeafe;color:#1e40af">'+j.type+'</span> '+distText+'<h3 style="margin:8px 0 4px">'+j.name+'</h3>'+companyHtml+cvHtml+'<p style="margin:0;color:#555">📍 '+j.loc+' '+(j.showOnMap ? '(On Map)' : '')+'</p><p style="margin:6px 0">'+(j.desc || 'No description - Ask on WhatsApp')+'</p><p class="price">💰 '+j.pay+'</p><p style="font-size:12px;color:#666">Unlock price: '+priceLabel+' - Same value everywhere</p><p style="font-size:15px;font-weight:bold">📞 '+phoneDisplay+' '+(j.unlocked?'':'🔒')+'</p><button class="btn-blue" onclick="unlock('+realIndex+')">'+btnText+'</button><button class="btn-green" style="margin-top:8px;background:#25D366" onclick="applyWhatsApp(\''+j.name+'\',\''+j.job+'\')">'+t.apply+'</button><button style="background:#fee2e2;color:#991b1b;width:100%;margin-top:8px" onclick="deleteJob('+realIndex+')">🗑️ Delete - Owner Only (Needs Secret Code)</button></div>';
+}
+function unlock(index){ var job = jobs[index]; var priceLabel = getPriceLabel(job); var code=prompt("Pay "+priceLabel+" via Airtel / M-Pesa, then enter Transaction ID:\n"+(getRealJobType(job)==='Office'?"💼 OFFICE":"🛠️ CASUAL")+" - Same value everywhere"); if(code && code.length>3){ jobs[index].unlocked=true; try{ localStorage.setItem('kazi_jobs_v4', JSON.stringify(jobs)); }catch(e){} alert("✅ Phone Unlocked! You paid "+priceLabel); renderJobs(); } else { alert("Pay first - "+priceLabel); } }
+function unlockGig(idx){ var priceLabel = getPriceLabel(gigs[idx]); var code=prompt("Pay "+priceLabel+" via Airtel / M-Pesa, then enter Transaction ID:\n⚡ GIG - Same value everywhere"); if(code && code.length>3){ gigs[idx].unlocked=true; try{ localStorage.setItem('kazi_gigs_v4', JSON.stringify(gigs)); }catch(e){} alert("✅ Phone Unlocked! You paid "+priceLabel); renderGigs(); } else { alert("Pay first - "+priceLabel); } }
+function applyWhatsApp(name, job){ var msg=encodeURIComponent("Hello KAZI, I want "+job+" by "+name); window.open("https://wa.me/256746224451?text="+msg,"_blank"); }
+async function postJob(){
+  ['errName','errPhone','errJob','errCompany','errCompanyLoc','errCompanyPhone','errCV'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display='none'; });
+  var name = document.getElementById('pName').value.trim();
+  var phoneRaw = document.getElementById('pPhone').value.trim();
+  var phoneDigits = phoneRaw.replace(/\D/g,'');
+  var jobVal = document.getElementById('pJob').value.trim();
+  var pay = document.getElementById('pPay').value.trim() || "Pay to discuss";
+  var desc = document.getElementById('pDesc').value.trim() || "Ask on WhatsApp for details";
+  var city = document.getElementById('pCity').value.trim();
+  var hasError = false;
+  if(name.length < 3 || name.toLowerCase()==="anonymous"){ document.getElementById('errName').style.display='block'; hasError=true; }
+  if(phoneDigits.length < 10 || phoneDigits==="0700000000"){ document.getElementById('errPhone').style.display='block'; hasError=true; }
+  if(jobVal.length < 2){ document.getElementById('errJob').style.display='block'; hasError=true; }
+  if(!city){ alert("❌ Please type your city"); hasError=true; }
+  var postTypeVal = document.getElementById('postType').value;
+  var kind = document.getElementById('postKind').value;
+  var isGig = kind==='Gig';
+  var effectiveJobType = isGig ? 'Casual' : jobType;
+  if(!isGig && isOfficeJob(jobVal)){ effectiveJobType = "Office"; if(jobType!=="Office"){ alert("🔒 '"+jobVal+"' is an OFFICE job. KAZI changed it to OFFICE - "+getPriceLabel({jobType:'Office', job:jobVal})+" - You cannot post it as Casual."); } }
+  var company = "", companyLoc="", companyPhone="", companyReg="", cvLink="", cvText="";
+  if(effectiveJobType==='Office'){
+    company = document.getElementById('pCompany').value.trim();
+    companyLoc = document.getElementById('pCompanyLoc').value.trim();
+    companyPhone = document.getElementById('pCompanyPhone').value.trim();
+    companyReg = document.getElementById('pCompanyReg').value.trim();
+    cvLink = document.getElementById('pCVLink').value.trim();
+    cvText = document.getElementById('pCVText').value.trim();
+    var cvFile = document.getElementById('pCVFile').files.length;
+    if(!company){ document.getElementById('errCompany').style.display='block'; hasError=true; }
+    if(!companyLoc){ document.getElementById('errCompanyLoc').style.display='block'; hasError=true; }
+    if(!companyPhone){ document.getElementById('errCompanyPhone').style.display='block'; hasError=true; }
+    if(!cvLink && !cvText && cvFile===0){ document.getElementById('errCV').style.display='block'; hasError=true; }
+    if(hasError){ alert("❌ STOP! OFFICE JOB - You MUST fill Company Name + Company Town + Company Phone + CV. You cannot avoid these fields! Fill them all."); return; }
+  }
+  if(hasError){ alert("❌ STOP! Fill required fields."); return; }
+  var showMap=document.getElementById('showOnMap').checked;
+  var deleteCode = Math.floor(1000 + Math.random()*9000).toString();
+  var coords = getCoordsFromLocation(city);
+  if(!coords){ coords = await findCityCoords(city); }
+  var foundJob = null; for(var i=0;i<ALL_JOBS.length;i++){ if(ALL_JOBS[i].name.toLowerCase()===jobVal.toLowerCase()) foundJob=ALL_JOBS[i]; }
+  var jobCat = foundJob ? foundJob.cat : "Other";
+  if(isOfficeJob(jobVal)) jobCat = "Formal";
+  var baseJob={name:name, phone:phoneRaw, job:jobVal, loc:city+", "+currentCountry, pay:pay, desc:desc, type:postTypeVal==="Employer"?"Employer":"Worker", country:currentCountry, unlocked:false, showOnMap:showMap, lat:coords[0], lng:coords[1], deleteCode:deleteCode, jobType:effectiveJobType, jobCat:jobCat, company:company, companyLoc:companyLoc, companyPhone:companyPhone, companyReg:companyReg, cv:cvLink, cvText:cvText};
+  if(isGig){
+    var gig = {}; for(var k in baseJob) gig[k]=baseJob[k]; gig.type="Gig"; gig.isGig=true; gig.duration=document.getElementById('pGigDuration').value;
+    gigs.unshift(gig); try{ localStorage.setItem('kazi_gigs_v4', JSON.stringify(gigs)); }catch(e){}
+    alert("✅ GIG Posted! Unlock price = "+getPriceLabel(gig)+"\nSAVE SECRET CODE: "+deleteCode);
+    document.getElementById('pName').value=''; document.getElementById('pPhone').value=''; document.getElementById('pJob').value=''; document.getElementById('pPay').value=''; document.getElementById('pDesc').value=''; document.getElementById('pCity').value='';
+    showTab('gigs'); renderGigs(); return;
+  }
+  jobs.unshift(baseJob); try{ localStorage.setItem('kazi_jobs_v4', JSON.stringify(jobs)); }catch(e){}
+  var priceMsg = getPriceLabel(baseJob);
+  alert("✅ Posted on KAZI! People will pay "+priceMsg+" to unlock your phone - Same value everywhere.\nSAVE SECRET CODE: " + deleteCode);
+  document.getElementById('pName').value=''; document.getElementById('pPhone').value=''; document.getElementById('pJob').value=''; document.getElementById('pPay').value=''; document.getElementById('pDesc').value=''; document.getElementById('pCity').value=''; if(document.getElementById('pCompany')) document.getElementById('pCompany').value=''; if(document.getElementById('pCompanyLoc')) document.getElementById('pCompanyLoc').value=''; if(document.getElementById('pCompanyPhone')) document.getElementById('pCompanyPhone').value=''; if(document.getElementById('pCVLink')) document.getElementById('pCVLink').value=''; if(document.getElementById('pCVText')) document.getElementById('pCVText').value='';
+  showTab('jobs'); renderJobs();
+}
+function deleteJob(index){
+  var job = jobs[index];
+  var code = prompt("Enter SECRET DELETE CODE for " + job.name + " - " + job.job + ":");
+  if(code===null) return;
+  if(job.deleteCode && code === job.deleteCode){
+    if(confirm("Delete your post?")){ jobs.splice(index,1); try{ localStorage.setItem('kazi_jobs_v4', JSON.stringify(jobs)); }catch(e){} renderJobs(); alert("✅ Deleted."); }
+  } else { alert("❌ WRONG CODE! This is not your post."); }
+}
+function deleteGig(idx){
+  var g=gigs[idx]; var code=prompt("Enter SECRET DELETE CODE for "+g.name+":");
+  if(code===g.deleteCode){ if(confirm("Delete this gig?")){ gigs.splice(idx,1); try{ localStorage.setItem('kazi_gigs_v4', JSON.stringify(gigs)); }catch(e){} renderGigs(); alert("✅ Deleted."); } }
+  else alert("❌ WRONG CODE!");
+}
+fillJobsList();
+changeLang();
+updatePriceBox();
+}catch(err){
+  var b=document.getElementById('errBox'); if(b){ b.style.display='block'; b.innerText='⚠️ KAZI had error: '+err.message;
+  }
+  try{ renderJobs(); }catch(e){}
+}
+</script>
+</body>
+</html>
