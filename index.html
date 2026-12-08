@@ -509,5 +509,50 @@ var _origUnlock = unlock; unlock = function(idx){ var job=jobs[idx]; var priceLa
 // Run once on load if not English
 if(curLang && curLang!=='en'){ setTimeout(fixRemaining, 800); }
   </script>
+  <script>
+// --- REMEMBER LANGUAGE + TRANSLATE MAP TITLE ---
+(function(){
+  // 1. Save language when user changes it
+  var _oldCL = changeLang;
+  changeLang = function(){
+    try{ localStorage.setItem('kazi_lang', document.getElementById('lang').value); }catch(e){}
+    _oldCL();
+    setTimeout(fixRemaining, 500);
+    // Force translate Map Title + Top labels that were missed
+    setTimeout(async function(){
+      var code = curLang; if(!code || code==='en') return;
+      var mapT = document.getElementById('t-mapTitle');
+      if(mapT) mapT.innerText = await tr(mapT.innerText, code);
+      var mapS = document.getElementById('t-mapSub');
+      if(mapS) mapS.innerText = await tr(mapS.innerText, code);
+      var warn = document.getElementById('t-warning');
+      if(warn) warn.innerText = await tr(warn.innerText, code);
+      var tl = document.getElementById('t-typeLangLabel');
+      if(tl) tl.innerText = await tr("Don't find your language? Type it here:", code);
+      var cs = document.getElementById('t-countrySearchLabel');
+      if(cs) cs.innerText = await tr("Search Your Country - If not listed, type it:", code);
+      // Fix "Type: luo..." placeholder - keep original, translate it
+      var cl = document.getElementById('customLang');
+      if(cl){ if(!cl.dataset.orig) cl.dataset.orig = cl.placeholder; cl.placeholder = await tr(cl.dataset.orig, code); }
+      // Fix CASUAL / OFFICE boxes in Post form
+      document.querySelectorAll('#btnCasual, #btnOffice').forEach(async function(b){
+        if(b.dataset.fixed) return; b.dataset.fixed='1';
+        var txt = b.innerText; var parts = txt.split('\n');
+        // Translate second line only: Maid, Boda...
+        if(parts[1]){ var t2 = await tr(parts[1], code); b.innerHTML = parts[0] + '<br><span style="font-size:11px">' + t2 + '</span>'; }
+      });
+    }, 800);
+  };
+  // 2. On load, restore saved language
+  try{
+    var saved = localStorage.getItem('kazi_lang');
+    if(saved){
+      var sel = document.getElementById('lang');
+      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===saved){ sel.selectedIndex=i; break; } }
+      setTimeout(function(){ changeLang(); }, 1000);
+    }
+  }catch(e){}
+})();
+  </script>
 </body>
   </html>
