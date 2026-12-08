@@ -10,8 +10,8 @@
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f0fdf4;padding-bottom:80px}
 header{background:#16a34a;color:white;padding:18px;text-align:center;position:sticky;top:0;z-index:1000}
-header h1{margin:0;font-size:32px;letter-spacing:3px} header p{margin:4px 0 0;opacity:.9;font-size:13px}
-.topbar{display:flex;gap:8px;padding:10px;background:white}
+header h1{margin:0;font-size:34px;letter-spacing:4px}
+.topbar{display:flex;gap:8px;padding:10px;background:white;flex-wrap:wrap}
 select,input{padding:12px;border:1px solid #ddd;border-radius:10px;width:100%;font-size:15px}
 button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
 .btn-green{background:#16a34a;color:white;width:100%;font-size:16px}
@@ -32,20 +32,20 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
 .jobCat{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .jobCat button{background:#e5e7eb;padding:8px 10px;font-size:12px}
 .jobCat button.active{background:#16a34a;color:white}
+.typeBtns{display:flex;gap:8px;margin:10px 0}
+.typeBtns button{flex:1;padding:14px;font-size:14px}
+.typeBtns button.active{outline:3px solid #16a34a}
 .error{color:#dc2626;font-size:13px;font-weight:bold;display:none;margin-top:4px}
-.required{color:red}
+.required{color:red} .optional{color:#666;font-size:12px}
+.langBox{background:#eff6ff;padding:10px;border-radius:10px;margin:10px}
 </style>
 </head>
 <body>
 
-<!-- NEW NAME: KAZI - NOT NewDay Jobs ANYMORE -->
-<header>
-  <h1>🌍 KAZI</h1>
-  <p id="t-tagline">Kazi Mpya, Maisha Mapya - Jobs Near You, Worldwide</p>
-</header>
+<!-- NO SLOGAN ANYMORE - ONLY KAZI -->
+<header><h1>🌍 KAZI</h1></header>
 
 <div class="topbar">
-  <!-- ALL COUNTRIES A-Z -->
   <select id="country" onchange="changeCountry()">
     <option value="AF|AFN|100">🇦🇫 Afghanistan - AFN</option>
     <option value="AL|ALL|100">🇦🇱 Albania - ALL</option>
@@ -67,7 +67,7 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
     <option value="CN|CNY|5">🇨🇳 China - CNY</option>
     <option value="CO|COP|2000">🇨🇴 Colombia - COP</option>
     <option value="EG|EGP|20">🇪🇬 Egypt - EGP</option>
-    <option value="ET|ETB|50">🇪🇹 Ethiopia - ETB</option>
+    <option value="ET|ETB|50" selected>🇪🇹 Ethiopia - ETB</option>
     <option value="FR|EUR|2">🇫🇷 France - EUR</option>
     <option value="DE|EUR|2">🇩🇪 Germany - EUR</option>
     <option value="GH|GHS|10">🇬🇭 Ghana - GHS</option>
@@ -103,7 +103,7 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
     <option value="ZA|ZAR|10">🇿🇦 South Africa - ZAR</option>
     <option value="SS|SSP|1000">🇸🇸 South Sudan - SSP</option>
     <option value="ES|EUR|2">🇪🇸 Spain - EUR</option>
-    <option value="LK| LKR|150">🇱🇰 Sri Lanka - LKR</option>
+    <option value="LK|LKR|150">🇱🇰 Sri Lanka - LKR</option>
     <option value="SD|SDG|300">🇸🇩 Sudan - SDG</option>
     <option value="SE|SEK|5">🇸🇪 Sweden - SEK</option>
     <option value="CH|CHF|2">🇨🇭 Switzerland - CHF</option>
@@ -111,7 +111,7 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
     <option value="TH|THB|20">🇹🇭 Thailand - THB</option>
     <option value="TG|CFA|500">🇹🇬 Togo - CFA</option>
     <option value="TR|TRY|15">🇹🇷 Turkey - TRY</option>
-    <option value="UG|UGX|5000" selected>🇺🇬 Uganda - UGX</option>
+    <option value="UG|UGX|5000">🇺🇬 Uganda - UGX</option>
     <option value="UA|UAH|20">🇺🇦 Ukraine - UAH</option>
     <option value="AE|AED|2">🇦🇪 UAE - AED</option>
     <option value="UK|GBP|2">🇬🇧 UK - GBP</option>
@@ -122,55 +122,39 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
     <option value="ZM|ZMW|15">🇿🇲 Zambia - ZMW</option>
     <option value="ZW|ZWL|5000">🇿🇼 Zimbabwe - ZWL</option>
   </select>
-  <!-- ALL LANGUAGES A-Z -->
   <select id="lang" onchange="changeLang()">
-    <option value="af">Afrikaans</option>
-    <option value="am">Amharic - አማርኛ</option>
-    <option value="ar">Arabic - العربية</option>
-    <option value="bn">Bengali - বাংলা</option>
-    <option value="zh">Chinese - 中文</option>
-    <option value="nl">Dutch - Nederlands</option>
-    <option value="en" selected>English</option>
-    <option value="fr">French - Français</option>
-    <option value="de">German - Deutsch</option>
-    <option value="gu">Gujarati - ગુજરાતી</option>
-    <option value="ha">Hausa</option>
-    <option value="hi">Hindi - हिन्दी</option>
-    <option value="ig">Igbo</option>
-    <option value="id">Indonesian - Bahasa</option>
-    <option value="it">Italian - Italiano</option>
-    <option value="ja">Japanese - 日本語</option>
-    <option value="kn">Kannada - ಕನ್ನಡ</option>
-    <option value="sw">Kiswahili</option>
-    <option value="ko">Korean - 한국어</option>
-    <option value="lg">Luganda</option>
-    <option value="ml">Malayalam - മലയാളം</option>
-    <option value="mr">Marathi - मराठी</option>
-    <option value="ne">Nepali - नेपाली</option>
-    <option value="om">Oromo</option>
-    <option value="pt">Portuguese - Português</option>
-    <option value="pa">Punjabi - ਪੰਜਾਬੀ</option>
-    <option value="runy">Runyankole</option>
-    <option value="ru">Russian - Русский</option>
-    <option value="so">Somali</option>
-    <option value="es">Spanish - Español</option>
-    <option value="ta">Tamil - தமிழ்</option>
-    <option value="te">Telugu - తెలుగు</option>
-    <option value="th">Thai - ไทย</option>
-    <option value="tr">Turkish - Türkçe</option>
-    <option value="ur">Urdu - اردو</option>
-    <option value="vi">Vietnamese - Tiếng Việt</option>
-    <option value="yo">Yoruba</option>
-    <option value="zu">Zulu</option>
+    <option value="af">Afrikaans</option><option value="am">Amharic - አማርኛ</option><option value="ar">Arabic - العربية</option>
+    <option value="bn">Bengali - বাংলা</option><option value="zh">Chinese - 中文</option><option value="nl">Dutch</option>
+    <option value="en">English</option><option value="fr">French - Français</option><option value="de">German - Deutsch</option>
+    <option value="gu">Gujarati</option><option value="ha">Hausa</option><option value="hi">Hindi - हिन्दी</option>
+    <option value="ig">Igbo</option><option value="id">Indonesian</option><option value="it">Italian</option>
+    <option value="ja">Japanese</option><option value="kn">Kannada</option><option value="sw">Kiswahili</option>
+    <option value="ko">Korean</option><option value="lg">Luganda</option><option value="ml">Malayalam</option>
+    <option value="mr">Marathi</option><option value="ne">Nepali</option><option value="om">Oromo</option>
+    <option value="pt">Portuguese</option><option value="pa">Punjabi</option><option value="runy">Runyankole</option>
+    <option value="ru">Russian</option><option value="so">Somali</option><option value="es">Spanish</option>
+    <option value="ta">Tamil</option><option value="te">Telugu</option><option value="th">Thai</option>
+    <option value="tr" selected>Turkish - Türkçe</option><option value="ur">Urdu</option><option value="vi">Vietnamese</option>
+    <option value="yo">Yoruba</option><option value="zu">Zulu</option>
   </select>
 </div>
 
+<!-- NEW: TYPE YOUR LANGUAGE IF NOT IN LIST -->
+<div class="langBox">
+  <label id="t-typeLangLabel" style="font-size:13px;font-weight:bold">Don't find your language? Type it here:</label>
+  <div style="display:flex;gap:6px;margin-top:6px">
+    <input id="customLang" placeholder="Type: Luo, Acholi, Lugbara, Ateso, Amharic, Turkish...">
+    <button style="background:#2563eb;color:white;min-width:110px" onclick="translateToCustomLang()">Translate 🌍</button>
+  </div>
+  <p id="customLangStatus" style="font-size:12px;color:#666;margin:4px 0 0">Whole page will turn to that language.</p>
+</div>
+
 <div class="mapBox">
-  <h3 style="margin:0">🗺️ World Map - Jobs Near You</h3>
-  <p style="font-size:12px;color:#666;margin:4px 0">We only show TOWN, never your exact house.</p>
+  <h3 style="margin:0" id="t-mapTitle">🗺️ World Map - Jobs Near You</h3>
+  <p style="font-size:12px;color:#666;margin:4px 0" id="t-mapSub">We only show TOWN, never your exact house.</p>
   <div id="map"></div>
-  <button class="btn-blue" onclick="findNearMe()">📍 Find Jobs Near Me</button>
-  <button class="btn-green" style="margin-top:8px;background:#f59e0b" onclick="showWorld()">🌍 Show Whole World</button>
+  <button class="btn-blue" id="t-nearBtn" onclick="findNearMe()">📍 Find Jobs Near Me</button>
+  <button class="btn-green" style="margin-top:8px;background:#f59e0b" id="t-worldBtn" onclick="showWorld()">🌍 Show Whole World</button>
   <div class="distanceBtns">
     <button id="dist0" class="active" onclick="setDistance(0)">🌍 All</button>
     <button id="dist5" onclick="setDistance(5)">5km</button>
@@ -181,7 +165,7 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
   <p id="distInfo" style="font-size:13px;color:#666;margin:8px 0 0">Showing: All jobs worldwide.</p>
 </div>
 
-<div class="warning">⚠️ <b>Safety:</b> Only put Town - e.g "Kabwohe". Never put house number.</div>
+<div class="warning" id="t-warning">⚠️ Safety: Only put Town - e.g "Kabwohe". Never put house number.</div>
 
 <div style="padding:0 10px">
   <input id="search" placeholder="🔍 Search: Maid, Driver, Teacher..." oninput="renderJobs()">
@@ -207,29 +191,70 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
 <div id="viewPost" class="hidden">
   <div class="card">
     <h3 id="t-postTitle">Post a Job / Post Yourself - FREE</h3>
-    <p style="font-size:13px;color:#666">You must fill ALL fields with <span class="required">*</span>. No Anonymous.</p>
+
+    <!-- NEW: FORMAL / OFFICE vs CASUAL / INFORMAL -->
+    <label id="t-jobTypeLabel" style="font-weight:bold">What type of work? *</label>
+    <div class="typeBtns">
+      <button id="btnCasual" class="active" style="background:#dcfce7" onclick="setJobType('Casual')">🛠️ CASUAL / INFORMAL<br><span style="font-size:11px">Maid, Boda, Fundi, Hair</span></button>
+      <button id="btnOffice" style="background:#dbeafe" onclick="setJobType('Office')">💼 OFFICE / FORMAL<br><span style="font-size:11px">Teacher, Nurse, Accountant</span></button>
+    </div>
+
     <select id="postType"><option id="t-empOpt" value="Employer">Employer - I need a worker</option><option id="t-wrkOpt" value="Worker">Worker - I need a job</option></select><br><br>
-    <label>Full Name <span class="required">*</span></label>
-    <input id="pName" placeholder="Full Name - e.g Mary Nakato"><div id="errName" class="error">❌ Please write your REAL Full Name</div><br><br>
-    <label>Phone / WhatsApp <span class="required">*</span></label>
-    <input id="pPhone" placeholder="Phone / WhatsApp - e.g 0746123456"><div id="errPhone" class="error">❌ Please write REAL phone - at least 10 digits</div><br><br>
-    <label>What Job? <span class="required">*</span></label>
+
+    <!-- PERSONAL DETAILS - ALWAYS SHOW -->
+    <div style="background:#f0fdf4;padding:10px;border-radius:10px">
+      <b id="t-personalTitle">1. PERSONAL DETAILS</b><br><br>
+      <label><span id="t-nameLabel">Full Name</span> <span class="required">*</span></label>
+      <input id="pName" placeholder="Full Name - e.g Mary Nakato"><div id="errName" class="error">❌ Please write REAL Full Name</div><br><br>
+      <label><span id="t-phoneLabel">Phone / WhatsApp</span> <span class="required">*</span></label>
+      <input id="pPhone" placeholder="Phone / WhatsApp - e.g 0746123456"><div id="errPhone" class="error">❌ Please write REAL phone - at least 10 digits</div><br>
+    </div><br>
+
+    <!-- COMPANY DETAILS - ONLY IF EMPLOYER + OFFICE -->
+    <div id="companyBox" class="hidden" style="background:#eff6ff;padding:10px;border-radius:10px">
+      <b id="t-companyTitle">2. COMPANY DETAILS (For Office Jobs Only)</b><br><br>
+      <label><span id="t-compNameLabel">Company / School / Office Name</span> <span class="required">*</span></label>
+      <input id="pCompany" placeholder="e.g Kabwohe Primary School, ABC Company"><br><br>
+      <label><span id="t-compLocLabel">Company Location / Town</span></label>
+      <input id="pCompanyLoc" placeholder="e.g Kabwohe Town, Near Market"><br><br>
+      <label><span id="t-compPhoneLabel">Company Phone / Email</span></label>
+      <input id="pCompanyPhone" placeholder="Company Phone or Email"><br><br>
+      <label><span id="t-compRegLabel">Company Registration / License (if any)</span> <span class="optional">(Optional)</span></label>
+      <input id="pCompanyReg" placeholder="Optional - Registration number"><br>
+    </div><br>
+
+    <!-- CV - ONLY IF WORKER + OFFICE -->
+    <div id="cvBox" class="hidden" style="background:#fef3c7;padding:10px;border-radius:10px">
+      <b id="t-cvTitle">2. YOUR CV (For Office Jobs Only)</b><br>
+      <p style="font-size:12px">Office workers must put CV. Choose one:</p>
+      <label><span id="t-cvLinkLabel">CV Link (Google Drive / WhatsApp / PDF Link)</span> <span class="required">*</span></label>
+      <input id="pCVLink" placeholder="Paste CV link here - e.g drive.google.com/..."><br><br>
+      <label><span id="t-cvTextLabel">Or Write Your CV Here</span></label>
+      <input id="pCVText" placeholder="e.g I studied at... I worked at... 3 years..."><br><br>
+      <label><span id="t-cvFileLabel">Or Upload CV File (PDF / Photo)</span></label>
+      <input type="file" id="pCVFile" accept=".pdf,.doc,.docx,image/*"><br>
+    </div><br>
+
+    <label><span id="t-jobLabel">What Job?</span> <span class="required">*</span></label>
     <input id="pJob" list="allJobsList" placeholder="Type: Maid, Hairdresser, Fundi..."><div id="errJob" class="error">❌ Please choose a Job</div><br>
     <datalist id="allJobsList"></datalist><br>
-    <!-- NEW: TYPE YOUR CITY - ANY CITY IN WORLD -->
-    <label>Your City / Town <span class="required">*</span> - TYPE ANY CITY</label>
-    <input id="pCity" list="cityList" placeholder="Type your city: Kabwohe, Kampala, Nairobi, London, Lahore...">
+
+    <label><span id="t-cityLabel">Your City / Town</span> <span class="required">*</span> - TYPE ANY CITY</label>
+    <input id="pCity" list="cityList" placeholder="Type your city: Kabwohe, Kampala, Nairobi, London, Addis Ababa...">
     <datalist id="cityList">
-      <option value="Kabwohe"><option value="Mbarara"><option value="Kampala"><option value="Jinja"><option value="Gulu"><option value="Lira"><option value="Nairobi"><option value="Mombasa"><option value="Kisumu"><option value="Dar es Salaam"><option value="Arusha"><option value="Kigali"><option value="Lagos"><option value="Abuja"><option value="Accra"><option value="Addis Ababa"><option value="Delhi"><option value="Mumbai"><option value="Lahore"><option value="Karachi"><option value="Dhaka"><option value="Manila"><option value="Jakarta"><option value="Bangkok"><option value="Hanoi"><option value="London"><option value="Paris"><option value="Berlin"><option value="New York"><option value="Toronto"><option value="Dubai"><option value="Riyadh"><option value="Doha"><option value="Johannesburg"><option value="Cape Town"><option value="Harare"><option value="Lusaka">
-    </datalist>
-    <p style="font-size:12px;color:#666">If your city is not in list, just TYPE it. We will find it on the map.</p>
-    <label style="font-size:13px"><input type="checkbox" id="showOnMap" checked style="width:auto"> ✅ YES, show my TOWN on World Map</label><br><br>
-    <label>Pay <span class="required">*</span></label>
-    <input id="pPay" placeholder="Pay - e.g 15000 per day"><div id="errPay" class="error">❌ Please write Pay</div><br><br>
-    <label>Describe Work / Skills <span class="required">*</span></label>
-    <input id="pDesc" placeholder="Describe work / Skills - e.g 5 years experience"><div id="errDesc" class="error">❌ Please write at least 10 letters</div><br><br>
-    <button class="btn-green" onclick="postJob()">POST FREE ✅ + SHOW ON MAP</button>
-    <p style="font-size:12px;color:#666;margin-top:8px">After posting, we give you SECRET DELETE CODE. Save it!</p>
+      <option value="Kabwohe"><option value="Mbarara"><option value="Kampala"><option value="Jinja"><option value="Gulu"><option value="Addis Ababa"><option value="Adama"><option value="Hawassa"><option value="Nairobi"><option value="Mombasa"><option value="Dar es Salaam"><option value="Kigali"><option value="Lagos"><option value="Accra"><option value="Delhi"><option value="Mumbai"><option value="Lahore"><option value="Manila"><option value="Jakarta"><option value="Bangkok"><option value="London"><option value="Paris"><option value="Berlin"><option value="Istanbul"><option value="Ankara"><option value="New York"><option value="Toronto"><option value="Dubai"><option value="Riyadh"><option value="Johannesburg">
+    </datalist><br><br>
+
+    <label style="font-size:13px"><input type="checkbox" id="showOnMap" checked style="width:auto"> <span id="t-showMapLabel">✅ YES, show my TOWN on World Map</span></label><br><br>
+
+    <!-- LAST FIELDS - NOT COMPULSORY ANYMORE -->
+    <label><span id="t-payLabel">Pay</span> <span class="optional">(Optional - You can leave empty)</span></label>
+    <input id="pPay" placeholder="Pay - e.g 15000 per day"><br><br>
+    <label><span id="t-descLabel">Describe Work / Skills</span> <span class="optional">(Optional)</span></label>
+    <input id="pDesc" placeholder="Describe work / Skills - e.g 5 years experience"><br><br>
+
+    <button class="btn-green" id="t-postBtn" onclick="postJob()">POST FREE ✅ + SHOW ON MAP</button>
+    <p style="font-size:12px;color:#666;margin-top:8px" id="t-codeNote">After posting, we give you SECRET DELETE CODE. Save it!</p>
   </div>
 </div>
 
@@ -268,6 +293,24 @@ function fillJobsList(){ document.getElementById('allJobsList').innerHTML = ALL_
 let activeCat = 'All';
 function filterCat(cat, btn){ activeCat = cat; document.querySelectorAll('.jobCat button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); renderJobs(); }
 
+// NEW: JOB TYPE - OFFICE vs CASUAL
+let jobType = 'Casual';
+function setJobType(type){
+  jobType = type;
+  document.getElementById('btnCasual').classList.toggle('active', type==='Casual');
+  document.getElementById('btnOffice').classList.toggle('active', type==='Office');
+  updateOfficeForms();
+}
+function updateOfficeForms(){
+  let postType = document.getElementById('postType').value; // Employer or Worker
+  let isOffice = jobType==='Office';
+  // Show Company box ONLY if Employer + Office
+  document.getElementById('companyBox').classList.toggle('hidden', !(isOffice && postType==='Employer'));
+  // Show CV box ONLY if Worker + Office
+  document.getElementById('cvBox').classList.toggle('hidden', !(isOffice && postType==='Worker'));
+}
+document.addEventListener('change', function(e){ if(e.target.id==='postType') updateOfficeForms(); });
+
 let myLat = null, myLng = null; let maxDistance = 0;
 function getDistanceKm(lat1, lng1, lat2, lng2){
   let R = 6371; let dLat = (lat2-lat1)*Math.PI/180; let dLng = (lng2-lng1)*Math.PI/180;
@@ -275,31 +318,22 @@ function getDistanceKm(lat1, lng1, lat2, lng2){
   let c = 2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); return R*c;
 }
 function setDistance(km){
-  if(km > 0 && myLat===null){ alert("First click '📍 Find Jobs Near Me' then click "+km+"km."); findNearMe(); return; }
+  if(km > 0 && myLat===null){ alert("First click 'Find Jobs Near Me' then click "+km+"km."); findNearMe(); return; }
   maxDistance = km;
   [0,5,10,25,50].forEach(d=>document.getElementById('dist'+d).classList.toggle('active', d===km));
   if(km===0) document.getElementById('distInfo').innerText = "Showing: All jobs worldwide.";
-  else document.getElementById('distInfo').innerText = "Showing: Only jobs within "+km+"km of you. Sorted nearest first.";
+  else document.getElementById('distInfo').innerText = "Showing: Only jobs within "+km+"km of you.";
   renderJobs();
 }
-// CITY COORDS - Known cities, plus we search online for new cities
-const CITY_COORDS = {"Kabwohe": [-0.55, 30.15], "Mbarara": [-0.61, 30.65], "Kampala": [0.34, 32.58], "Jinja": [0.42, 33.20], "Gulu": [2.77, 32.29], "Lira": [2.25, 32.90], "Nairobi": [-1.29, 36.82], "Mombasa": [-4.05, 39.66], "Kisumu": [-0.09, 34.76], "Dar es Salaam": [-6.79, 39.20], "Arusha": [-3.37, 36.68], "Kigali": [-1.94, 29.87], "Lagos": [6.45, 3.39], "Abuja": [9.07, 7.48], "Accra": [5.60, -0.18], "Addis Ababa": [9.00, 38.74], "Delhi": [28.61, 77.21], "Mumbai": [19.07, 72.87], "Lahore": [31.54, 74.34], "Karachi": [24.86, 67.00], "Dhaka": [23.81, 90.41], "Manila": [14.60, 120.98], "Jakarta": [-6.20, 106.84], "Bangkok": [13.75, 100.50], "Hanoi": [21.02, 105.85], "London": [51.50, -0.12], "Paris": [48.85, 2.35], "Berlin": [52.52, 13.40], "New York": [40.71, -74.00], "Toronto": [43.65, -79.38], "Dubai": [25.20, 55.27], "Riyadh": [24.71, 46.67], "Doha": [25.28, 51.53], "Johannesburg": [-26.20, 28.04], "Cape Town": [-33.92, 18.42], "Harare": [-17.82, 31.04], "Lusaka": [-15.41, 28.32]};
-function getCoordsFromLocation(locText){
-  for(let city in CITY_COORDS){ if(locText.toLowerCase().includes(city.toLowerCase())) return CITY_COORDS[city]; }
-  return null; // Unknown city - we will search online
-}
+const CITY_COORDS = {"Kabwohe": [-0.55, 30.15], "Mbarara": [-0.61, 30.65], "Kampala": [0.34, 32.58], "Addis Ababa": [9.00, 38.74], "Adama": [8.54, 39.27], "Hawassa": [7.05, 38.47], "Nairobi": [-1.29, 36.82], "Mombasa": [-4.05, 39.66], "Dar es Salaam": [-6.79, 39.20], "Kigali": [-1.94, 29.87], "Lagos": [6.45, 3.39], "Accra": [5.60, -0.18], "Delhi": [28.61, 77.21], "Mumbai": [19.07, 72.87], "Lahore": [31.54, 74.34], "Manila": [14.60, 120.98], "Jakarta": [-6.20, 106.84], "Bangkok": [13.75, 100.50], "London": [51.50, -0.12], "Paris": [48.85, 2.35], "Berlin": [52.52, 13.40], "Istanbul": [41.00, 28.97], "Ankara": [39.93, 32.85], "New York": [40.71, -74.00], "Toronto": [43.65, -79.38], "Dubai": [25.20, 55.27], "Riyadh": [24.71, 46.67], "Johannesburg": [-26.20, 28.04]};
+const COUNTRY_COORDS = {"AF":[34.55,69.17],"AL":[41.15,20.16],"DZ":[28.03,1.65],"AO":[-11.20,17.87],"AR":[-38.41,-63.61],"AU":[-25.27,133.77],"AT":[47.51,14.55],"BD":[23.68,90.35],"BE":[50.50,4.46],"BJ":[9.30,2.31],"BR":[-14.23,-51.92],"BI":[-3.37,29.91],"CM":[7.36,12.35],"CA":[56.13,-106.34],"CD":[-4.03,21.75],"CG":[-0.22,15.82],"CI":[7.53,-5.54],"CN":[35.86,104.19],"CO":[4.57,-74.29],"EG":[26.82,30.80],"ET":[9.14,40.48],"FR":[46.22,2.21],"DE":[51.16,10.45],"GH":[7.94,-1.02],"IN":[20.59,78.96],"ID":[-0.78,113.92],"IR":[32.42,53.68],"IQ":[33.22,43.67],"IT":[41.87,12.56],"JP":[36.20,138.25],"KE":[0.02,37.90],"KR":[35.90,127.76],"MW":[-13.25,34.30],"MY":[4.21,101.97],"ML":[17.57,-3.99],"MX":[23.63,-102.55],"MA":[31.79,-7.09],"MZ":[-18.66,35.52],"MM":[21.91,95.95],"NP":[28.39,84.12],"NL":[52.13,5.29],"NG":[9.08,8.67],"PK":[30.37,69.34],"PH":[12.87,121.77],"PL":[51.91,19.14],"PT":[39.39,-8.22],"QA":[25.35,51.18],"RO":[45.94,25.96],"RW":[-1.94,29.87],"SA":[23.88,45.07],"SN":[14.49,-14.45],"SG":[1.35,103.81],"SO":[5.15,46.19],"ZA":[-30.55,22.93],"SS":[6.87,31.30],"ES":[40.46,-3.74],"LK":[7.87,80.77],"SD":[12.86,30.21],"SE":[60.12,18.64],"CH":[46.81,8.22],"TZ":[-6.36,34.88],"TH":[15.87,100.99],"TG":[8.61,0.80],"TR":[38.96,35.24],"UG":[1.37,32.29],"UA":[48.37,31.16],"AE":[23.41,53.84],"UK":[55.37,-3.43],"US":[37.09,-95.71],"VE":[6.42,-66.58],"VN":[14.05,108.27],"YE":[15.55,47.51],"ZM":[-13.13,27.84],"ZW":[-19.01,29.15]};
+function getCoordsFromLocation(locText){ for(let city in CITY_COORDS){ if(locText.toLowerCase().includes(city.toLowerCase())) return CITY_COORDS[city]; } return null; }
 async function findCityCoords(cityName){
   if(CITY_COORDS[cityName]) return CITY_COORDS[cityName];
-  // Search OpenStreetMap for ANY city in world - free, no key
-  try{
-    let res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(cityName)}&limit=1`);
-    let data = await res.json();
-    if(data && data[0]) return [parseFloat(data[0].lat), parseFloat(data[0].lon)];
-  }catch(e){}
-  return [0.34, 32.58]; // Fallback Kampala
+  try{ let res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(cityName)}&limit=1`); let data = await res.json(); if(data && data[0]) return [parseFloat(data[0].lat), parseFloat(data[0].lon)]; }catch(e){}
+  return [0.34, 32.58];
 }
-
-let map = L.map('map').setView([0.5, 32.5], 6);
+let map = L.map('map').setView([9.14, 40.48], 6); // Start on Ethiopia because you selected Ethiopia
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap'}).addTo(map);
 let markers = []; let myMarker = null;
 function updateMap(){
@@ -322,30 +356,57 @@ function findNearMe(){
     if(myMarker) map.removeLayer(myMarker);
     myMarker = L.marker([myLat, myLng]).addTo(map).bindPopup("📍 You are here (Only YOU see this)").openPopup();
     document.getElementById('distInfo').innerText = "Found you! Now click 10km to see jobs near you.";
-    alert("Found you! Now click '10km' to see only near jobs. We did NOT save your exact location.");
+    alert("Found you! Now click '10km' to see only near jobs.");
     renderJobs();
   }, ()=>{ alert("You said NO to location. That's OK."); });
 }
 
-// ALL LANGUAGES - Full translations for main ones, others use English fallback + native name
+// FULL LANGUAGE SYSTEM - WITH AUTO TRANSLATE FOR ANY LANGUAGE
 const T = {
- en:{tagline:"Kazi Mpya, Maisha Mapya - Jobs Near You, Worldwide", jobs:"Find Jobs", workers:"Find Workers", post:"Post FREE", search:"🔍 Search: Maid, Driver, Teacher...", postTitle:"Post a Job / Post Yourself - FREE", unlock:"Unlock Phone - Pay", apply:"Apply on WhatsApp", paid:"PAID - Phone Unlocked", ready:"Ready to work today", emp:"Employer - I need a worker", wrk:"Worker - I need a job", fullName:"Full Name", phone:"Phone / WhatsApp", pay:"Pay - e.g 15000 per day", desc:"Describe work / Skills"},
- sw:{tagline:"Kazi Mpya, Maisha Mapya - Kazi Karibu Nawe", jobs:"Tafuta Kazi", workers:"Tafuta Wafanyakazi", post:"Chapisha BURE", search:"🔍 Tafuta: Mfanyakazi, Dereva...", postTitle:"Chapisha Kazi / Jichapisha - BURE", unlock:"Fungua Simu - Lipa", apply:"Omba kwa WhatsApp", paid:"UMELIPA", ready:"Tayari kufanya kazi", emp:"Mwajiri - Nahitaji mfanyakazi", wrk:"Mfanyakazi - Nahitaji kazi", fullName:"Jina Kamili", phone:"Simu / WhatsApp", pay:"Mshahara", desc:"Eleza kazi"},
- fr:{tagline:"Nouveau Travail, Nouvelle Vie - Emplois Près de Vous", jobs:"Trouver Emplois", workers:"Trouver Travailleurs", post:"Publier GRATUIT", search:"🔍 Rechercher...", postTitle:"Publier un Emploi - GRATUIT", unlock:"Débloquer Téléphone - Payer", apply:"Postuler sur WhatsApp", paid:"PAYÉ", ready:"Prêt à travailler", emp:"Employeur - J'ai besoin d'un travailleur", wrk:"Travailleur - J'ai besoin d'un emploi", fullName:"Nom Complet", phone:"Téléphone / WhatsApp", pay:"Salaire", desc:"Décrire le travail"},
- es:{tagline:"Nuevo Trabajo, Nueva Vida - Trabajos Cerca de Ti", jobs:"Buscar Trabajos", workers:"Buscar Trabajadores", post:"Publicar GRATIS", search:"🔍 Buscar...", postTitle:"Publicar Trabajo - GRATIS", unlock:"Desbloquear Teléfono - Pagar", apply:"Aplicar en WhatsApp", paid:"PAGADO", ready:"Listo para trabajar", emp:"Empleador - Necesito un trabajador", wrk:"Trabajador - Necesito trabajo", fullName:"Nombre Completo", phone:"Teléfono / WhatsApp", pay:"Pago", desc:"Describe el trabajo"},
- lg:{tagline:"Omulimu Omupya, Obulamu Obupya", jobs:"Noonya Emirimu", workers:"Noonya Abakozi", post:"Teeka BWARE", search:"🔍 Noonya...", postTitle:"Teeka Omulimu - BWARE", unlock:"Ggulawo Essimu - Sasula", apply:"Saba ku WhatsApp", paid:"OSASUDDE", ready:"Ntegekedde okukola", emp:"Omutandisi - Netaaga omukozi", wrk:"Omukozi - Netaaga omulimu", fullName:"Erinnya Lijjuvu", phone:"Essimu / WhatsApp", pay:"Omuwendo", desc:"Nyonyola omulimu"},
- runy:{tagline:"Omurimo Muhya, Amagara Mahya", jobs:"Shaba Emirimo", workers:"Shaba Abakozi", post:"Teekaho BUSA", search:"🔍 Shaba...", postTitle:"Teekaho Omurimo - BUSA", unlock:"Guraho Esimu - Shashura", apply:"Saba aha WhatsApp", paid:"WASHASHURA", ready:"Ntegyekire kukora", emp:"Omutandisi - Nshaba omukozi", wrk:"Omukozi - Nshaba omurimo", fullName:"Eizina Ryoona", phone:"Esimu / WhatsApp", pay:"Empiiha", desc:"Shoborora omurimo"},
- ar:{tagline:"عمل جديد، حياة جديدة - وظائف بالقرب منك", jobs:"ابحث عن وظائف", workers:"ابحث عن عمال", post:"انشر مجاناً", search:"🔍 ابحث...", postTitle:"انشر وظيفة - مجاناً", unlock:"افتح الهاتف - ادفع", apply:"تقدم عبر واتساب", paid:"تم الدفع", ready:"جاهز للعمل اليوم", emp:"صاحب عمل - أحتاج عامل", wrk:"عامل - أحتاج عمل", fullName:"الاسم الكامل", phone:"الهاتف / واتساب", pay:"الأجر", desc:"صف العمل"},
- hi:{tagline:"नया काम, नया जीवन - आपके पास नौकरियां", jobs:"नौकरियां खोजें", workers:"कर्मचारी खोजें", post:"मुफ्त पोस्ट करें", search:"🔍 खोजें...", postTitle:"नौकरी पोस्ट करें - मुफ्त", unlock:"फोन अनलॉक करें - भुगतान करें", apply:"व्हाट्सएप पर आवेदन करें", paid:"भुगतान हो गया", ready:"आज काम के लिए तैयार", emp:"नियोक्ता - मुझे कर्मचारी चाहिए", wrk:"कर्मचारी - मुझे काम चाहिए", fullName:"पूरा नाम", phone:"फोन / व्हाट्सएप", pay:"वेतन", desc:"काम का वर्णन करें"},
- // For other languages, we show English for now - but the language name is in list, and you can ask me to translate that language next
- af:{tagline:"Nuwe Werk, Nuwe Lewe", jobs:"Vind Werk", workers:"Vind Werkers", post:"Plaas GRATIS", search:"🔍 Soek...", postTitle:"Plaas Werk - GRATIS", unlock:"Ontsluit Foon - Betaal", apply:"Doen aansoek op WhatsApp", paid:"BETAAL", ready:"Gereed om vandag te werk", emp:"Werkgewer - Ek het 'n werker nodig", wrk:"Werker - Ek het werk nodig", fullName:"Volle Naam", phone:"Foon / WhatsApp", pay:"Betaling", desc:"Beskryf werk"},
- pt:{tagline:"Novo Trabalho, Nova Vida", jobs:"Encontrar Trabalhos", workers:"Encontrar Trabalhadores", post:"Publicar GRÁTIS", search:"🔍 Pesquisar...", postTitle:"Publicar Trabalho - GRÁTIS", unlock:"Desbloquear Telefone - Pagar", apply:"Aplicar no WhatsApp", paid:"PAGO", ready:"Pronto para trabalhar", emp:"Empregador - Preciso de um trabalhador", wrk:"Trabalhador - Preciso de trabalho", fullName:"Nome Completo", phone:"Telefone / WhatsApp", pay:"Pagamento", desc:"Descreva o trabalho"}
+ en:{mapTitle:"🗺️ World Map - Jobs Near You", mapSub:"We only show TOWN, never your exact house.", nearBtn:"📍 Find Jobs Near Me", worldBtn:"🌍 Show Whole World", warning:"⚠️ Safety: Only put Town - e.g Kabwohe. Never put house number.", jobs:"Find Jobs", workers:"Find Workers", post:"Post FREE", search:"🔍 Search: Maid, Driver, Teacher...", postTitle:"Post a Job / Post Yourself - FREE", unlock:"Unlock Phone - Pay", apply:"Apply on WhatsApp", paid:"PAID - Phone Unlocked", emp:"Employer - I need a worker", wrk:"Worker - I need a job", nameLabel:"Full Name", phoneLabel:"Phone / WhatsApp", jobLabel:"What Job?", cityLabel:"Your City / Town", payLabel:"Pay", descLabel:"Describe Work / Skills", postBtn:"POST FREE ✅ + SHOW ON MAP", codeNote:"After posting, we give you SECRET DELETE CODE. Save it!", typeLangLabel:"Don't find your language? Type it here:", personalTitle:"1. PERSONAL DETAILS", companyTitle:"2. COMPANY DETAILS (For Office Jobs Only)", compNameLabel:"Company / School / Office Name", compLocLabel:"Company Location / Town", compPhoneLabel:"Company Phone / Email", compRegLabel:"Company Registration / License (if any)", cvTitle:"2. YOUR CV (For Office Jobs Only)", cvLinkLabel:"CV Link (Google Drive / WhatsApp / PDF Link)", cvTextLabel:"Or Write Your CV Here", cvFileLabel:"Or Upload CV File (PDF / Photo)", jobTypeLabel:"What type of work?", showMapLabel:"✅ YES, show my TOWN on World Map"},
+ sw:{mapTitle:"🗺️ Ramani ya Dunia - Kazi Karibu Nawe", mapSub:"Tunaonyesha MJI tu, sio nyumba yako.", nearBtn:"📍 Tafuta Kazi Karibu Nami", worldBtn:"🌍 Onyesha Dunia Nzima", warning:"⚠️ Usalama: Weka MJI tu - mfano Kabwohe. Usiweke namba ya nyumba.", jobs:"Tafuta Kazi", workers:"Tafuta Wafanyakazi", post:"Chapisha BURE", search:"🔍 Tafuta: Mfanyakazi, Dereva...", postTitle:"Chapisha Kazi - BURE", unlock:"Fungua Simu - Lipa", apply:"Omba kwa WhatsApp", paid:"UMELIPA", emp:"Mwajiri - Nahitaji mfanyakazi", wrk:"Mfanyakazi - Nahitaji kazi", nameLabel:"Jina Kamili", phoneLabel:"Simu / WhatsApp", jobLabel:"Kazi Gani?", cityLabel:"Mji / Mji Wako", payLabel:"Mshahara", descLabel:"Eleza Kazi / Ujuzi", postBtn:"CHAPISHA BURE ✅ + ONYESHA KWENYE RAMANI", codeNote:"Baada ya kuchapisha, tunakupa CODE YA SIRI YA KUFUTA. Iweke!", typeLangLabel:"Hupati lugha yako? Iandike hapa:", personalTitle:"1. MAELEZO YA BINAFSI", companyTitle:"2. MAELEZO YA KAMPUNI (Kazi za Ofisini Tu)", compNameLabel:"Jina la Kampuni / Shule / Ofisi", compLocLabel:"Mahali pa Kampuni / Mji", compPhoneLabel:"Simu ya Kampuni / Barua Pepe", compRegLabel:"Usajili wa Kampuni", cvTitle:"2. CV YAKO (Kazi za Ofisini Tu)", cvLinkLabel:"Link ya CV", cvTextLabel:"Au Andika CV Yako Hapa", cvFileLabel:"Au Pakia Faili la CV", jobTypeLabel:"Aina gani ya kazi?", showMapLabel:"✅ NDIYO, onyesha MJI wangu kwenye Ramani"},
+ runy:{mapTitle:"🗺️ Maapu y'Ensi - Emirimo Ahiiri Niiwe", mapSub:"Nitworekya TAUNI yonka, tihariika yawe.", nearBtn:"📍 Shaba Emirimo Ahiiri Niiwe", worldBtn:"🌍 Yoreka Ensi Yoona", warning:"⚠️ Obusingye: Taamu TAUNI yonka - nk. Kabwohe. Otataamu namba y'eka.", jobs:"Shaba Emirimo", workers:"Shaba Abakozi", post:"Teekaho BUSA", search:"🔍 Shaba: Omukozi, Dereva...", postTitle:"Teekaho Omurimo - BUSA", unlock:"Guraho Esimu - Shashura", apply:"Saba aha WhatsApp", paid:"WASHASHURA", emp:"Omutandisi - Nshaba omukozi", wrk:"Omukozi - Nshaba omurimo", nameLabel:"Eizina Ryoona", phoneLabel:"Esimu / WhatsApp", jobLabel:"Omurimo Ki?", cityLabel:"Tauni Yawe", payLabel:"Empiiha", descLabel:"Shoborora Omurimo", postBtn:"TEEKA BUSA ✅ + YOREKA HA MAAPU", codeNote:"Bwomara kuteekaho, nitukuha CODE Y'OKWIIHA. Yibike!", typeLangLabel:"Toshangire orurimi rwawe? Rujandike hanu:", personalTitle:"1. EBIRIKUKWATAHO", companyTitle:"2. EBIRIKUKWATA KURI KAMPUNI", compNameLabel:"Eizina rya Kampuni / Eishomero", compLocLabel:"Ahari Kampuni / Tauni", compPhoneLabel:"Esimu ya Kampuni", compRegLabel:"Okuragurwa kwa Kampuni", cvTitle:"2. CV YAAWE", cvLinkLabel:"Link ya CV", cvTextLabel:"Oba Handika CV Yaawe Hanu", cvFileLabel:"Oba Teekaho Faili ya CV", jobTypeLabel:"Omurimo gw'omuringo ki?", showMapLabel:"✅ YEE, yoreka TAUNI yange ha Maapu"},
+ tr:{mapTitle:"🗺️ Dünya Haritası - Yakınınızdaki İşler", mapSub:"Sadece ŞEHİR gösteriyoruz, evinizi asla göstermiyoruz.", nearBtn:"📍 Yakınımdaki İşleri Bul", worldBtn:"🌍 Tüm Dünyayı Göster", warning:"⚠️ Güvenlik: Sadece Şehir yazın - örn Kabwohe. Ev numarası yazmayın.", jobs:"İş Bul", workers:"Çalışan Bul", post:"ÜCRETSİZ Yayınla", search:"🔍 Ara: Hizmetçi, Şoför...", postTitle:"İş Yayınla - ÜCRETSİZ", unlock:"Telefonu Aç - Öde", apply:"WhatsApp ile Başvur", paid:"ÖDENDİ", emp:"İşveren - Çalışana ihtiyacım var", wrk:"Çalışan - İşe ihtiyacım var", nameLabel:"Tam Ad", phoneLabel:"Telefon / WhatsApp", jobLabel:"Hangi İş?", cityLabel:"Şehriniz / Kasabanız", payLabel:"Ücret", descLabel:"İşi / Becerileri Açıklayın", postBtn:"ÜCRETSİZ YAYINLA ✅ + HARİTADA GÖSTER", codeNote:"Yayınladıktan sonra size GİZLİ SİLME KODU veriyoruz. Saklayın!", typeLangLabel:"Dilinizi bulamadınız mı? Buraya yazın:", personalTitle:"1. KİŞİSEL BİLGİLER", companyTitle:"2. ŞİRKET BİLGİLERİ (Sadece Ofis İşleri İçin)", compNameLabel:"Şirket / Okul / Ofis Adı", compLocLabel:"Şirket Konumu / Şehir", compPhoneLabel:"Şirket Telefonu / E-posta", compRegLabel:"Şirket Kaydı", cvTitle:"2. CV'NİZ (Sadece Ofis İşleri İçin)", cvLinkLabel:"CV Bağlantısı", cvTextLabel:"Veya CV'nizi Buraya Yazın", cvFileLabel:"Veya CV Dosyası Yükleyin", jobTypeLabel:"Ne tür iş?", showMapLabel:"✅ EVET, ŞEHRİMİ Haritada Göster"},
+ fr:{mapTitle:"🗺️ Carte du Monde - Emplois Près de Vous", mapSub:"Nous montrons la VILLE seulement, jamais votre maison.", nearBtn:"📍 Trouver Emplois Près de Moi", worldBtn:"🌍 Montrer Tout le Monde", warning:"⚠️ Sécurité: Mettez VILLE seulement - ex Kabwohe. Jamais numéro de maison.", jobs:"Trouver Emplois", workers:"Trouver Travailleurs", post:"Publier GRATUIT", search:"🔍 Rechercher...", postTitle:"Publier un Emploi - GRATUIT", unlock:"Débloquer Téléphone - Payer", apply:"Postuler sur WhatsApp", paid:"PAYÉ", emp:"Employeur - J'ai besoin d'un travailleur", wrk:"Travailleur - J'ai besoin d'un emploi", nameLabel:"Nom Complet", phoneLabel:"Téléphone / WhatsApp", jobLabel:"Quel Emploi?", cityLabel:"Votre Ville", payLabel:"Salaire", descLabel:"Décrire le Travail", postBtn:"PUBLIER GRATUIT ✅ + MONTRER SUR CARTE", codeNote:"Après publication, nous vous donnons CODE SECRET DE SUPPRESSION.", typeLangLabel:"Vous ne trouvez pas votre langue? Tapez-la ici:", personalTitle:"1. DÉTAILS PERSONNELS", companyTitle:"2. DÉTAILS DE L'ENTREPRISE", compNameLabel:"Nom de l'Entreprise / École", compLocLabel:"Lieu de l'Entreprise", compPhoneLabel:"Téléphone de l'Entreprise", compRegLabel:"Enregistrement", cvTitle:"2. VOTRE CV", cvLinkLabel:"Lien CV", cvTextLabel:"Ou Écrivez Votre CV Ici", cvFileLabel:"Ou Téléchargez CV", jobTypeLabel:"Quel type de travail?", showMapLabel:"✅ OUI, montrer ma VILLE sur la Carte"},
+ es:{mapTitle:"🗺️ Mapa Mundial - Trabajos Cerca de Ti", mapSub:"Solo mostramos CIUDAD, nunca tu casa.", nearBtn:"📍 Buscar Trabajos Cerca de Mí", worldBtn:"🌍 Mostrar Todo el Mundo", warning:"⚠️ Seguridad: Pon CIUDAD solo - ej Kabwohe. Nunca número de casa.", jobs:"Buscar Trabajos", workers:"Buscar Trabajadores", post:"Publicar GRATIS", search:"🔍 Buscar...", postTitle:"Publicar Trabajo - GRATIS", unlock:"Desbloquear Teléfono - Pagar", apply:"Aplicar en WhatsApp", paid:"PAGADO", emp:"Empleador - Necesito un trabajador", wrk:"Trabajador - Necesito trabajo", nameLabel:"Nombre Completo", phoneLabel:"Teléfono / WhatsApp", jobLabel:"¿Qué Trabajo?", cityLabel:"Tu Ciudad", payLabel:"Pago", descLabel:"Describe el Trabajo", postBtn:"PUBLICAR GRATIS ✅ + MOSTRAR EN MAPA", codeNote:"Después de publicar, te damos CÓDIGO SECRETO PARA BORRAR.", typeLangLabel:"¿No encuentras tu idioma? Escríbelo aquí:", personalTitle:"1. DATOS PERSONALES", companyTitle:"2. DATOS DE LA EMPRESA", compNameLabel:"Nombre de Empresa / Escuela", compLocLabel:"Ubicación de Empresa", compPhoneLabel:"Teléfono de Empresa", compRegLabel:"Registro", cvTitle:"2. TU CV", cvLinkLabel:"Enlace CV", cvTextLabel:"O Escribe Tu CV Aquí", cvFileLabel:"O Sube Archivo CV", jobTypeLabel:"¿Qué tipo de trabajo?", showMapLabel:"✅ SÍ, mostrar mi CIUDAD en el Mapa"},
+ am:{mapTitle:"🗺️ የዓለም ካርታ - በአቅራቢያዎ ያሉ ስራዎች", mapSub:"ከተማ ብቻ እናሳያለን፣ ቤትዎን በጭራሽ አናሳይም።", nearBtn:"📍 በአቅራቢያዬ ያሉ ስራዎችን ፈልግ", worldBtn:"🌍 መላውን ዓለም አሳይ", warning:"⚠️ ደህንነት: ከተማ ብቻ ያስገቡ - ለምሳሌ ካብዎሄ። የቤት ቁጥር በጭራሽ አያስገቡ።", jobs:"ስራዎችን ፈልግ", workers:"ሰራተኞችን ፈልግ", post:"በነጻ ለጥፍ", search:"🔍 ፈልግ...", postTitle:"ስራ ለጥፍ - በነጻ", unlock:"ስልክ ክፈት - ክፈል", apply:"በWhatsApp ያመልክቱ", paid:"ተከፍሏል", emp:"አሰሪ - ሰራተኛ እፈልጋለሁ", wrk:"ሰራተኛ - ስራ እፈልጋለሁ", nameLabel:"ሙሉ ስም", phoneLabel:"ስልክ / WhatsApp", jobLabel:"ምን ስራ?", cityLabel:"ከተማዎ", payLabel:"ክፍያ", descLabel:"ስራውን ይግለጹ", postBtn:"በነጻ ለጥፍ ✅ + በካርታ አሳይ", codeNote:"ከለጠፉ በኋላ ሚስጥራዊ የማጥፊያ ኮድ እንሰጥዎታለን።", typeLangLabel:"ቋንቋዎን አላገኙም? እዚህ ይተይቡት:", personalTitle:"1. የግል ዝርዝሮች", companyTitle:"2. የኩባንያ ዝርዝሮች", compNameLabel:"የኩባንያ / ትምህርት ቤት ስም", compLocLabel:"የኩባንያ አድራሻ", compPhoneLabel:"የኩባንያ ስልክ", compRegLabel:"ምዝገባ", cvTitle:"2. CVዎ", cvLinkLabel:"CV ሊንክ", cvTextLabel:"ወይም CVዎን እዚህ ይጻፉ", cvFileLabel:"ወይም CV ፋይል ይስቀሉ", jobTypeLabel:"ምን ዓይነት ስራ?", showMapLabel:"✅ አዎ፣ ከተማዬን በካርታ አሳይ"}
 };
-let curLang='en';
-function changeLang(){
-  curLang = document.getElementById('lang').value;
-  let t = T[curLang] || T.en; // If language not fully translated yet, use English - but name still shows
-  document.getElementById('t-tagline').innerText = t.tagline;
+let curLang='tr';
+let langCodeMap = {"afrikaans":"af","amharic":"am","arabic":"ar","bengali":"bn","chinese":"zh","dutch":"nl","english":"en","french":"fr","german":"de","gujarati":"gu","hausa":"ha","hindi":"hi","igbo":"ig","indonesian":"id","italian":"it","japanese":"ja","kannada":"kn","kiswahili":"sw","swahili":"sw","korean":"ko","luganda":"lg","malayalam":"ml","marathi":"mr","nepali":"ne","oromo":"om","portuguese":"pt","punjabi":"pa","runyankole":"runy","russian":"ru","somali":"so","spanish":"es","tamil":"ta","telugu":"te","thai":"th","turkish":"tr","urdu":"ur","vietnamese":"vi","yoruba":"yo","zulu":"zu","luo":"luo","acholi":"ach","lugbara":"lgg","ateso":"teo","turkce":"tr","türkçe":"tr"};
+async function translateText(text, targetCode){
+  try{
+    let res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|${targetCode}`);
+    let data = await res.json();
+    if(data && data.responseData && data.responseData.translatedText) return data.responseData.translatedText;
+  }catch(e){}
+  return text;
+}
+async function translateToCustomLang(){
+  let typed = document.getElementById('customLang').value.trim().toLowerCase();
+  if(!typed){ alert("Please type your language - e.g Luo, Turkish, Amharic"); return; }
+  document.getElementById('customLangStatus').innerText = "Translating whole page to " + typed + "... Please wait...";
+  let code = langCodeMap[typed] || typed.slice(0,2);
+  // If we have it in dictionary, use it, else auto-translate ALL keys
+  if(T[code]){
+    applyLang(T[code]); document.getElementById('customLangStatus').innerText = "✅ Page translated to " + typed;
+    return;
+  }
+  // Auto-translate every UI string
+  let base = T.en;
+  let newT = {};
+  for(let key in base){
+    newT[key] = await translateText(base[key], code);
+  }
+  T[code] = newT;
+  applyLang(newT);
+  document.getElementById('customLangStatus').innerText = "✅ Whole page is now in " + typed + "!";
+}
+function applyLang(t){
+  document.getElementById('t-mapTitle').innerText = t.mapTitle;
+  document.getElementById('t-mapSub').innerText = t.mapSub;
+  document.getElementById('t-nearBtn').innerText = t.nearBtn;
+  document.getElementById('t-worldBtn').innerText = t.worldBtn;
+  document.getElementById('t-warning').innerText = t.warning;
   document.getElementById('t-jobs').innerText = t.jobs;
   document.getElementById('t-workers').innerText = t.workers;
   document.getElementById('t-post').innerText = t.post;
@@ -353,11 +414,38 @@ function changeLang(){
   document.getElementById('t-postTitle').innerText = t.postTitle;
   document.getElementById('t-empOpt').innerText = t.emp;
   document.getElementById('t-wrkOpt').innerText = t.wrk;
-  document.getElementById('pName').placeholder = t.fullName;
-  document.getElementById('pPhone').placeholder = t.phone;
-  document.getElementById('pPay').placeholder = t.pay;
-  document.getElementById('pDesc').placeholder = t.desc;
+  document.getElementById('t-nameLabel').innerText = t.nameLabel;
+  document.getElementById('t-phoneLabel').innerText = t.phoneLabel;
+  document.getElementById('t-jobLabel').innerText = t.jobLabel;
+  document.getElementById('t-cityLabel').innerText = t.cityLabel;
+  document.getElementById('t-payLabel').innerText = t.payLabel;
+  document.getElementById('t-descLabel').innerText = t.descLabel;
+  document.getElementById('t-postBtn').innerText = t.postBtn;
+  document.getElementById('t-codeNote').innerText = t.codeNote;
+  document.getElementById('t-typeLangLabel').innerText = t.typeLangLabel;
+  document.getElementById('t-personalTitle').innerText = t.personalTitle;
+  document.getElementById('t-companyTitle').innerText = t.companyTitle;
+  document.getElementById('t-compNameLabel').innerText = t.compNameLabel;
+  document.getElementById('t-compLocLabel').innerText = t.compLocLabel;
+  document.getElementById('t-compPhoneLabel').innerText = t.compPhoneLabel;
+  document.getElementById('t-compRegLabel').innerText = t.compRegLabel;
+  document.getElementById('t-cvTitle').innerText = t.cvTitle;
+  document.getElementById('t-cvLinkLabel').innerText = t.cvLinkLabel;
+  document.getElementById('t-cvTextLabel').innerText = t.cvTextLabel;
+  document.getElementById('t-cvFileLabel').innerText = t.cvFileLabel;
+  document.getElementById('t-jobTypeLabel').innerText = t.jobTypeLabel;
+  document.getElementById('t-showMapLabel').innerText = t.showMapLabel;
   renderJobs();
+}
+function changeLang(){
+  curLang = document.getElementById('lang').value;
+  let t = T[curLang] || T.en;
+  applyLang(t);
+  // If language not in our full dictionary, auto-translate it too
+  if(!T[curLang] && curLang!=='en'){
+    document.getElementById('customLang').value = document.getElementById('lang').options[document.getElementById('lang').selectedIndex].text;
+    translateToCustomLang();
+  }
 }
 function maskPhone(phone){
   if(!phone) return "07XX XXX XXX";
@@ -365,18 +453,24 @@ function maskPhone(phone){
   if(clean.length < 7) return "07XX XXX XXX";
   return clean.slice(0,4) + " ••• •• " + clean.slice(-2);
 }
-// NEW STORAGE v4 - Old Anonymous posts disappear
 let jobs = JSON.parse(localStorage.getItem('kazi_jobs_v4') || '[]');
 if(jobs.length===0){
   jobs = [
-    {name:"Mary N.", job:"Maid", loc:"Kabwohe, UG", pay:"15000 / day", desc:"5 years experience, good with kids", phone:"0746123456", type:"Worker", country:"UG", unlocked:false, showOnMap:true, lat:-0.55, lng:30.15, deleteCode:"1111"},
-    {name:"John K.", job:"Driver", loc:"Mbarara, UG", pay:"30000 / day", desc:"Licensed driver, 7 years", phone:"0772123456", type:"Worker", country:"UG", unlocked:false, showOnMap:true, lat:-0.61, lng:30.65, deleteCode:"2222"},
-    {name:"Amina K.", job:"Teacher", loc:"Nairobi, KE", pay:"800 / day", desc:"Primary teacher, English + Kiswahili", phone:"0712123456", type:"Worker", country:"KE", unlocked:false, showOnMap:true, lat:-1.29, lng:36.82, deleteCode:"3333"},
+    {name:"Mary N.", job:"Maid", loc:"Kabwohe, UG", pay:"15000 / day", desc:"5 years experience", phone:"0746123456", type:"Worker", country:"UG", unlocked:false, showOnMap:true, lat:-0.55, lng:30.15, deleteCode:"1111", jobType:"Casual"},
+    {name:"Selam T.", job:"Teacher", loc:"Addis Ababa, ET", pay:"500 / day", desc:"Primary teacher", phone:"0911223344", type:"Worker", country:"ET", unlocked:false, showOnMap:true, lat:9.00, lng:38.74, deleteCode:"2222", jobType:"Office", cv:"drive.google.com/cv-selam"},
   ];
   localStorage.setItem('kazi_jobs_v4', JSON.stringify(jobs));
 }
-let currentCountry="UG"; let currentCurrency="UGX"; let unlockPrice=5000;
-function changeCountry(){ let v=document.getElementById('country').value.split('|'); currentCountry=v[0]; currentCurrency=v[1]; unlockPrice=v[2]; renderJobs(); }
+let currentCountry="ET"; let currentCurrency="ETB"; let unlockPrice=50;
+function changeCountry(){
+  let v=document.getElementById('country').value.split('|');
+  currentCountry=v[0]; currentCurrency=v[1]; unlockPrice=v[2];
+  // NEW: MAP FLIES TO THAT COUNTRY
+  let coords = COUNTRY_COORDS[currentCountry];
+  if(coords){ map.setView(coords, 6); }
+  // Also update the placeholder for city
+  renderJobs();
+}
 function showTab(tab){
   document.getElementById('viewJobs').classList.toggle('hidden', tab!=='jobs');
   document.getElementById('viewWorkers').classList.toggle('hidden', tab!=='workers');
@@ -419,12 +513,16 @@ function cardHtml(j, realIndex, t){
   let phoneDisplay = j.unlocked ? j.phone : maskPhone(j.phone);
   let btnText = j.unlocked ? "✅ "+t.paid : t.unlock+" "+unlockPrice+" "+currentCurrency;
   let distText = (j._dist!==undefined && myLat!==null) ? `<span class="distanceLabel">📍 ${j._dist.toFixed(1)} km away</span>` : '';
+  let typeBadge = j.jobType==='Office' ? '<span class="badge" style="background:#dbeafe;color:#1e40af">💼 OFFICE</span>' : '<span class="badge" style="background:#dcfce7;color:#166534">🛠️ CASUAL</span>';
+  let companyHtml = j.company ? `<p style="margin:4px 0;font-weight:bold">🏢 ${j.company} - ${j.companyLoc||''}</p>` : '';
+  let cvHtml = j.cv ? `<p style="margin:4px 0;font-size:13px">📄 CV: ${j.cv} ${j.cvText?'- '+j.cvText:''}</p>` : '';
   return `<div class="card">
-    <span class="badge">${j.job}</span> <span class="badge" style="background:#dbeafe;color:#1e40af">${j.type}</span> ${distText}
+    <span class="badge">${j.job}</span> ${typeBadge} <span class="badge" style="background:#dbeafe;color:#1e40af">${j.type}</span> ${distText}
     <h3 style="margin:8px 0 4px">${j.name}</h3>
+    ${companyHtml} ${cvHtml}
     <p style="margin:0;color:#555">📍 ${j.loc} ${j.showOnMap ? '(On Map)' : ''}</p>
-    <p style="margin:6px 0">${j.desc}</p>
-    <p class="price">💰 ${j.pay}</p>
+    <p style="margin:6px 0">${j.desc || 'No description - Ask on WhatsApp'}</p>
+    <p class="price">💰 ${j.pay || 'Pay to discuss'}</p>
     <p style="font-size:15px;font-weight:bold">📞 ${phoneDisplay} ${j.unlocked?'':'🔒'}</p>
     <button class="btn-blue" onclick="unlock(${realIndex})">${btnText}</button>
     <button class="btn-green" style="margin-top:8px;background:#25D366" onclick="applyWhatsApp('${j.name}','${j.job}')">${t.apply}</button>
@@ -437,31 +535,45 @@ function unlock(index){
 }
 function applyWhatsApp(name, job){ let msg=encodeURIComponent("Hello KAZI, I want "+job+" by "+name); window.open("https://wa.me/256746224451?text="+msg,"_blank"); }
 async function postJob(){
-  ['errName','errPhone','errJob','errPay','errDesc'].forEach(id=>document.getElementById(id).style.display='none');
+  ['errName','errPhone','errJob'].forEach(id=>document.getElementById(id).style.display='none');
   let name = document.getElementById('pName').value.trim();
   let phoneRaw = document.getElementById('pPhone').value.trim();
   let phoneDigits = phoneRaw.replace(/\D/g,'');
   let jobVal = document.getElementById('pJob').value.trim();
-  let pay = document.getElementById('pPay').value.trim();
-  let desc = document.getElementById('pDesc').value.trim();
+  // LAST FIELDS NOT COMPULSORY NOW - Pay and Desc can be empty
+  let pay = document.getElementById('pPay').value.trim() || "Pay to discuss";
+  let desc = document.getElementById('pDesc').value.trim() || "Ask on WhatsApp for details";
   let city = document.getElementById('pCity').value.trim();
   let hasError = false;
   if(name.length < 3 || name.toLowerCase()==="anonymous"){ document.getElementById('errName').style.display='block'; hasError=true; }
   if(phoneDigits.length < 10 || phoneDigits==="0700000000"){ document.getElementById('errPhone').style.display='block'; hasError=true; }
   if(jobVal.length < 2){ document.getElementById('errJob').style.display='block'; hasError=true; }
-  if(pay.length < 2){ document.getElementById('errPay').style.display='block'; hasError=true; }
-  if(desc.length < 10){ document.getElementById('errDesc').style.display='block'; hasError=true; }
-  if(!city){ alert("❌ Please type your city - e.g Kabwohe, Kampala, Nairobi"); hasError=true; }
-  if(hasError){ alert("❌ STOP! Fill ALL fields with REAL info."); return; }
+  if(!city){ alert("❌ Please type your city"); hasError=true; }
+  // OFFICE VALIDATION
+  let postTypeVal = document.getElementById('postType').value;
+  let company = "", companyLoc="", companyPhone="", companyReg="", cvLink="", cvText="";
+  if(jobType==='Office' && postTypeVal==='Employer'){
+    company = document.getElementById('pCompany').value.trim();
+    companyLoc = document.getElementById('pCompanyLoc').value.trim();
+    companyPhone = document.getElementById('pCompanyPhone').value.trim();
+    companyReg = document.getElementById('pCompanyReg').value.trim();
+    if(!company){ alert("❌ Office Employer: Please fill Company Name in Form 2"); hasError=true; }
+  }
+  if(jobType==='Office' && postTypeVal==='Worker'){
+    cvLink = document.getElementById('pCVLink').value.trim();
+    cvText = document.getElementById('pCVText').value.trim();
+    let cvFile = document.getElementById('pCVFile').files.length;
+    if(!cvLink && !cvText && cvFile===0){ alert("❌ Office Worker: Please put CV - Link, or Write CV, or Upload CV file"); hasError=true; }
+  }
+  if(hasError){ alert("❌ STOP! Fill required fields."); return; }
   let showMap=document.getElementById('showOnMap').checked;
   let deleteCode = Math.floor(1000 + Math.random()*9000).toString();
-  // Find city coords - if unknown city, search online
   let coords = getCoordsFromLocation(city);
   if(!coords){ coords = await findCityCoords(city); }
-  let newJob={name:name, phone:phoneRaw, job:jobVal, loc:city+", "+currentCountry, pay:pay, desc:desc, type:document.getElementById('postType').value==="Employer"?"Employer":"Worker", country:currentCountry, unlocked:false, showOnMap:showMap, lat:coords[0], lng:coords[1], deleteCode:deleteCode};
+  let newJob={name:name, phone:phoneRaw, job:jobVal, loc:city+", "+currentCountry, pay:pay, desc:desc, type:postTypeVal==="Employer"?"Employer":"Worker", country:currentCountry, unlocked:false, showOnMap:showMap, lat:coords[0], lng:coords[1], deleteCode:deleteCode, jobType:jobType, company:company, companyLoc:companyLoc, companyPhone:companyPhone, companyReg:companyReg, cv:cvLink, cvText:cvText};
   jobs.unshift(newJob); localStorage.setItem('kazi_jobs_v4', JSON.stringify(jobs));
-  alert("✅ Posted on KAZI! SAVE SECRET CODE: " + deleteCode + "\nWrite it on paper! You need it to DELETE.");
-  document.getElementById('pName').value=''; document.getElementById('pPhone').value=''; document.getElementById('pJob').value=''; document.getElementById('pPay').value=''; document.getElementById('pDesc').value=''; document.getElementById('pCity').value='';
+  alert("✅ Posted on KAZI! SAVE SECRET CODE: " + deleteCode);
+  document.getElementById('pName').value=''; document.getElementById('pPhone').value=''; document.getElementById('pJob').value=''; document.getElementById('pPay').value=''; document.getElementById('pDesc').value=''; document.getElementById('pCity').value=''; document.getElementById('pCompany').value=''; document.getElementById('pCVLink').value=''; document.getElementById('pCVText').value='';
   showTab('jobs'); renderJobs();
 }
 function deleteJob(index){
@@ -470,9 +582,7 @@ function deleteJob(index){
   if(code===null) return;
   if(job.deleteCode && code === job.deleteCode){
     if(confirm("Delete your post?")){ jobs.splice(index,1); localStorage.setItem('kazi_jobs_v4', JSON.stringify(jobs)); renderJobs(); alert("✅ Deleted."); }
-  } else {
-    alert("❌ WRONG CODE! This is not your post.");
-  }
+  } else { alert("❌ WRONG CODE! This is not your post."); }
 }
 fillJobsList();
 changeLang();
