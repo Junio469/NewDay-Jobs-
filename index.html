@@ -457,5 +457,57 @@ fillJobsList();
 changeLang();
 updatePriceBox();
 </script>
+  <script>
+// --- FIX: Translate EVERYTHING left in English ---
+var ENGLISH_LEFT = [
+  "Type: Somalia, Chad, Yemen, Bhutan, Fiji, Iceland...",
+  "Type your country, tap Find - Map will fly there, even if not in list.",
+  "Type: Luo, Acholi, Lugbara, Ateso, Albanian, Greek...",
+  "Whole page will turn to that language.",
+  "Type: Maid, Hairdresser, Fundi, Cybersecurity, Software Engineer...",
+  "Type your city: Kabwohe, Kampala, Nairobi, London, Addis Ababa...",
+  "Pay - e.g 15000 per day",
+  "Describe work / Skills - e.g 5 years experience",
+  "Full Name - e.g Mary Nakato",
+  "Phone / WhatsApp - e.g 0746123456",
+  "e.g Kabwohe Primary School, ABC Company",
+  "e.g Kabwohe Town, Near Market",
+  "Company Phone or Email",
+  "Optional - Registration number",
+  "Paste CV link here",
+  "e.g I studied at... I worked at... 3 years..."
+];
+var ENGLISH_HTML = {
+  priceBox: ["KAZI Prices - SAME VALUE EVERYWHERE - NO CHEATING:", "Gig =", "1 Hour / 1 Day job", "Informal =", "Maid, Boda, Fundi, Hair", "Office =", "Teacher, Nurse, Cybersecurity, Software Engineer"],
+  typeAny: " - Type ANY job, e.g Cybersecurity, TikToker",
+  typeAnyCity: " - TYPE ANY CITY",
+  optionalPay: "(Optional)",
+  optionalDesc: "(Optional)"
+};
+async function tr(text, code){ if(!text || code==='en') return text; if(code==='runy' || code==='rutooro' || code==='sw' || code==='tr'){ return text; } try{ var r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=en|'+code); var d=await r.json(); var t=(d && d.responseData && d.responseData.translatedText) || text; if(t.indexOf('INVALID')!==-1 || t.indexOf('MYMEMORY')!==-1) return text; return t; }catch(e){ return text; } }
+var _origChangeLang = changeLang;
+var _origApply = applyLang;
+async function fixRemaining(){
+  var code = curLang;
+  if(!code || code==='en') return;
+  // 1. Placeholders
+  var inputs = document.querySelectorAll('input[placeholder]');
+  for(var i=0;i<inputs.length;i++){ var ph=inputs[i].getAttribute('placeholder'); if(!inputs[i].dataset.orig) inputs[i].dataset.orig=ph; if(ENGLISH_LEFT.indexOf(inputs[i].dataset.orig)!==-1 || inputs[i].dataset.orig.indexOf('Type:')===0 || inputs[i].dataset.orig.indexOf('Pay')===0){ inputs[i].placeholder = await tr(inputs[i].dataset.orig, code); } }
+  // 2. Price Box
+  var pb=document.querySelector('.priceBox'); if(pb){ if(!pb.dataset.orig) pb.dataset.orig=pb.innerHTML; var html=pb.dataset.orig; html=html.replace('KAZI Prices - SAME VALUE EVERYWHERE - NO CHEATING:', await tr('KAZI Prices - SAME VALUE EVERYWHERE - NO CHEATING:', code)); html=html.replace('1 Hour / 1 Day job', await tr('1 Hour / 1 Day job', code)); html=html.replace('Maid, Boda, Fundi, Hair', await tr('Maid, Boda, Fundi, Hair', code)); html=html.replace('Teacher, Nurse, Cybersecurity, Software Engineer', await tr('Teacher, Nurse, Cybersecurity, Software Engineer', code)); pb.innerHTML=html; }
+  // 3. Country search status + labels without ID
+  var st=document.getElementById('countrySearchStatus'); if(st && st.innerText.indexOf('Type your country')!==-1){ st.innerText = await tr('Type your country, tap Find - Map will fly there, even if not in list.', code); }
+  var cs=document.getElementById('customLangStatus'); if(cs && cs.innerText.indexOf('Whole page')!==-1){ cs.innerText = await tr('Whole page will turn to that language.', code); }
+  // 4. "Type ANY job" + "TYPE ANY CITY" + "(Optional)" - these are text nodes next to labels
+  document.querySelectorAll('label').forEach(async function(l){ if(l.innerText.indexOf('Type ANY job')!==-1 && !l.dataset.fixed){ l.dataset.fixed='1'; var t1=await tr('Type ANY job, e.g Cybersecurity, TikToker', code); l.innerHTML=l.innerHTML.replace('Type ANY job, e.g Cybersecurity, TikToker', t1); } if(l.innerText.indexOf('TYPE ANY CITY')!==-1 && !l.dataset.fixed2){ l.dataset.fixed2='1'; var t2=await tr('TYPE ANY CITY', code); l.innerHTML=l.innerHTML.replace('TYPE ANY CITY', t2); } });
+}
+// Hook: after every language change, also fix leftovers
+changeLang = function(){ _origChangeLang(); setTimeout(fixRemaining, 300); };
+translateToCustomLang = (async function(orig){ return async function(){ await orig(); setTimeout(fixRemaining, 300); }; })(translateToCustomLang);
+// Also fix popups - unlock prompts now use language
+var _origUnlock = unlock; unlock = function(idx){ var job=jobs[idx]; var priceLabel=getPriceLabel(job); var t=T[curLang]||T.en; var msg=(t.unlock||'Unlock Phone - Pay')+' '+priceLabel+' via Airtel / M-Pesa, '+ (curLang==='en' ? 'then enter Transaction ID:' : ''); var code=prompt(msg+"\n"+(getRealJobType(job)==='Office'?"💼 OFFICE":"🛠️ CASUAL")); if(code && code.length>3){ jobs[idx].unlocked=true; try{ localStorage.setItem('kazi_jobs_v4', JSON.stringify(jobs)); }catch(e){} alert("✅ "+(t.paid||'Phone Unlocked')+"! "+priceLabel); renderJobs(); } else { alert((t.unlock||'Pay first')+" - "+priceLabel); } };
+// Run once on load if not English
+if(curLang && curLang!=='en'){ setTimeout(fixRemaining, 800); }
+  </script>
 </body>
   </html>
