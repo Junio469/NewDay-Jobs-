@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NewDay Jobs - Worldwide | New Day, New Job, New Life</title>
-<meta name="theme-color" content="#16a34a">
+<title>NewDay Jobs - Worldwide</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f0fdf4;padding-bottom:80px}
 header{background:#16a34a;color:white;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
 header h1{margin:0;font-size:24px} header p{margin:4px 0 0;opacity:.9;font-size:13px}
-.topbar{display:flex;gap:8px;padding:10px;background:white;position:sticky;top:78px;z-index:9}
+.topbar{display:flex;gap:8px;padding:10px;background:white}
 select,input{padding:12px;border:1px solid #ddd;border-radius:10px;width:100%;font-size:15px}
 button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
 .btn-green{background:#16a34a;color:white;width:100%;font-size:16px}
@@ -27,7 +26,7 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
 
 <header>
   <h1>🌍 NewDay Jobs</h1>
-  <p>New Day, New Job, New Life - Find Work Today</p>
+  <p id="t-tagline">New Day, New Job, New Life - Find Work Today</p>
 </header>
 
 <div class="topbar">
@@ -46,6 +45,8 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
     <option value="sw">Kiswahili</option>
     <option value="fr">Français</option>
     <option value="es">Español</option>
+    <option value="lg">Luganda</option>
+    <option value="runy">Runyankole</option>
   </select>
 </div>
 
@@ -54,23 +55,18 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
 </div>
 
 <div class="tabs">
-  <button id="tabJobs" class="active" onclick="showTab('jobs')">Find Jobs</button>
-  <button id="tabWorkers" onclick="showTab('workers')">Find Workers</button>
-  <button id="tabPost" onclick="showTab('post')">Post FREE</button>
+  <button id="tabJobs" class="active" onclick="showTab('jobs')"><span id="t-jobs">Find Jobs</span></button>
+  <button id="tabWorkers" onclick="showTab('workers')"><span id="t-workers">Find Workers</span></button>
+  <button id="tabPost" onclick="showTab('post')"><span id="t-post">Post FREE</span></button>
 </div>
 
-<!-- JOBS LIST -->
 <div id="viewJobs"></div>
-
-<!-- WORKERS LIST -->
 <div id="viewWorkers" class="hidden"></div>
 
-<!-- POST FORM -->
 <div id="viewPost" class="hidden">
   <div class="card">
-    <h3>Post a Job / Post Yourself - FREE FOREVER</h3>
-    <label>Are you?</label>
-    <select id="postType"><option>Employer - I need a worker</option><option>Worker - I need a job</option></select><br><br>
+    <h3 id="t-postTitle">Post a Job / Post Yourself - FREE FOREVER</h3>
+    <select id="postType"><option id="t-emp">Employer - I need a worker</option><option id="t-wrk">Worker - I need a job</option></select><br><br>
     <input id="pName" placeholder="Full Name"><br><br>
     <input id="pPhone" placeholder="Phone / WhatsApp"><br><br>
     <select id="pJob">
@@ -79,35 +75,62 @@ button{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:point
     <input id="pLocation" placeholder="Location - e.g Kabwohe, Mbarara"><br><br>
     <input id="pPay" placeholder="Pay - e.g 15000 per day"><br><br>
     <input id="pDesc" placeholder="Describe the work / Your skills"><br><br>
-    <button class="btn-green" onclick="postJob()">POST FREE ✅</button>
-    <p style="font-size:12px;color:#666">Posting is FREE. We only charge employers a small fee to unlock worker's phone number. This keeps NewDay free for workers.</p>
+    <button class="btn-green" onclick="postJob()"><span id="t-postBtn">POST FREE ✅</span></button>
+    <p style="font-size:12px;color:#666" id="t-postNote">Posting is FREE. We only charge employers a small fee to unlock worker's phone number.</p>
   </div>
 </div>
 
 <script>
-// WORLDWIDE DATA - Saved on phone, works offline
-let jobs = JSON.parse(localStorage.getItem('newday_jobs') || '[]');
+// --- TRANSLATIONS - THIS IS THE FIX FOR LANGUAGE ---
+const T = {
+ en:{tagline:"New Day, New Job, New Life - Find Work Today", jobs:"Find Jobs", workers:"Find Workers", post:"Post FREE", search:"🔍 Search: Maid, Driver, Teacher, Fundi...", postTitle:"Post a Job / Post Yourself - FREE FOREVER", postBtn:"POST FREE ✅", postNote:"Posting is FREE. We only charge employers a small fee to unlock worker's phone number.", unlock:"Unlock Phone - Pay", apply:"Apply on WhatsApp", paid:"PAID - Phone Unlocked", ready:"Ready to work today"},
+ sw:{tagline:"Siku Mpya, Kazi Mpya, Maisha Mapya - Tafuta Kazi Leo", jobs:"Tafuta Kazi", workers:"Tafuta Wafanyakazi", post:"Chapisha BURE", search:"🔍 Tafuta: Mfanyakazi wa nyumbani, Dereva, Mwalimu...", postTitle:"Chapisha Kazi / Jichapisha - BURE MILELE", postBtn:"CHAPISHA BURE ✅", postNote:"Kuchapisha ni BURE. Tunatoza tu ada ndogo kwa mwajiri kufungua namba ya simu.", unlock:"Fungua Simu - Lipa", apply:"Omba kwa WhatsApp", paid:"UMELIPA - Simu Imefunguliwa", ready:"Tayari kufanya kazi leo"},
+ fr:{tagline:"Nouveau Jour, Nouvel Emploi, Nouvelle Vie - Trouvez du Travail Aujourd'hui", jobs:"Trouver Emplois", workers:"Trouver Travailleurs", post:"Publier GRATUIT", search:"🔍 Rechercher: Femme de ménage, Chauffeur, Professeur...", postTitle:"Publier un Emploi / Publiez-vous - GRATUIT POUR TOUJOURS", postBtn:"PUBLIER GRATUIT ✅", postNote:"Publier est GRATUIT. Nous facturons seulement aux employeurs pour débloquer le numéro.", unlock:"Débloquer Téléphone - Payer", apply:"Postuler sur WhatsApp", paid:"PAYÉ - Téléphone Débloqué", ready:"Prêt à travailler aujourd'hui"},
+ es:{tagline:"Nuevo Día, Nuevo Trabajo, Nueva Vida - Encuentra Trabajo Hoy", jobs:"Buscar Trabajos", workers:"Buscar Trabajadores", post:"Publicar GRATIS", search:"🔍 Buscar: Empleada, Conductor, Maestro...", postTitle:"Publicar Trabajo / Publícate - GRATIS PARA SIEMPRE", postBtn:"PUBLICAR GRATIS ✅", postNote:"Publicar es GRATIS. Solo cobramos a empleadores por desbloquear el número.", unlock:"Desbloquear Teléfono - Pagar", apply:"Aplicar en WhatsApp", paid:"PAGADO - Teléfono Desbloqueado", ready:"Listo para trabajar hoy"},
+ lg:{tagline:"Olunaku Olupya, Omulimu Omupya, Obulamu Obupya - Noonya Omulimu Leero", jobs:"Noonya Emirimu", workers:"Noonya Abakozi", post:"Teeka BWARE", search:"🔍 Noonya: Omuja, Dereva, Omusomesa...", postTitle:"Teeka Omulimu / Weekeeko - BWARE EMILIRE", postBtn:"TEEKA BWARE ✅", postNote:"Okuteeka BWARE. Tuwola basasula batono bokka okuggulawo namba y'essimu.", unlock:"Ggulawo Essimu - Sasula", apply:"Saba ku WhatsApp", paid:"OSASUDDE - Essimu Egguddwa", ready:"Ntegekedde okukola leero"},
+ runy:{tagline:"Eizooba Rihya, Omurimo Muhya, Amagara Mahya - Shaba Omurimo Erizooba", jobs:"Shaba Emirimo", workers:"Shaba Abakozi", post:"Teekaho BUSA", search:"🔍 Shaba: Omukozi w'eka, Dereva, Omushomesa...", postTitle:"Teekaho Omurimo / Weekeeko - BUSA EBIIRO BYONA", postBtn:"TEEKA BUSA ✅", postNote:"Okuteekaho BUSA. Nitushashura abagabe bokka akasente kakye kugura eihanga ry'essimu.", unlock:"Guraho Esimu - Shashura", apply:"Saba aha WhatsApp", paid:"WASHASHURA - Esimu Eguruwe", ready:"Ntegyekire kukora erizooba"}
+};
+let curLang = 'en';
+function changeLang(){
+  curLang = document.getElementById('lang').value;
+  let t = T[curLang];
+  document.getElementById('t-tagline').innerText = t.tagline;
+  document.getElementById('t-jobs').innerText = t.jobs;
+  document.getElementById('t-workers').innerText = t.workers;
+  document.getElementById('t-post').innerText = t.post;
+  document.getElementById('search').placeholder = t.search;
+  document.getElementById('t-postTitle').innerText = t.postTitle;
+  document.getElementById('t-postBtn').innerText = t.postBtn;
+  document.getElementById('t-postNote').innerText = t.postNote;
+  renderJobs();
+}
+
+// --- PHONE HIDING - THIS IS THE FIX FOR PHONE ---
+function maskPhone(phone){
+  if(!phone) return "07XX XXX XXX";
+  let clean = phone.replace(/\D/g,'');
+  if(clean.length < 7) return "07XX XXX XXX";
+  // Show first 4 + last 2, hide middle: 0746 ••• •• 52
+  return clean.slice(0,4) + " ••• •• " + clean.slice(-2);
+}
+
+let jobs = JSON.parse(localStorage.getItem('newday_jobs_v2') || '[]');
 if(jobs.length===0){
   jobs = [
-    {name:"Mary N.", job:"Maid", loc:"Kabwohe, Mbarara, UG", pay:"15000 / day", desc:"5 years experience, good with kids, cooking", phone:"0746XXXXXX", type:"Worker", country:"UG"},
-    {name:"John K.", job:"Driver", loc:"Mbarara Town, UG", pay:"30000 / day", desc:"Licensed, knows Kampala road", phone:"0772XXXXXX", type:"Worker", country:"UG"},
-    {name:"Sarah A.", job:"Teacher", loc:"Nairobi, KE", pay:"800 / day", desc:"Primary teacher, English & Maths", phone:"0712XXXXXX", type:"Worker", country:"KE"},
-    {name:"David M.", job:"Fundi", loc:"Dar es Salaam, TZ", pay:"20000 / day", desc:"Electrician & Plumber", phone:"0655XXXXXX", type:"Worker", country:"TZ"},
-    {name:"Grace Family", job:"Maid", loc:"Kampala, UG", pay:"20000 / day", desc:"Need maid for home, 2 kids", phone:"0700XXXXXX", type:"Employer", country:"UG"},
+    {name:"Mary N.", job:"Maid", loc:"Kabwohe, Mbarara, UG", pay:"15000 / day", desc:"5 years experience, good with kids", phone:"0746123456", type:"Worker", country:"UG", unlocked:false},
+    {name:"John K.", job:"Driver", loc:"Mbarara Town, UG", pay:"30000 / day", desc:"Licensed, knows Kampala road", phone:"0772123456", type:"Worker", country:"UG", unlocked:false},
   ];
-  localStorage.setItem('newday_jobs', JSON.stringify(jobs));
+  localStorage.setItem('newday_jobs_v2', JSON.stringify(jobs));
 }
 
 let currentCountry = "UG";
 let currentCurrency = "UGX";
 let unlockPrice = 5000;
-
 function changeCountry(){
   let v = document.getElementById('country').value.split('|');
   currentCountry = v[0]; currentCurrency = v[1]; unlockPrice = v[2];
   renderJobs();
 }
-
 function showTab(tab){
   document.getElementById('viewJobs').classList.toggle('hidden', tab!=='jobs');
   document.getElementById('viewWorkers').classList.toggle('hidden', tab!=='workers');
@@ -117,64 +140,62 @@ function showTab(tab){
   document.getElementById('tabPost').classList.toggle('active', tab==='post');
   renderJobs();
 }
-
 function renderJobs(){
   let q = document.getElementById('search').value.toLowerCase();
-  let filtered = jobs.filter(j => j.country===currentCountry && (j.job.toLowerCase().includes(q) || j.loc.toLowerCase().includes(q) || j.name.toLowerCase().includes(q)));
-  if(filtered.length===0) filtered = jobs.filter(j => j.job.toLowerCase().includes(q)); // Show worldwide if no local
-
-  let htmlJobs = filtered.filter(j=>j.type==='Employer').map((j,i)=>cardHtml(j,i)).join('') || '<div class="card">No jobs in '+currentCountry+' yet. Be the first to post! 👇</div>';
-  let htmlWorkers = filtered.filter(j=>j.type==='Worker').map((j,i)=>cardHtml(j,i)).join('') || '<div class="card">No workers in '+currentCountry+' yet. Be the first!</div>';
-
+  let filtered = jobs.filter(j => (j.country===currentCountry || !j.country) && (j.job.toLowerCase().includes(q) || j.loc.toLowerCase().includes(q) || j.name.toLowerCase().includes(q)));
+  let t = T[curLang];
+  let htmlJobs = filtered.filter(j=>j.type==='Employer').map((j,i)=>cardHtml(j, jobs.indexOf(j), t)).join('') || '<div class="card">No jobs yet. Be the first to post!</div>';
+  let htmlWorkers = filtered.filter(j=>j.type==='Worker').map((j,i)=>cardHtml(j, jobs.indexOf(j), t)).join('') || '<div class="card">No workers yet. Be the first!</div>';
   document.getElementById('viewJobs').innerHTML = htmlJobs;
   document.getElementById('viewWorkers').innerHTML = htmlWorkers;
 }
-
-function cardHtml(j, i){
+function cardHtml(j, realIndex, t){
+  let phoneDisplay = j.unlocked ? j.phone : maskPhone(j.phone);
+  let btnText = j.unlocked ? "✅ "+t.paid : t.unlock+" "+unlockPrice+" "+currentCurrency;
   return `<div class="card">
     <span class="badge">${j.job}</span> <span class="badge" style="background:#dbeafe;color:#1e40af">${j.type}</span>
     <h3 style="margin:8px 0 4px">${j.name}</h3>
     <p style="margin:0;color:#555">📍 ${j.loc}</p>
     <p style="margin:6px 0">${j.desc}</p>
     <p class="price">💰 ${j.pay}</p>
-    <p style="font-size:13px">📞 ${j.phone}</p>
-    <button class="btn-blue" onclick="unlock('${j.name}')">Unlock Phone - Pay ${unlockPrice} ${currentCurrency}</button>
-    <button class="btn-green" style="margin-top:8px;background:#25D366" onclick="applyWhatsApp('${j.name}','${j.job}')">Apply on WhatsApp</button>
+    <p style="font-size:15px;font-weight:bold">📞 ${phoneDisplay} ${j.unlocked ? '' : '🔒'}</p>
+    <button class="btn-blue" onclick="unlock(${realIndex})">${btnText}</button>
+    <button class="btn-green" style="margin-top:8px;background:#25D366" onclick="applyWhatsApp('${j.name}','${j.job}')">${t.apply}</button>
   </div>`;
 }
-
-function unlock(name){
-  alert("To unlock "+name+"'s phone, pay "+unlockPrice+" "+currentCurrency+" via Airtel Money / M-Pesa / PayPal to NewDay, then send screenshot on WhatsApp. You will get the full number instantly. This keeps posting FREE for workers.");
+function unlock(index){
+  let t = T[curLang];
+  let code = prompt("Pay "+unlockPrice+" "+currentCurrency+" via Airtel Money / M-Pesa to NewDay, then enter Transaction ID here (e.g TXN12345) to unlock:");
+  if(code && code.length > 3){
+    jobs[index].unlocked = true;
+    localStorage.setItem('newday_jobs_v2', JSON.stringify(jobs));
+    alert("✅ Payment code received: "+code+" - Phone Unlocked! In real version, we check your payment automatically.");
+    renderJobs();
+  } else {
+    alert("You must pay first. Pay "+unlockPrice+" "+currentCurrency+" and enter Transaction ID.");
+  }
 }
-
 function applyWhatsApp(name, job){
   let msg = encodeURIComponent("Hello NewDay, I want to apply for "+job+" job by "+name);
   window.open("https://wa.me/256746224451?text="+msg, "_blank");
 }
-
 function postJob(){
   let newJob = {
     name: document.getElementById('pName').value || "Anonymous",
-    phone: document.getElementById('pPhone').value || "07XX XXX XXX",
+    phone: document.getElementById('pPhone').value || "0700000000",
     job: document.getElementById('pJob').value,
     loc: document.getElementById('pLocation').value || currentCountry,
     pay: document.getElementById('pPay').value || "Negotiable",
-    desc: document.getElementById('pDesc').value || "Ready to work today",
+    desc: document.getElementById('pDesc').value || T[curLang].ready,
     type: document.getElementById('postType').value.includes("Employer") ? "Employer" : "Worker",
-    country: currentCountry
+    country: currentCountry, unlocked:false
   };
   jobs.unshift(newJob);
-  localStorage.setItem('newday_jobs', JSON.stringify(jobs));
-  alert("Posted FREE! ✅ Everyone in "+currentCountry+" can see it now. New Day, New Job, New Life!");
+  localStorage.setItem('newday_jobs_v2', JSON.stringify(jobs));
+  alert("Posted FREE! ✅");
   showTab('jobs'); renderJobs();
 }
-
-function changeLang(){ alert("Language feature: In worldwide version, this will translate the whole app. For now, app is in English + your local language in job descriptions."); }
-
 renderJobs();
-
-// Make it installable as App
-if('serviceWorker' in navigator){ /* PWA ready */ }
 </script>
 </body>
 </html>
